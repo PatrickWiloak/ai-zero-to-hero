@@ -51,3 +51,36 @@ Use the notes' wording and facts only; do not add facts the notes lack. Quote fi
 - `grep -qF 'Jensen-Shannon' certifications/gcp/machine-learning-engineer/flashcards.csv`
 - `python3 scripts/build_flashcards.py --check`
 - `python3 scripts/check_links.py`
+
+## Q-002: Flashcard deck for the Databricks ML Professional guide
+
+- status: approved
+- added: 2026-11-22
+- source: TODO.md line "2026-11-22 Flashcards still missing (hub shows "-"): add `- **Term** - definition` Key terms to Databricks ML Professional notes"
+- allow: `certifications/databricks/ml-professional/notes/02-mlops-pipeline.md`, `certifications/databricks/ml-professional/notes/05-monitoring.md`, `certifications/databricks/ml-professional/flashcards.csv`, `certifications/flashcards-generated.txt`
+
+### Spec
+
+`certifications/databricks/ml-professional/` has no `flashcards.csv` (`git ls-files` shows only README, fact-sheet, notes/01-05, practice-plan, scenarios, strategy), and its notes contain no `- **Term** - definition` lines, which `scripts/build_flashcards.py` extracts into cards (15 cards minimum, fact-sheet logistics count). The ML Associate and GenAI Associate guides already have decks; this one does not. Checked: no other page of the guide covers this as cards.
+
+Add a `### Key terms` subsection of `- **Term** - definition` lines (definition at least 15 characters, one line, no code fences) built only from facts the notes already state, 8 or more terms per file (16 or more in total):
+
+- `notes/05-monitoring.md`, after the "Key Concepts" list of the drift section:
+> certifications/databricks/ml-professional/notes/05-monitoring.md:12: ### 1. Types of Drift
+> certifications/databricks/ml-professional/notes/05-monitoring.md:21: **Key Concepts:**
+  Terms: data drift, concept drift, prediction drift, label drift, KS test, Chi-squared test, PSI with its three bands (< 0.1, 0.1 - 0.25, > 0.25), Jensen-Shannon divergence (from the tables at lines 14-19, 29-41).
+- `notes/02-mlops-pipeline.md`, after the "Key Concepts" list of the registry section:
+> certifications/databricks/ml-professional/notes/02-mlops-pipeline.md:62: - Model aliases replace stage transitions (champion, challenger, etc.)
+> certifications/databricks/ml-professional/notes/02-mlops-pipeline.md:116: ### 6. Automated Retraining
+  Terms: model alias, model signature, model lineage, webhook, validation gate, champion/challenger, and the four retraining triggers (scheduled, drift-based, performance-based, event-based) from lines 62-67, 90-95, 99-103, 118-124.
+
+Do not add facts the notes lack. Then run `python3 scripts/build_flashcards.py` (write mode creates `flashcards.csv` and adds `databricks/ml-professional` to `certifications/flashcards-generated.txt`; it rewrites nothing else), then `python3 scripts/build_flashcards.py --check` and the link checker. If the hub counts need regenerating, only the allowed files may change.
+
+### Done when
+
+- `grep -qF '### Key terms' certifications/databricks/ml-professional/notes/05-monitoring.md`
+- `grep -qF '### Key terms' certifications/databricks/ml-professional/notes/02-mlops-pipeline.md`
+- `test -f certifications/databricks/ml-professional/flashcards.csv`
+- `grep -qF 'databricks/ml-professional' certifications/flashcards-generated.txt`
+- `python3 scripts/build_flashcards.py --check`
+- `python3 scripts/check_links.py`
