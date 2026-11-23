@@ -84,3 +84,36 @@ Do not add facts the notes lack. Then run `python3 scripts/build_flashcards.py` 
 - `grep -qF 'databricks/ml-professional' certifications/flashcards-generated.txt`
 - `python3 scripts/build_flashcards.py --check`
 - `python3 scripts/check_links.py`
+
+## Q-003: Worked FLOPs-to-GPU-hours example in "The Cost of Training"
+
+- status: approved
+- added: 2026-11-23
+- source: Search Console, last 28 days: /explainers/compute/cost-of-training: 146 impressions, position 7.6, 0 clicks
+- allow: `explainers/compute/cost-of-training.md`
+
+### Spec
+
+The page gives the formula `GPU-hours = C / (peak FLOPS per GPU x utilisation x 3600)` but never runs it with numbers: the only worked checks are GPT-3's 6ND (FLOPs only) and DeepSeek-V3's dollar total. A reader cannot see what "utilisation" means in practice or how to turn FLOPs into GPU-hours. Searched the repo (`MFU`, `FLOPs utilization`, `GPU-hours`): papers/language-models/94-palm/summary.md:113 states PaLM's 46.2% MFU, papers/techniques/76-zero-megatron/summary.md:177 gives a ~30% MFU rule of thumb, and papers/language-models/15-llama/summary.md:140 lists LLaMA-65B at ~1M A100 GPU-hours; none of them walks the formula, and the cost page itself only mentions MFU in a definition sentence (line 51). Adds only the worked example below.
+
+Lines the change builds on:
+> explainers/compute/cost-of-training.md:44: ### From FLOPs to dollars
+> explainers/compute/cost-of-training.md:47: GPU-hours  =  C  /  (peak FLOPS per GPU  x  utilisation  x  3600)
+> explainers/compute/cost-of-training.md:55: ### How big should N and D be?
+
+Insert, after the paragraph on price per GPU-hour and before line 55, a new heading `#### A worked check: LLaMA-65B GPU-hours` with a code block and 2-3 sentences:
+
+- C = 6 x 65e9 x 1.4e12 = about 5.5e23 FLOPs (65B parameters, 1.4T tokens, per the LLaMA summary linked as `../../papers/language-models/15-llama/summary.md`).
+- Reported compute: about 1M A100 GPU-hours (same summary, line 140), so 5.5e23 / (1e6 x 3600) is about 1.5e14 FLOP/s per GPU, roughly 150 TFLOPS.
+- NVIDIA lists A100 peak BF16/FP16 Tensor Core at 312 TFLOPS dense (https://www.nvidia.com/en-us/data-center/a100/, fetched 2026-11-23; 624 with sparsity), so implied utilisation is about 49%. State that this is an outside-in estimate from rounded figures.
+- Then price it: at an assumed rental rate (label it "assumed, for illustration", for example $2 per GPU-hour as DeepSeek used) the same run is about $2M, and halving utilisation would double the GPU-hours and the bill. Link the PaLM summary (46.2% MFU) as a published comparison point.
+
+Add the NVIDIA A100 URL to the page's `## Sources` list. Do not change other text. Run the link checker.
+
+### Done when
+
+- `grep -qF 'A worked check: LLaMA-65B GPU-hours' explainers/compute/cost-of-training.md`
+- `grep -qF 'nvidia.com/en-us/data-center/a100' explainers/compute/cost-of-training.md`
+- `grep -qF '312 TFLOPS' explainers/compute/cost-of-training.md`
+- `grep -qF '15-llama/summary.md' explainers/compute/cost-of-training.md`
+- `python3 scripts/check_links.py`
