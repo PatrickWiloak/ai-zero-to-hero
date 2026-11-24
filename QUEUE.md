@@ -117,3 +117,37 @@ Add the NVIDIA A100 URL to the page's `## Sources` list. Do not change other tex
 - `grep -qF '312 TFLOPS' explainers/compute/cost-of-training.md`
 - `grep -qF '15-llama/summary.md' explainers/compute/cost-of-training.md`
 - `python3 scripts/check_links.py`
+
+## Q-004: Worked "is this gap real?" sampling-error example in Knowledge and Reasoning Benchmarks
+
+- status: approved
+- added: 2026-11-24
+- source: Search Console, last 28 days: /explainers/benchmarks/knowledge-and-reasoning: 97 impressions, position 6.8, 0 clicks
+- allow: `explainers/benchmarks/knowledge-and-reasoning.md`
+
+### Spec
+
+The page tells readers to ask "Is the difference bigger than the noise?" but only says "With a 198-question test, two points is four questions. Look for confidence intervals; if there are none, assume a few points are within noise." It never shows how big the noise is, so a reader cannot judge a launch-table gap. Searched the repo (`confidence interval`, `standard error`, `margin of error`, `binomial`, `noise`, `statistical`): explainers/benchmarks/contamination-and-saturation.md:91 says small test sets hide differences ("a gap of a few points is a handful of questions") with no calculation; explainers/benchmarks/human-preference-arenas.md:51 covers arena confidence intervals (Bradley-Terry), not accuracy on fixed question sets; learn/concepts/evals-for-llms.md:91 only mentions judge-vs-human noise; build/projects/set-up-eval-harness.md has no match for noise or significance. None computes an interval for a benchmark score. This item adds only that arithmetic (no vendor facts; every input is a figure already on the page).
+
+Covered elsewhere: explainers/benchmarks/contamination-and-saturation.md (small test sets, a few points is a handful of questions, no calculation), explainers/benchmarks/human-preference-arenas.md (arena confidence intervals), learn/concepts/evals-for-llms.md (judge noise only), certifications/nvidia/genai-llms-professional/notes/evaluation-and-benchmarking.md (one line: report confidence intervals)
+
+Lines the change builds on:
+> explainers/benchmarks/knowledge-and-reasoning.md:113: 6. **Is the difference bigger than the noise?** With a 198-question test, two points is four questions. Look for confidence intervals; if there are none, assume a few points are within noise.
+> explainers/benchmarks/knowledge-and-reasoning.md:116: For the practical side of running your own evals, see the hands-on [Evals for LLMs](../../learn/concepts/evals-for-llms.md).
+
+Insert after line 114's list item 7 and before line 116 a new heading `### Worked check: how big is the noise?` with a short code block and 3-4 sentences:
+
+- Rule of thumb: the 95 percent margin of error on an accuracy p measured on n questions is about 1.96 x sqrt(p x (1 - p) / n).
+- GPQA Diamond, n = 198, a model at 85 percent: sqrt(0.85 x 0.15 / 198) = 0.0254, so about plus or minus 5.0 points. A rival at 88 percent is inside that band, so the launch-table row cannot rank them.
+- Text-only HLE, n = 2,158 (the Artificial Analysis subset on this page), a model at 60 percent: sqrt(0.6 x 0.4 / 2158) = 0.0105, so about plus or minus 2.1 points. A larger set shrinks the band by the square root of n, so quadrupling the questions only halves it.
+- Caveat in one sentence: when two models answer the same questions, a paired comparison is tighter than two independent bands, so overlapping bands mean "unproven", not "equal"; and the interval covers question sampling only, not label errors or settings differences (steps 2 and 4 above).
+
+Do not change other text. Run the link checker.
+
+### Done when
+
+- `grep -qF 'Worked check: how big is the noise?' explainers/benchmarks/knowledge-and-reasoning.md`
+- `grep -qF '1.96' explainers/benchmarks/knowledge-and-reasoning.md`
+- `grep -qF '5.0 points' explainers/benchmarks/knowledge-and-reasoning.md`
+- `grep -qF '2.1 points' explainers/benchmarks/knowledge-and-reasoning.md`
+- `python3 scripts/check_links.py`
