@@ -23,6 +23,7 @@ from __future__ import annotations
 import csv
 import datetime as dt
 import json
+import fnmatch
 import re
 import shutil
 import sys
@@ -33,8 +34,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_flashcards  # noqa: E402  fills certs that have no flashcard deck
 import build_certs  # noqa: E402  certification guides: hub, provider tables, nav, flashcard pages
 
-# Repo-internal docs in docs/ that are not published guides.
-REPO_DOCS = {"FEATURES.md"}
+# Repo-internal docs in docs/ that are not published guides (exact names or
+# fnmatch patterns; mirror exclude_docs in mkdocs.yml).
+REPO_DOCS = {"FEATURES.md", "CONTENT-GAPS.md", "content-gaps-*", "VERIFICATION-*"}
+
+
+def is_repo_doc(name: str) -> bool:
+    return any(fnmatch.fnmatchcase(name, pat) for pat in REPO_DOCS)
 PAPERS_DIR = ROOT / "papers"
 
 # Display order + pretty names for categories.
@@ -625,9 +631,9 @@ def render_home(papers: list[dict], explainers: list[dict] | None = None,
 
     years = [p["year"] for p in papers if p["year"]]
     topics = sorted({t for p in papers for t in p["topics"]})
-    # docs/FEATURES.md is the repo's own feature catalogue (excluded from the site in
-    # mkdocs.yml), not a reader guide - it must not move the guide or word counts.
-    guides = sorted(g for g in (ROOT / "docs").glob("*.md") if g.name not in REPO_DOCS) if (ROOT / "docs").exists() else []
+    # Repo-internal docs (REPO_DOCS: feature catalogue, gap reviews, fact-check
+    # passes; excluded from the site in mkdocs.yml) are not reader guides - it must not move the guide or word counts.
+    guides = sorted(g for g in (ROOT / "docs").glob("*.md") if not is_repo_doc(g.name)) if (ROOT / "docs").exists() else []
 
     # The written material: summary prose plus the guides. Deliberately not the
     # generated list pages (INDEX, TAGS, BROWSE) - counting a generated index of
