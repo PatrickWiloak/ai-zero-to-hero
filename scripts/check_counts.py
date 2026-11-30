@@ -23,6 +23,8 @@ Checked:
                          Certifications badge states the real count. Cert pages
                          are study guides, not explainers: they do not need the
                          three-line header
+  - README.md badges   - Papers, Explainers and Guides badges state the real
+                         counts (guide pages in the six pillars, explainer pages)
 
 Run it directly, or let CI run it:
 
@@ -280,6 +282,33 @@ def check_certifications(errors: list[str]) -> None:
         fail(errors, f"README.md Certifications badge says {m.group(1)}, certs.json has {count}")
 
 
+def count_sectioned(folder: str) -> int:
+    """Pages in <folder>/<section>/, skipping hubs and templates."""
+    base = ROOT / folder
+    if not base.exists():
+        return 0
+    return sum(1 for path in base.glob("*/*.md")
+               if path.name != "README.md" and not path.name.startswith("_"))
+
+
+def check_badges(papers: list[dict], errors: list[str]) -> None:
+    """README's Papers, Explainers and Guides badges are hand-typed numbers."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from build_manifest import PILLARS  # noqa: E402
+    actual = {
+        "Papers": len(papers),
+        "Explainers": count_sectioned("explainers"),
+        "Guides": sum(count_sectioned(key) for key, *_ in PILLARS),
+    }
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    for name, count in actual.items():
+        m = re.search(rf"badge/{name}-(\d+)-", readme)
+        if not m:
+            fail(errors, f"README.md has no {name} badge")
+        elif int(m.group(1)) != count:
+            fail(errors, f"README.md {name} badge says {m.group(1)}, the tree has {count}")
+
+
 def check_simple_total(rel: str, papers: list[dict], errors: list[str]) -> None:
     """Every '<n> papers'-style number in the doc must be the real total."""
     path = ROOT / rel
@@ -305,6 +334,7 @@ def main() -> int:
     check_gaps_coverage(papers, errors)
     check_explainers(errors)
     check_certifications(errors)
+    check_badges(papers, errors)
     check_simple_total("README.md", papers, errors)
     check_simple_total("docs/GAPS.md", papers, errors)
     check_simple_total("CLAUDE.md", papers, errors)

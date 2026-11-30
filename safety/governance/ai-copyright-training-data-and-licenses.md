@@ -1,7 +1,7 @@
 # AI Copyright, Training Data and Model Licenses: What a Builder Needs to Know
 
 **In one line:** Sort any AI copyright question into one of four buckets (how the model was trained, what it outputs, what you feed it, what licence you accepted) and know which one is yours to manage.
-**Last reviewed:** 2026-11-15
+**Last reviewed:** 2026-11-30
 
 ---
 
@@ -33,10 +33,10 @@ Model makers train on very large collections of text, images and code, much of i
 
 **The law is not settled and differs by place.**
 
-- In the United States the question is mostly fair use. In 2025 two federal district courts in California ruled on it in book-training cases (Bartz v. Anthropic and Kadrey v. Meta). Both rulings went in the defendants' favour on the records before them, but they used different reasoning, and one judge stressed that other plaintiffs with better evidence of harm to their market could win. Another district court (Thomson Reuters v. Ross, Delaware) found that training a non-generative legal search tool was not fair use. Appeals and further cases were pending when this page was written.
-- Separately, the Bartz case showed that *how* the data was obtained matters: the court treated copies from pirate libraries differently from books the company bought, and the case ended in a large settlement. If you assemble training data yourself, where it came from is a legal fact, not a detail.
+- In the United States the question is mostly fair use. In June 2025 two judges in the Northern District of California ruled on it in book-training cases. In Bartz v. Anthropic (23 June 2025) the court held that training on lawfully bought books was fair use. In Kadrey v. Meta (25 June 2025) the court granted Meta summary judgment on fair use, but only for the 13 named authors and on the record before it, and the judge stressed that plaintiffs with better evidence of harm to their market could win. The two used different reasoning. Kadrey was still going in the district court in 2026, with other claims added. In Thomson Reuters v. Ross, a district court in Delaware held in February 2025 that using Westlaw headnotes to train a non-generative legal search tool was not fair use, and the Third Circuit affirmed on 29 September 2026, the first federal appeals ruling on fair use in AI training. That case did not involve generative AI. Many other cases were pending when this page was reviewed.
+- Separately, the Bartz case showed that *how* the data was obtained matters: the court did not extend fair use to the library of copies downloaded from pirate sites, which was headed for a jury trial. The case then settled for $1.5 billion, with final court approval on 20 July 2026, and Anthropic agreed to destroy the pirated datasets. If you assemble training data yourself, where it came from is a legal fact, not a detail.
 - In the European Union the Copyright in the Digital Single Market Directive (2019/790), Article 4, allows text and data mining unless the rights holder has reserved their rights in a machine-readable way. The AI Act then asks general-purpose model providers to have a copyright policy that respects those reservations (Article 53(1)(c)) and to publish a summary of training content (Article 53(1)(d)). See [EU AI Act compliance](./eu-ai-act-compliance.md).
-- In the United Kingdom, a High Court decision in Getty Images v. Stability AI (2025) rejected the claim that the trained model itself was an infringing copy. It was a narrow ruling on that claim and is not a general licence to train on anything.
+- In the United Kingdom, the High Court in Getty Images v. Stability AI (judgment 4 November 2025) rejected the claim that the Stable Diffusion model itself was an infringing copy, because it did not store copies of Getty's works. Getty had dropped its main claim about the training itself during the trial, so the court did not decide whether training was lawful. Getty appealed, and the Court of Appeal heard the case in November 2026 with no decision yet when this page was reviewed. It is not a general licence to train on anything.
 
 **Why it matters to you even if you never train a model.** Disputes can lead to a model being withdrawn, retrained or restricted, and to vendor terms changing. That is a supply risk, the same kind you manage for any dependency. Ask vendors three things: do they publish what they trained on (a summary is a start), do they offer an IP indemnity for outputs, and what are the conditions on that indemnity.
 
@@ -46,7 +46,7 @@ Model makers train on very large collections of text, images and code, much of i
 
 Two separate problems live here, and they point in opposite directions.
 
-**Problem A: can your output infringe someone else's work?** Models can sometimes reproduce text, code or images from their training data, especially when the prompt names a specific work or when a passage appears many times in the data. An image model asked for a famous character will often draw it. You publish the output, so you are the one who publishes the copy.
+**Problem A: can your output infringe someone else's work?** Models can sometimes reproduce text, code or images from their training data, especially when the prompt names a specific work or when a passage appears many times in the data. An image model asked for a famous character will often draw it. You publish the output, so you are the one who publishes the copy. Courts are starting to treat this memorisation as copying by the model maker too: in GEMA v. OpenAI (11 November 2025) the Munich Regional Court held that song lyrics memorised by OpenAI's models were reproduced in the models and in their outputs without a licence. That was a first-instance judgment, not final.
 
 Practical rules:
 
@@ -55,7 +55,7 @@ Practical rules:
 3. For images, see [diffusion models](../../learn/concepts/diffusion-models.md) for how they learn, and treat brand logos, characters and celebrity likenesses as off limits unless you hold the rights.
 4. A human review step before publication catches most of the obvious cases.
 
-**Problem B: can you own the output?** In the United States, the Copyright Office has said in its report on copyrightability (January 2025, at copyright.gov/ai) that copyright protects human authorship. Prompts alone, in its view, do not give enough control over the output to make the user the author, though human-made selection, arrangement and edits can be protected. A federal appeals court in Thaler v. Perlmutter (D.C. Circuit, 2025) confirmed that a work with no human author cannot be registered. Other countries take different positions.
+**Problem B: can you own the output?** In the United States, the Copyright Office said in Part 2 of its Copyright and Artificial Intelligence report (Copyrightability, 29 January 2025) that copyright protects human authorship. Prompts alone, in its view, do not give enough control over the output to make the user the author, though human-made selection, arrangement and edits can be protected. A federal appeals court in Thaler v. Perlmutter (D.C. Circuit, March 2025) confirmed that a work with no human author cannot be registered, and the Supreme Court declined to hear the case on 2 March 2026. Other countries take different positions.
 
 What this means in practice: text or images that are purely machine generated may have thin or no copyright protection, so a competitor may be free to copy them. If an asset matters to your business (a logo, a game character, a core document), make a human the real author of it and keep drafts that show their contribution.
 
@@ -127,9 +127,12 @@ If you cannot answer one, that is where to ask a lawyer.
 
 ## Sources
 
-- US Copyright Office, Copyright and Artificial Intelligence, reports and guidance. https://www.copyright.gov/ai/ (copyrightability report, January 2025). Checked from memory of the published report, not re-fetched on 2026-11-15; confirm against the site.
-- Thaler v. Perlmutter, US Court of Appeals for the D.C. Circuit (2025): human authorship requirement.
-- Bartz v. Anthropic and Kadrey v. Meta, US District Court for the Northern District of California (June 2025); Thomson Reuters v. Ross Intelligence, US District Court for the District of Delaware (2025). Check each docket for appeals and settlements.
-- Getty Images v. Stability AI, High Court of England and Wales (2025).
+- US Copyright Office, Copyright and Artificial Intelligence: Part 2, Copyrightability (29 January 2025) and Part 3, Generative AI Training (pre-publication version, 9 May 2025). https://www.copyright.gov/ai/ (checked 2026-11-30)
+- Thaler v. Perlmutter, 130 F.4th 1039 (D.C. Cir. 2025): human authorship requirement; certiorari denied, Supreme Court No. 25-449 (2 March 2026). https://www.supremecourt.gov/docket/docketfiles/html/public/25-449.html
+- Bartz v. Anthropic, N.D. Cal. (No. 24-cv-05417): fair use order (23 June 2025); $1.5 billion settlement, final approval 20 July 2026 (Authors Guild: https://authorsguild.org/news/court-grants-final-approval-anthropic-copyright-settlement/).
+- Kadrey v. Meta Platforms, 788 F. Supp. 3d 1026 (N.D. Cal. 2025); in March 2026 the court let the authors add a contributory infringement claim. Copyright Office summary: https://www.copyright.gov/fair-use/summaries/Kadrey-v-Meta-Platforms-Inc-788-F-Supp-3d-1028-ND-Cal-2025.pdf
+- Thomson Reuters v. Ross Intelligence, D. Del. (11 February 2025), affirmed by the US Court of Appeals for the Third Circuit, No. 25-2153 (29 September 2026). https://www2.ca3.uscourts.gov/opinarch/252153p.pdf
+- GEMA v. OpenAI, Landgericht München I, 42 O 14139/24 (11 November 2025), first instance. EU IP Helpdesk summary: https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/german-court-rules-favour-music-rights-management-organisation-against-openai-nyt-vs-openai-dispute-2025-11-14_en
+- Getty Images v. Stability AI [2025] EWHC 2863 (Ch), High Court of England and Wales (4 November 2025); appeal to the Court of Appeal heard November 2026, undecided at review. Check each docket for later appeals and settlements.
 - Directive (EU) 2019/790 on copyright in the Digital Single Market, Article 4; Regulation (EU) 2024/1689 (AI Act), Article 53(1)(c) and (d).
 - Each model's own licence file and each vendor's current terms: read the live text, they change.

@@ -28,7 +28,7 @@ History: on 2026-10-21 the combined `cloud-data-ai-security-zero-to-hero` repo s
 - `scripts/build_flashcards.py` - Fills `flashcards.csv` for certs with NO deck (exam logistics from `fact-sheet.md` + `- **Term** - definition` lines in `notes/`; 15 cards minimum, 300 max). Hand-written decks are never touched; only certs listed in `certifications/flashcards-generated.txt` are owned and refreshed. Run by `build_manifest.py`; `--report` lists certs still without a deck, `--check` fails on a stale owned deck (stdlib only)
 - `scripts/add_cross_links.py` - Regenerates the "Related in This Collection" footer on each summary (stdlib only, idempotent)
 - `scripts/check_links.py` - Validates relative Markdown links (used by CI)
-- `scripts/check_counts.py` - Fails CI when a hand-typed count drifts from `papers.json`: BROWSE.md's per-category and badge tallies, the glossary term count in `docs/GLOSSARY.md` and README, `docs/GAPS.md`'s coverage map (which must account for every paper), and `certifications/certs.json` against the tree plus README's Certifications badge
+- `scripts/check_counts.py` - Fails CI when a hand-typed count drifts from `papers.json`: BROWSE.md's per-category and badge tallies, the glossary term count in `docs/GLOSSARY.md` and README, `docs/GAPS.md`'s coverage map (which must account for every paper), `certifications/certs.json` against the tree, and README's Papers, Explainers, Guides and Certifications badges
 - `scripts/measure_sources.py` - **The only networked script, and not part of the pipeline.** Fetches each paper's source PDF, counts words with `pdftotext`, and caches the result in `source_lengths.json`. Run by hand when papers are added
 - `source_lengths.json` - Committed cache of per-paper source word counts. `build_manifest.py` reads it offline to compute the landing page's compression figures, so the normal build stays stdlib-only and network-free
 - `scripts/site_hooks.py` - MkDocs hook (`hooks:` in mkdocs.yml): per-page meta description, a short search `<title>` ("<Short name> Paper Summary (<year>)"), schema.org JSON-LD (BreadcrumbList, WebSite, Article with `isBasedOn` the original paper) and noindex on the templates. Odd short names go in its `SEO_SHORT` map. Cert pages (`certifications/`) get a cert-named description and an exam-code title from `certs.json`
@@ -47,6 +47,7 @@ History: on 2026-10-21 the combined `cloud-data-ai-security-zero-to-hero` repo s
 - `docs/COMPARISONS.md` - Decision guides
 - `docs/GLOSSARY.md` - Term definitions
 - `docs/GAPS.md` - Coverage map + queued papers (update when adding or spotting a gap)
+- `docs/FEATURES.md`, `docs/CONTENT-GAPS.md`, `docs/content-gaps-*`, `docs/VERIFICATION-*` - repo-internal (feature catalogue, gap reviews, fact passes): kept off the site by `exclude_docs` in mkdocs.yml and out of the word counts by `REPO_DOCS`; keep the two lists in step
 - `assets/brand/` - Banner images used by the README promo block (mirrored into `site-build/` by the build script)
 
 ## Purpose / Usage
