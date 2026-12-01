@@ -241,7 +241,7 @@ The first-party line-up splits by job. The table below is what Google lists as o
 
 | Model ID | Role | Token limits | Price | Retires |
 |----------|------|--------------|-------|---------|
-| `gemini-4-argon` | Frontier model for deep, complex work | 1,048,576 shared by input and output | $2 / $10 through 2026-11-30, then $4 / $20 | Oct 13, 2027 or later |
+| `gemini-4-argon` | Frontier model for deep, complex work | 1,048,576 shared by input and output | $4 / $20 since 2026-12-01 (introductory $2 / $10 ended 2026-11-30) | Oct 13, 2027 or later |
 | `gemini-3.8-flash` | Workhorse: the default in this guide | 1,048,576 in, 65,536 out | $0.75 / $3.75 through 2026-12-31, then $1.50 / $7.50 | Sep 2, 2027 or later |
 | `gemini-3.5-flash` | Previous workhorse; supports tuning | 1,048,576 in, 65,536 out | $1.50 / $9 | May 19, 2027 or later |
 | `gemini-3.5-flash-lite` | High-volume, low-cost classification, routing and extraction; supports tuning | 1,048,576 in, 65,536 out | $0.30 / $2.50 | Jul 21, 2027 or later |
@@ -3026,11 +3026,11 @@ Analysis (JSON):"""
 
 ### Pricing Models
 
-Gemini bills per token, split by input and output, with output including the model's reasoning. Prices move and two of these are promotional, so check the [pricing page](https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing) before quoting one. Global-endpoint prices as of 2026-11-06, per 1M tokens:
+Gemini bills per token, split by input and output, with output including the model's reasoning. Prices move and one of these is still promotional (checked 2026-12-01), so check the [pricing page](https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing) before quoting one. Global-endpoint prices as of 2026-11-06, per 1M tokens:
 
 | Model | Input | Output | Notes |
 |-------|-------|--------|-------|
-| `gemini-4-argon` | $2.00 | $10.00 | Through 2026-11-30, then $4 / $20 |
+| `gemini-4-argon` | $4.00 | $20.00 | Since 2026-12-01 (introductory $2 / $10 ended 2026-11-30) |
 | `gemini-3.8-flash` | $0.75 | $3.75 | Through 2026-12-31, then $1.50 / $7.50 |
 | `gemini-3.5-flash` | $1.50 | $9.00 | |
 | `gemini-3.5-flash-lite` | $0.30 | $2.50 | |

@@ -27,16 +27,16 @@ Built for **every kind of technologist**, across 21 role-targeted learning paths
 
 [![Start a 7-day free trial](https://img.shields.io/badge/Start%207--Day%20Free%20Trial-000000?style=for-the-badge&logo=rocket&logoColor=white)](https://gitgood.dev)
 
-**$8/month** or **$64/year** after the trial. Free tier needs no card: 20 practice questions, the free coding challenges, streaks, achievements, and the job board.
+**$8/month** or **$48/year** after the trial. A free account needs no card.
 
 <details class="promo" markdown="1">
 <summary>What's inside gitGood.dev</summary>
 
 **Roles** - backend, frontend, full-stack and mobile development, SRE and DevOps, platform engineering, cloud and solutions architecture, security engineering, machine learning and AI engineering, data science, data analytics, data engineering, QA and SDET, engineering management, product management, TPM, and new grads breaking into tech.
 
-**Cloud certification practice exams** - 13 banks and 608 original scenario-style questions (never brain dumps), with per-domain scoring and a timed exam simulator: AWS Cloud Practitioner CLF-C02, Solutions Architect Associate SAA-C03 and Developer Associate DVA-C02; Azure AZ-900, AZ-104, AZ-305 and AI-900; Google Cloud Digital Leader and Associate Cloud Engineer; Kubernetes CKA and CKAD; CompTIA Security+; HashiCorp Terraform Associate.
+**Cloud certification practice exams** - 49 exams and 2,500+ original scenario-style questions (never brain dumps), with per-domain scoring and a timed exam simulator: AWS, Azure, Google Cloud, Kubernetes (CKA, CKAD, CKS, KCNA), CompTIA Security+, Cisco CCNA, GitHub, HashiCorp Terraform and Vault, ISC2, Databricks, Snowflake and Anthropic.
 
-**Everything else** - 1,950+ practice questions across 34 categories · coding challenges with real sandboxed execution in JavaScript, Python and TypeScript · a 45-problem SQL playground · 32 system design walkthroughs including LLM inference and RAG · behavioral and STAR interview prep · curated interview packs for 39 companies · AI mock interviews · AI resume reviews · salary negotiation coaching · a live tech job-market pulse and job board.
+**Everything else** - 3,500+ practice questions across 45+ categories · 300+ coding challenges with real sandboxed execution in JavaScript, Python, Java and Go · a 50+ problem SQL playground · 32 system design walkthroughs including LLM inference and RAG · behavioral and STAR interview prep · company interview prep packs · AI mock interviews · AI resume reviews · salary negotiation coaching · a live tech job-market pulse and job board.
 
 </details>
 

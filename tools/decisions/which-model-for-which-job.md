@@ -20,7 +20,7 @@ Prices are list prices per million tokens, input / output, standard tier, from e
 
 | Tier | Anthropic (Claude) | OpenAI | Google (Gemini) |
 |---|---|---|---|
-| **Frontier** | Claude Fable 5.1 (`claude-fable-5-1`), $10 / $50: "for demanding reasoning and long-horizon agentic work" | GPT-6 Astra (`gpt-6-astra`), $10 / $50: "most capable model for the most demanding work" | Gemini 4 Argon (`gemini-4-argon`), $2 / $10 promotional through 30 Nov 2026, then $4 / $20 |
+| **Frontier** | Claude Fable 5.1 (`claude-fable-5-1`), $10 / $50: "for demanding reasoning and long-horizon agentic work" | GPT-6 Astra (`gpt-6-astra`), $10 / $50: "most capable model for the most demanding work" | Gemini 4 Argon (`gemini-4-argon`), $4 / $20 (introductory $2 / $10 ended 30 Nov 2026) |
 | **Strong default** | Claude Opus 5.5 (`claude-opus-5-5`), $4 / $20: Anthropic's suggested starting point "for most workloads" | GPT-6.1 Sol (`gpt-6.1-sol`), $2 / $10: "near-Astra performance... at a lower cost" | Gemini 3.1 Pro Preview, $2 / $12 (up to 200k-token prompts) |
 | **Fast mid tier** | Claude Sonnet 5.5 (`claude-sonnet-5-5`), $2 / $10: "the best combination of speed and intelligence" | (Sol covers this tier) | Gemini 3.8 Flash (`gemini-3.8-flash`), $0.75 / $3.75 promotional through 31 Dec 2026, then $1.50 / $7.50 |
 | **Small / high volume** | Claude Haiku 5.5 (`claude-haiku-5-5`), from $0.10 / $0.50: "classification, extraction, and routing" | GPT-6 Luna (`gpt-6-luna`), $0.10 / $0.50: "focused, high-volume tasks" | Gemini 3.5 Flash-Lite, $0.30 / $2.50 |

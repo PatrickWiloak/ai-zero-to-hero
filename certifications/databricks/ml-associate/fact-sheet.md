@@ -4,6 +4,8 @@ last-updated: 2026-11-07
 
 # Databricks Machine Learning Associate - Fact Sheet
 
+> **Exam change on December 9, 2026.** Databricks' [transition exam guide](https://www.databricks.com/sites/default/files/2026-11/Databricks-Certified-Machine-Learning-Associate-Transition-Exam-Guide-Dec-9-2026.pdf) (updated November 10, 2026) says the current exam runs through December 8, 2026; from December 9 the new exam has 45 scored questions (was 48), is English-only at first, and its outline replaces Hyperopt with Optuna for distributed tuning and adds monitoring to Section 4 (Model Deployment and Monitoring, 13%). This guide still follows the current outline; checked 2026-12-01.
+
 ## Exam Overview
 
 **Exam Name:** Databricks Certified Machine Learning Associate

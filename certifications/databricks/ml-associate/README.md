@@ -2,6 +2,9 @@
 
 **Last reviewed:** 2026-11-07. Logistics and outline checked against the [official exam page](https://www.databricks.com/learn/certification/machine-learning-associate) and the [exam guide PDF](https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Machine-Learning-Associate-Exam-Guide-August-2026.pdf) (title "August 2026"; its update table still shows March 1, 2025 for publication and update).
 
+> **Exam change on December 9, 2026.** Databricks' [transition exam guide](https://www.databricks.com/sites/default/files/2026-11/Databricks-Certified-Machine-Learning-Associate-Transition-Exam-Guide-Dec-9-2026.pdf) (updated November 10, 2026) says the current exam runs through December 8, 2026; from December 9 the new exam has 45 scored questions (was 48), is English-only at first, and its outline replaces Hyperopt with Optuna for distributed tuning and adds monitoring to Section 4 (Model Deployment and Monitoring, 13%). This guide still follows the current outline; checked 2026-12-01.
+
+
 ## Exam Overview
 
 The certification assesses whether you can use Databricks for basic machine learning tasks: AutoML, Unity Catalog and selected MLflow features, data exploration and feature engineering, model training, tuning and evaluation, and deployment. Passing means you can complete basic ML tasks with Databricks and its tools.

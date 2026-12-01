@@ -29,7 +29,7 @@ Read-only fleet audit (9 agents, nothing changed). Each line: effort S (<half da
 ## AI Zero to Hero (2026-10-21)
 
 - [x] 2026-11-07 Cross-site learning paths (7 routes, `learn/start-here/learning-paths.md`, byte-identical in all four repos, linked from which-site, learn hub and home). Pushed and live (`3129d96` on origin/main, checked 2026-11-24).
-- [ ] 2026-12-07 re-verify every link in `learn/start-here/learning-paths.md` against each repo's `git ls-files` (script: loop the URLs through the four trees) and the matching certs against current exam codes.
+- [x] ✅ 2026-12-01 all 79 URLs 200; AI-102 -> AI-103 and DVA-C02 -> DVA-C03 links swapped (same in cloud; data/security port tracked in cloud TODO). Was: 2026-12-07 re-verify every link in `learn/start-here/learning-paths.md` against each repo's `git ls-files` (script: loop the URLs through the four trees) and the matching certs against current exam codes.
 - [x] 2026-10-21 Six guide pillars shipped (98 pages: learn, work, build, tools, safety, careers); site renamed "AI Zero to Hero". Plan: `~/.cache/ai-z2h/PLAN.md`.
 - [x] 2026-10-21 Repo renamed `ai-zero-to-hero`; site on `ai.noblerworks.com` (Route 53 CNAME, NW) + robots.txt; no redirects from older names.
 - [x] ✅ 2026-10-31 sitemap submitted via API (read, 712 URLs, 0 errors; Request indexing skipped, UI only); 2026-11-01 Patrick (moved from 10-28): Search Console `sc-domain:noblerworks.com` (add if missing) -> submit `https://ai.noblerworks.com/sitemap.xml`, Request indexing on `/`. Replaces the old URL-prefix steps below.
@@ -38,7 +38,8 @@ Read-only fleet audit (9 agents, nothing changed). Each line: effort S (<half da
 - [x] ~~2026-11-13 Claude: run the untested code in `build/projects/{chatbot-in-an-afternoon,structured-extraction-pipeline,voice-agent,prompt-injection-red-team}.md` via `AnthropicBedrock` on `noblerworks-ai`~~ ✅ 2026-11-15 all 4 pass as written, no bugs; batch.py params only (no Batches on Bedrock), voice mic/TTS stubbed; "Tested on" line on each page
 - [ ] run `build/projects/{build-a-coding-agent-loop,evaluate-an-agent-end-to-end}.md` against the live API (tested with a scripted stand-in model only) and replace the illustrative output.
 - [x] 2026-10-21 Refreshed the gen-AI table, prices and SDK samples in `tools/comparisons/cloud-ai-ml-services.md` from vendor pages.
-- [ ] 2026-12-01: re-check prices in `learn/concepts/ai-cost-basics.md` + `tools/comparisons/cloud-ai-ml-services.md` (Gemini 4 Argon promo ends 11-30, 3.8 Flash 12-31). Also `certifications/gcp/genai/` (states both promo and later rates).
+- [x] ✅ 2026-12-01 Argon now $4 / $20 (Google pricing page); vertex-ai notes, cloud-ai-ml-services, which-model updated; 3.8 Flash promo still to 12-31. Was: re-check prices in `learn/concepts/ai-cost-basics.md` + `tools/comparisons/cloud-ai-ml-services.md` (Gemini 4 Argon promo ends 11-30, 3.8 Flash 12-31). Also `certifications/gcp/genai/` (states both promo and later rates).
+- [ ] 2027-01-02 Gemini 3.8 Flash promo ended 12-31: set its post-promo price ($1.50 / $7.50 per the notes) in `vertex-ai.md`, `cloud-ai-ml-services.md`, `which-model-for-which-job.md` after checking Google's pricing page.
 - [ ] Run `certifications/gcp/genai/` code samples against the live API: migrated by script to google-genai, checked for syntax and SDK shape only (2026-11-06). ✏️ 2026-11-25 the three notes now say the code was not run here.
 - [x] 2026-11-16 done: Add PMLE flashcards for monitoring, Model Garden and Model Armor (`certifications/gcp/machine-learning-engineer/flashcards.csv`). ✏️ card-fix: added 16 PMLE flashcards (monitoring, Model Garden, Model Armor) to flashcards.csv and updated the deck count in certifications/README.md (26→42); not run, Bash was refus
 - [x] 2026-10-22 OSWorld-Verified top scores confirmed on the official leaderboard; `computer-use-agents.md` now cites them.
@@ -46,7 +47,7 @@ Read-only fleet audit (9 agents, nothing changed). Each line: effort S (<half da
 - [ ] Next pillar page: AI news digest + RSS. (Paper lineage graph skipped 2026-10-21: `papers.json` has no builds-on/citation field, so it could only be hand-typed; add that field first.)
 - [x] 2026-10-21 Split from cloud-data-ai-security-zero-to-hero on 2026-10-21; AI cert guides wired in as `certifications/` (index `certs.json`, generated hub + nav, flashcard pages).
 - [x] 2026-11-07 Flashcard generator ported (`scripts/build_flashcards.py`, runs in `build_manifest.py`); decks added for CCDV-F (35) and Databricks GenAI Associate (20).
-- [ ] 2026-11-22 Flashcards still missing (hub shows "-"): add `- **Term** - definition` Key terms to Databricks ML Professional notes (ML Associate done 2026-11-07) (verify vs docs), NVIDIA ADS + GenAI LLMs Professional after the rewrite; `python3 scripts/build_flashcards.py --report` lists them.
+- [ ] 2026-12-15 (✏️ 2026-12-01 re-dated from 11-22: not reached, size M) Flashcards still missing (hub shows "-"): add `- **Term** - definition` Key terms to Databricks ML Professional notes (ML Associate done 2026-11-07) (verify vs docs), NVIDIA ADS + GenAI LLMs Professional after the rewrite; `python3 scripts/build_flashcards.py --report` lists them.
 - [x] 2026-11-07 "Check yourself" quiz (3-4 questions, collapsed answers) added to all 38 `learn/concepts/` pages; strict build verified. When a concepts page changes, re-check its quiz still matches the text.
 - [ ] 2027-04-19: re-review every guide page (180-day stale warning starts).
 
@@ -54,19 +55,19 @@ Read-only fleet audit (9 agents, nothing changed). Each line: effort S (<half da
 
 - [x] 2026-10-21 AI-901 guide built (`certifications/azure/ai-901/`, notes, plan, 20-question bank, flashcards).
 - [x] 2026-10-22 AI-103 guide built (`certifications/azure/ai-103/`: 5 notes, plan, 51 flashcards, 30-question bank); AI-102 points at it.
-- [ ] 2026-12-01: re-check the AI-103 study guide change log (skills as of 2026-04-16) and preview status of agentic mode, memory, workflows in `certifications/azure/ai-103/`.
+- [x] ✅ 2026-12-01 study guide still "skills measured as of April 16, 2026"; Foundry workflows, memory and Content Understanding agentic mode (2026-06-01-preview) all still preview on Learn. Was: re-check the AI-103 study guide change log (skills as of 2026-04-16) and preview status of agentic mode, memory, workflows in `certifications/azure/ai-103/`.
 - [x] 2026-11-13 not run, by decision (Patrick 2026-11-13: no Azure spend for study notes); each notes page now says the samples come from Microsoft docs and were not executed here. Was: needs an Azure AI Foundry project + model deployment in sub `db9adf45`, billed against the $10 `nw-monthly` budget) run the AI-103 note code (`certifications/azure/ai-103/notes/*.md`); samples are copied from Microsoft docs, not executed here.
 - [x] 2026-10-22 AI-901 duration added (45 min, Microsoft's Fundamentals figure); question count is not published by Microsoft.
 - [x] 2026-10-22 NVIDIA codes confirmed on nvidia.com: NCP-NET -> NCP-AIN, NCP-USD -> NCP-OUSD, NCA-MMGA -> NCA-GENM; names, logistics, blueprints and dirs fixed.
 - [x] 2026-11-07 NCP-AIN rewritten to the 6-section blueprint (notes 01-06, bank 30, generated flashcards).
 - [x] 2026-11-07 NCP-OUSD rewritten to the 8-section blueprint and NVIDIA's study guide v1.1.0 (notes 01-08 with real `usd-core` 0.26.11 output, bank 30, generated flashcards).
 - [x] 2026-11-07 NCA-GENM rewritten to the 7-section blueprint (notes 01-07 with CPU PyTorch, scikit-learn and spaCy output, bank 30, generated flashcards; $125, 1 hour, 50 questions confirmed on nvidia.com).
-- [ ] 2026-12-01: NCA-GENM: fetch the unread reading-list items (Prompt Engineering Guide, Molnar, FID paper, HF Evaluate, data augmentation), run a CLIP-conditioned diffusion example on a GPU, recheck the 50 versus 50-60 question count.
+- [ ] 2026-12-15 (✏️ 2026-12-01 re-dated: not reached, size M) NCA-GENM: fetch the unread reading-list items (Prompt Engineering Guide, Molnar, FID paper, HF Evaluate, data augmentation), run a CLIP-conditioned diffusion example on a GPU, recheck the 50 versus 50-60 question count.
 - [ ] 2026-12-15: NCP-OUSD gaps: run `usdchecker`/`usdcat` from a full USD build (`build_usd.py`); find an in-memory resolver example. ✏️ 2026-11-25 fetched + written up: Conceptual Data Mapping, ASWF + NVIDIA asset structure, file format plug-ins, SceneIndex plug-ins, BUILDING.md.
-- [ ] 2026-12-01: NCP-AIN gaps to fill from NVIDIA docs: DSX Air user guide, ibdiagnet manual, SuperNIC congestion control, OpenSM SM priority, PFC watchdog, cl-resource-query sample output (`certifications/nvidia/ai-networking-professional/README.md` lists them); recheck exam page for price and lab detail.
+- [ ] 2026-12-15 (✏️ 2026-12-01 re-dated: not reached, size M) NCP-AIN gaps to fill from NVIDIA docs: DSX Air user guide, ibdiagnet manual, SuperNIC congestion control, OpenSM SM priority, PFC watchdog, cl-resource-query sample output (`certifications/nvidia/ai-networking-professional/README.md` lists them); recheck exam page for price and lab detail.
 - [x] 2026-11-07 NCP-AIN price ($500) and lab ("Hands-on lab: Yes") confirmed on the nvidia.com exam page (https://www.nvidia.com/en-us/learn/certification/ai-networking-professional/); README, fact sheet, flashcards, careers guide updated.
 - [x] 2026-10-22 MLA-C01 guide: real logistics (130 min, 65 q) and verified MLA-C02 beta facts (ME1-C02, $75, 170 min, 85 q, GA TBD).
-- [ ] 2026-12-01: MLA-C02 GA date on aws.amazon.com? Rechecked 2026-11-07: still "TBD: GA registration opens / GA delivery begins" (beta ME1-C02, $75, 170 min, 85 q; exam guide at docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/). If announced, build `aws/associate/ml-engineer-mla-c02` from that guide [H].
+- [ ] 2026-12-15 (✏️ 2026-12-01 re-dated: AWS page still "MLA-C02 (Updated - Beta)", ME1-C02, no GA date) MLA-C02 GA date on aws.amazon.com? Rechecked 2026-11-07: still "TBD: GA registration opens / GA delivery begins" (beta ME1-C02, $75, 170 min, 85 q; exam guide at docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/). If announced, build `aws/associate/ml-engineer-mla-c02` from that guide [H].
 - [x] 2026-10-22 Anthropic: CPES confirmed not an exam (study track, invented logistics removed); CCAO-F and CCAR-P weights match the v1.0 exam guide PDFs.
 - [ ] New-guide candidates (verify codes): AWS AI Business Strategist (beta), NVIDIA NCA-ADS, NCP-ARI.
 - [x] 2026-10-22 Vertex AI -> Agent Platform names swept in `certifications/gcp/` (PMLE + GAL exam guides use only new names); PMLE domains set to the 2026-06-01 guide.
@@ -78,7 +79,8 @@ Read-only fleet audit (9 agents, nothing changed). Each line: effort S (<half da
 - [x] 2026-10-22 GAL README, strategy, notes 04 and fact sheet now give the guide's 30/35/20/15 weights.
 - [x] 2026-11-06 Databricks ML Associate README + fact-sheet header on the official 4 sections (48 scored, pass mark unpublished); genai README aligned with its fact sheet, old service names fixed.
 - [x] 2026-11-07 Databricks ML Associate rebuilt on the 4-section outline (notes 01-04 run locally with real output, fact sheet, plan, scenarios, strategy, 30-question bank at 11/6/9/4, 76 generated flashcards). Unity Catalog feature table and serving code is marked not run.
-- [ ] 2026-12-01: re-check Databricks ML Associate exam guide (its update table still says March 1, 2025 while the title says August 2026) and Hyperopt status (gone from Runtime ML after 16.4 LTS ML).
+- [ ] 2026-12-09 Rebuild `certifications/databricks/ml-associate/` for the new exam live 12-09 (45 scored Q, Optuna replaces Hyperopt, Section 4 adds monitoring; transition guide PDF linked in its README notice) [H].
+- [x] ✅ 2026-12-01 Databricks published a transition guide (updated 11-10): new exam from 2026-12-09; notice added to README + fact-sheet; Hyperopt gone after 16.4 LTS ML confirmed. Was: re-check Databricks ML Associate exam guide (its update table still says March 1, 2025 while the title says August 2026) and Hyperopt status (gone from Runtime ML after 16.4 LTS ML).
 - [ ] 2027-02-01: re-check GH-300 outline (Spark retired 2026-08-31 but listed; duplicate "GitHub Copilot features" line) and Databricks guide (KA, Supervisor now legacy).
 - [x] ✅ 2026-11-06 spot-check: LUIS notes moved to CLU; PaLM + AutoML banners added (Microsoft/Google pages). Rewrite below.
 - [x] 2026-11-06 rewrote `certifications/gcp/genai` off PaLM/Codey onto Gemini 3.8 Flash and `google-genai`; banners removed; PaLM/Codey kept as one history note.
@@ -110,7 +112,7 @@ Read-only fleet audit (9 agents, nothing changed). Each line: effort S (<half da
 - [x] ~~IndexNow first submission~~ ✅ done 2026-09-30: the deploy step's first run was accepted
       (HTTP 202, all 189 URLs). If a later run 403s, check `<site>/<key>.txt` is served
       (key in `.github/site/indexnow-key.txt`) and rerun `python3 scripts/notify_indexnow.py --all`.
-- [ ] 2026-12-06 check: GSC URL Inspection on https://ai.noblerworks.com/ (`sc-domain:noblerworks.com`) reads "Submitted and indexed". ✏️ 2026-11-22 FAIL via API (WIF, nobler-reporting): still "Crawled - currently not indexed", last crawl 2026-10-21, fetch OK, canonical self. Pat: Request indexing in the GSC UI (API can't).
+- [ ] 2026-12-06 check: GSC URL Inspection on https://ai.noblerworks.com/ (`sc-domain:noblerworks.com`) reads "Submitted and indexed". ✏️ 2026-11-22 FAIL via API (WIF, nobler-reporting): still "Crawled - currently not indexed", last crawl 2026-10-21, fetch OK, canonical self. Pat: Request indexing in the GSC UI (API can't). ✏️ 2026-12-01 API: still "Crawled - currently not indexed", last crawl 2026-10-21.
 - [x] ✅ 2026-11-07 PASS (sitemap read 11-06, 712 URLs, 0 errors; 380 pages with impressions, `sc-domain:noblerworks.com`) **2026-11-01 check** (re-dated 2026-10-15 after the FAIL below; was 2026-10-14): Search Console -> Sitemaps shows `sitemap.xml` as read with ~190 URLs and
       Pages -> Indexed above zero (old URL-prefix property for the github.io URL, retired,
       owners pat@noblerworks.com and the `nobler-reporting` service account).
@@ -119,7 +121,7 @@ Read-only fleet audit (9 agents, nothing changed). Each line: effort S (<half da
       impressions 09-15..10-14. The sitemap itself is fine (200, `application/xml`, 189 `<loc>`). Read via the GSC
       API as `nobler-reporting` (WIF, gitgood.dev `scripts/analytics/wif-auth.ts`). Next (Pat, 2026-10-28, browser):
       URL Inspection -> Request indexing on the home page, and resubmit the sitemap; then re-check 2026-11-01.
-- [ ] **2026-11-15 judge**: re-pull the referrers above; target Google + Bing referrals up versus the ✏️ 2026-11-07 re-dated 2026-11-15: Search Console/Bing referrer pull is Patrick's console step
+- [x] ✅ 2026-12-01 PASS for Google: GitHub referrers 645 views / 440 uniques in 14 days vs 5 / 5 baseline; Bing still absent (Bing Webmaster line below). **2026-11-15 judge**: re-pull the referrers above; target Google + Bing referrals up versus the ✏️ 2026-11-07 re-dated 2026-11-15: Search Console/Bing referrer pull is Patrick's console step
       2026-09-30 baseline, and search queries appearing in Search Console -> Performance.
       ✏️ 2026-10-30 (todo-sweep): re-dated 2026-11-06 - `gh api` (GitHub referrers) is blocked by this
       loop's Bash permissions, and Search Console Performance needs the GSC WIF script (node), which
