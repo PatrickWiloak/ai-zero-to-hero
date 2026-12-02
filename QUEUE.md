@@ -151,3 +151,38 @@ Do not change other text. Run the link checker.
 - `grep -qF '5.0 points' explainers/benchmarks/knowledge-and-reasoning.md`
 - `grep -qF '2.1 points' explainers/benchmarks/knowledge-and-reasoning.md`
 - `python3 scripts/check_links.py`
+
+## Q-005: Diagnosing an eval regression in the eval-harness project
+
+- status: approved
+- added: 2026-12-02
+- source: docs/content-gaps-2026-11-25.md, Wave 5 "Diagnosing an eval regression (deepen `build/projects/set-up-eval-harness.md` Step 5, which only detects one)"
+- allow: `build/projects/set-up-eval-harness.md`
+
+### Spec
+
+Step 5 of the project builds `diff.py`, which flags any case that passed in the baseline and fails in the candidate, and Step 6 says "The PR fails if any case regresses." Nothing tells the reader what to do when a case flips: whether it is a real regression or noise, or whether the judge or the model changed. Grepped the page for `nondetermin`, `flaky`, `variance`, `run-to-run`, `seed`, `rerun`: no match. Grepped `learn/concepts/evals-for-llms.md` for the same words: no match (it says only "The whole point is regression detection" and "Score must not regress more than X% on each metric").
+
+Covered elsewhere: learn/concepts/evals-for-llms.md (why to run evals before every prompt change, regression thresholds as a CI rule, no triage of a flip), explainers/concepts/sampling-and-decoding.md (line 56: temperature 0 does not guarantee identical outputs from a hosted API; the explainer, not a how-to), certifications/anthropic/claude-prompt-engineering-specialist/notes/06-prompt-evaluation-and-iteration.md (line 117: one bullet, judge inconsistent run-to-run, set temperature low), tools/comparisons/llm-observability.md (tool comparison, no triage steps), safety/security/ai-incident-response.md (incident lifecycle, not eval flips)
+
+Lines the change builds on:
+> build/projects/set-up-eval-harness.md:223: ## Step 5: Compare runs (regression detection)
+> build/projects/set-up-eval-harness.md:251: sys.exit(1 if regressions else 0)
+> build/projects/set-up-eval-harness.md:254: ## Step 6: CI integration
+
+Insert after the Step 5 code block (after line 252) and before line 254 a new heading `### Diagnosing a regression: real, noise, or changed instrument?` with no new vendor facts (the page's own harness only), covering:
+
+- A short table of three causes with the check for each: (1) run-to-run noise, since sampled model output and an LLM judge can both vary: run the baseline twice, count cases whose result flips with no change, and treat a case as a regression only if it fails in a majority of repeated runs (for example 3 runs); (2) a changed judge: the judge call uses `JUDGE_MODEL` and a rubric, so re-score the saved baseline answers with the new judge before blaming the candidate prompt; (3) a changed model version: record the model id in each `results/run-*.json` and compare ids before diffing.
+- A small code block, an optional `--repeat N` loop or a `flaky.py` snippet that reads two baseline result files and prints the ids whose `passed` differs, so the reader can measure their own flip rate.
+- One sentence linking `../../explainers/concepts/sampling-and-decoding.md` for why temperature 0 is not fully deterministic on a hosted API, and one linking `../../learn/concepts/evals-for-llms.md`.
+- One decision rule: a candidate with N more failures than the noise floor measured by the two baseline runs is a regression; otherwise raise the sample or add cases.
+
+Add a line to Verification: "Two runs of the unchanged prompt show your flip rate". Do not change other text. Run the link checker.
+
+### Done when
+
+- `grep -qF 'Diagnosing a regression: real, noise, or changed instrument?' build/projects/set-up-eval-harness.md`
+- `grep -qF 'flaky.py' build/projects/set-up-eval-harness.md`
+- `grep -qF 'sampling-and-decoding.md' build/projects/set-up-eval-harness.md`
+- `grep -qF 'flip rate' build/projects/set-up-eval-harness.md`
+- `python3 scripts/check_links.py`
