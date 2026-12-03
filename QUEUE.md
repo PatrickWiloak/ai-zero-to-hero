@@ -186,3 +186,61 @@ Add a line to Verification: "Two runs of the unchanged prompt show your flip rat
 - `grep -qF 'sampling-and-decoding.md' build/projects/set-up-eval-harness.md`
 - `grep -qF 'flip rate' build/projects/set-up-eval-harness.md`
 - `python3 scripts/check_links.py`
+
+## Q-006: Re-map the NCA-AIIO guide to NVIDIA's three-area exam blueprint
+
+- status: approved
+- added: 2026-12-03
+- source: docs/content-gaps-2026-11-25.md, Wave 1 table row "NCA-AIIO" (guide teaches 5 domains; vendor page shows 3 areas)
+- allow: `certifications/nvidia/ai-infrastructure-operations-associate/README.md`, `certifications/nvidia/ai-infrastructure-operations-associate/fact-sheet.md`, `certifications/nvidia/ai-infrastructure-operations-associate/practice-plan.md`, `certifications/nvidia/ai-infrastructure-operations-associate/strategy.md`, `certifications/nvidia/ai-infrastructure-operations-associate/flashcards.csv`, `certifications/practice-questions/nvidia-ai-infrastructure-operations-associate.md`, `careers/certifications/ai-certifications-guide.md`
+
+### Spec
+
+Source of truth: https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/ (fetched 2026-12-03). It shows: code NCA-AIIO, one hour, 50 questions, $125, valid two years, online and remotely proctored, English, prerequisite "A basic understanding of data center infrastructure", and three weighted areas: AI Infrastructure 40%, Essential AI Knowledge 38%, AI Operations 22%, each with a list of objectives (10, 8 and 4 when read). The builder re-fetches the page and copies the objective wording and logistics from it. No passing score was shown; keep "Not officially published". The guide today lists five domains and older logistics.
+
+Covered elsewhere: certifications/nvidia/ai-infrastructure-operations-associate/notes/01-gpu-fundamentals.md (GPU architecture, nvidia-smi, DCGM), certifications/nvidia/ai-infrastructure-operations-associate/notes/02-container-management.md (containers, NGC), certifications/nvidia/ai-infrastructure-operations-associate/notes/03-kubernetes-ops.md (GPU Operator, scheduling), certifications/nvidia/ai-infrastructure-operations-associate/notes/04-troubleshooting.md (GPU faults, monitoring), certifications/nvidia/ai-infrastructure-operations-associate/scenarios.md (operations scenarios), certifications/practice-questions/nvidia-ai-infrastructure-operations-associate.md (30 questions weighted to the old domains), certifications/practice-questions/nvidia-ai-infrastructure-professional.md (only links to this bank), certifications/README.md (hub row), certifications/nvidia/README.md (hub row), certifications/certs.json (registry entry), careers/certifications/ai-certifications-guide.md (price row), docs/content-gaps-2026-11-25.md (the review that found the mismatch), certifications/nvidia/ai-networking-professional/notes/01-ai-data-center-design.md (data center design, DPU), certifications/nvidia/ai-networking-professional/notes/02-spectrum-networking.md (BlueField, AI networking), certifications/nvidia/ai-networking-professional/flashcards.csv (DPU cards), certifications/nvidia/ai-infrastructure-professional/notes/02-gpu-clusters.md (clusters, power and cooling, Slurm), certifications/nvidia/ai-infrastructure-professional/notes/04-job-scheduling.md (job scheduling), certifications/nvidia/genai-llms-associate/notes/05-deployment-inference.md (NVIDIA inference software), certifications/nvidia/ai-operations-professional/notes/01-mlops-lifecycle.md (AI lifecycle and NVIDIA software), explainers/compute/ai-hardware-landscape.md (AI accelerators), explainers/compute/cost-of-training.md (energy and data centres), explainers/ecosystem/open-source-stack.md (software stack, schedulers)
+
+What is missing is only this guide's own correct blueprint, logistics and a map from each objective to study material. This item does not write new notes.
+
+Lines the change builds on:
+> certifications/nvidia/ai-infrastructure-operations-associate/README.md:9: **Number of Questions:** 50-60 questions
+> certifications/nvidia/ai-infrastructure-operations-associate/README.md:11: **Cost:** $135 USD
+> certifications/nvidia/ai-infrastructure-operations-associate/README.md:13: **Prerequisites:** Basic understanding of Linux administration and data center operations
+> certifications/nvidia/ai-infrastructure-operations-associate/README.md:15: ## Exam Domains
+> certifications/nvidia/ai-infrastructure-operations-associate/README.md:17: ### Domain 1: GPU Fundamentals and Monitoring (25%)
+> certifications/nvidia/ai-infrastructure-operations-associate/fact-sheet.md:2: last-updated: 2026-05-03
+> certifications/nvidia/ai-infrastructure-operations-associate/fact-sheet.md:11: **Questions:** 50-60 questions
+> certifications/nvidia/ai-infrastructure-operations-associate/fact-sheet.md:13: **Cost:** $135 USD
+> certifications/nvidia/ai-infrastructure-operations-associate/fact-sheet.md:17: ## Exam Domains
+> certifications/nvidia/ai-infrastructure-operations-associate/fact-sheet.md:27: ## Domain 1: GPU Fundamentals and Monitoring
+> certifications/nvidia/ai-infrastructure-operations-associate/fact-sheet.md:188: ## Domain 4: Infrastructure Management
+> certifications/nvidia/ai-infrastructure-operations-associate/practice-plan.md:5: ### Week 1: GPU Fundamentals and Monitoring
+> certifications/nvidia/ai-infrastructure-operations-associate/strategy.md:49: - 60 minutes for 50-60 questions
+> certifications/nvidia/ai-infrastructure-operations-associate/flashcards.csv:3: How many questions are on the NVIDIA Certified Associate - AI Infrastructure Operations (NCA-AIIO) exam?,50-60 questions,exam-logistics
+> certifications/nvidia/ai-infrastructure-operations-associate/flashcards.csv:5: What does the NVIDIA Certified Associate - AI Infrastructure Operations (NCA-AIIO) exam cost?,$135 USD,exam-logistics
+> certifications/practice-questions/nvidia-ai-infrastructure-operations-associate.md:8: 30 questions for NCA-AIIO prep, weighted toward GPU fundamentals and monitoring (25%) and container and runtime management (25%), then Kubernetes GPU operations (20%).
+> careers/certifications/ai-certifications-guide.md:70: | AI Infrastructure and Operations Associate (NCA-AIIO) | Associate | $135 | 2 years | [Guide](../../certifications/nvidia/ai-infrastructure-operations-associate/README.md) |
+
+Changes:
+
+1. README.md: correct the logistics lines (50 questions, $125 USD, the vendor's prerequisite). Replace `## Exam Domains` and its five subsections with `## Exam Blueprint` (copy the shape of the section of that name in `certifications/nvidia/ai-networking-professional/README.md`), citing the URL and "read 2026-12-03", with the three areas, weights and every objective from the page. For each objective, link the existing page that covers it (the guide's own notes first, then the pages listed above, after reading them) or write "not yet covered in this guide". Do not claim coverage a linked page does not give. Add one sentence saying the four notes pages and most practice material lean to operations topics and do not cover the whole blueprint.
+2. fact-sheet.md: set `last-updated: 2026-12-03`; correct questions to 50 and cost to $125 USD; replace the domain table with the three areas and weights plus the URL; rename the `## Domain N: ...` headings to plain topic headings, keeping their technical content unchanged.
+3. practice-plan.md and strategy.md: add a short note with the three weights and tell the reader to give time to Essential AI Knowledge and AI Infrastructure using the links in the README map; fix the time-management lines to 50 questions in 60 minutes.
+4. flashcards.csv (hand-written deck, not in `certifications/flashcards-generated.txt`): change only the two logistics answers (50 questions, $125 USD).
+5. Practice bank: change only the intro sentence at line 8, so it says the 30 questions cover mainly GPU monitoring, containers, Kubernetes and troubleshooting and are not weighted to the current blueprint (40/38/22); set its `last-updated` to 2026-12-03.
+6. ai-certifications-guide.md line 70: $135 to $125.
+
+Say nothing about availability or retirement. Do not edit notes, scenarios or generated hubs.
+
+### Done when
+
+- `grep -qF '## Exam Blueprint' certifications/nvidia/ai-infrastructure-operations-associate/README.md`
+- `grep -qF 'Essential AI Knowledge' certifications/nvidia/ai-infrastructure-operations-associate/README.md`
+- `grep -qF 'Essential AI Knowledge' certifications/nvidia/ai-infrastructure-operations-associate/fact-sheet.md`
+- `grep -qF 'Essential AI Knowledge' certifications/nvidia/ai-infrastructure-operations-associate/practice-plan.md`
+- `grep -qF 'Essential AI Knowledge' certifications/nvidia/ai-infrastructure-operations-associate/strategy.md`
+- `grep -qF '125 USD' certifications/nvidia/ai-infrastructure-operations-associate/fact-sheet.md`
+- `grep -qF '125 USD' certifications/nvidia/ai-infrastructure-operations-associate/flashcards.csv`
+- `grep -qF 'last-updated: 2026-12-03' certifications/nvidia/ai-infrastructure-operations-associate/fact-sheet.md`
+- `python3 scripts/build_flashcards.py --check`
+- `python3 scripts/check_links.py`
