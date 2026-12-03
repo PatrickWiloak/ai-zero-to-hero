@@ -21,6 +21,10 @@ ROOT = Path(__file__).resolve().parent.parent
 # will live once published, so they resolve only after the move (drafts/README.md).
 SKIP_DIRS = {"site-build", "site", "_site", "node_modules",
              ".git", ".github", "venv", "__pycache__", "drafts"}
+# QUEUE.md (the content loops' work queue, not on the site) quotes lines from other files verbatim, links and
+# all, so their relative links resolve from those files, not from QUEUE.md (2026-12-03; same rule in the three
+# sibling repos' check-internal-links.py).
+SKIP_FILES = {"QUEUE.md"}
 
 FENCE_RE = re.compile(r"```.*?```", re.DOTALL)
 INLINE_CODE_RE = re.compile(r"`[^`]*`")
@@ -39,7 +43,8 @@ def is_external(target: str) -> bool:
 
 def iter_markdown():
     for md in ROOT.rglob("*.md"):
-        if any(part in SKIP_DIRS for part in md.relative_to(ROOT).parts):
+        rel = md.relative_to(ROOT)
+        if any(part in SKIP_DIRS for part in rel.parts) or rel.as_posix() in SKIP_FILES:
             continue
         yield md
 
