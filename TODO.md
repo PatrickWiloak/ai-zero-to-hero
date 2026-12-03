@@ -4,6 +4,11 @@ Working task list for **ai-zero-to-hero**. Read this at the start of a work sess
 
 ---
 
+## Search pruning (2026-12-02)
+
+- [ ] 2027-01-13 Judge: Search Console `sc-domain:noblerworks.com`, pages on ai.noblerworks.com with impressions in the last 14 days vs 9 (2026-11-17..30). Still mostly "Crawled - currently not indexed" (URL Inspection)? Prune deeper: zero-impression `resources/` leaves next.
+- [x] 2026-12-02 Template pages + housekeeping noindexed and out of the sitemap (756 -> 607 URLs); 23 exam landing pages link to their gitGood practice page. Old github.io addresses checked: all 301 here, no duplicates.
+
 ## Exam-change alerts (2026-11-24) - noblerworks CHANGELOG 2026-11-24
 - [x] 2026-11-24 Exam-alerts box ON in all four sites (backend live, OPTIONS 204, test signup 200). Check 2026-11-25 that the first daily run logged `z2h.alerts_run` with a baseline.
 

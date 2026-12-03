@@ -1,0 +1,7 @@
+# Per-exam template pages that stay in the search index although their kind is
+# noindexed (site_hooks.py THIN_CERT_PAGES): each earned >= 25 Google impressions
+# in Search Console, 2026-09-01..2026-12-01 (pulled 2026-12-02). One site path per line.
+certifications/anthropic/claude-certified-architect-foundations/scenarios/
+certifications/anthropic/claude-certified-associate-foundations/strategy/
+certifications/gcp/generative-ai-leader/fact-sheet/
+certifications/nvidia/genai-llms-associate/fact-sheet/

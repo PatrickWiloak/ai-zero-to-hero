@@ -42,6 +42,60 @@ SITE_SHORT = "AI Zero to Hero"
 DESC_MAX = 160
 DESC_MIN = 50
 NOINDEX = ("papers/_TEMPLATE.md", "explainers/_TEMPLATE.md")
+
+# Search pruning (2026-12-02). After the 2026-10-21 move Google crawled the four
+# Zero to Hero sites (~3,000 pages), showed them for three weeks, then from
+# 2026-11-14 filed most as "Crawled - currently not indexed": a quality call,
+# not a block. The per-exam template pages read nearly the same from exam to
+# exam, so they, and the repo's own housekeeping pages, are noindexed
+# ("noindex, follow": their links still count) and left out of the sitemap
+# (.github/site-overrides/sitemap.xml). A template page that earned >= 25
+# impressions stays indexed: .github/site/search-earned.txt. Same rule as the
+# three sibling repos' .github/scripts/site_hooks.py (this site adds flashcards).
+THIN_CERT_PAGES = ("fact-sheet.md", "practice-plan.md", "scenarios.md", "strategy.md", "flashcards.md")
+REPO_PAGES = ("CHANGELOG.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SECURITY.md", "LICENSE", "NOTICE", "docs/")
+_SITE_DIR = Path(__file__).resolve().parents[1] / ".github" / "site"
+_EARNED: set[str] | None = None
+# Exam landing pages link to the same exam's practice page on gitGood.dev
+# (our practice app): .github/site/gitgood-practice.json, cert path -> URL,
+# made 2026-12-02 by matching gitGood's cert registry on provider + slug.
+# gitGood's cert pages link back here.
+_GITGOOD: dict[str, str] | None = None
+
+
+def _earned() -> set[str]:
+    global _EARNED
+    if _EARNED is None:
+        f = _SITE_DIR / "search-earned.txt"
+        lines = f.read_text(encoding="utf-8").splitlines() if f.is_file() else []
+        _EARNED = {ln.strip() for ln in lines if ln.strip() and not ln.startswith("#")}
+    return _EARNED
+
+
+def _gitgood_url(cert_path: str) -> str:
+    global _GITGOOD
+    links = _GITGOOD
+    if links is None:
+        f = _SITE_DIR / "gitgood-practice.json"
+        links = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
+        _GITGOOD = links
+    return links.get(cert_path, "")
+
+
+def search_hidden(src_uri: str, url: str, in_cert: bool) -> bool:
+    """True when a page is kept out of the search index and the sitemap."""
+    if src_uri.startswith(REPO_PAGES):
+        return True
+    return in_cert and src_uri.rsplit("/", 1)[-1] in THIN_CERT_PAGES and url not in _earned()
+
+
+def gitgood_box(code: str, url: str) -> str:
+    """The admonition an exam landing page gets under its H1."""
+    return (
+        f'!!! tip "Practise {code} questions"\n'
+        f"    Ready to test yourself? Try the [{code} practice questions on gitGood.dev]({url}),"
+        " our practice app, alongside this guide.\n"
+    )
 # Guide pillars (see PILLARS in build_manifest.py) carry the explainer header,
 # so their meta description comes from the same "In one line" pitch.
 PILLAR_PREFIXES = ("learn/", "work/", "build/", "tools/", "safety/", "careers/")
@@ -259,8 +313,12 @@ def on_page_markdown(markdown, page, config, files, **kwargs):
         if desc:
             meta["description"] = _clip(desc)
 
-    if src.startswith(NOINDEX):
+    if src.startswith(NOINDEX) or search_hidden(src, page.file.url, cert is not None):
         meta["robots"] = "noindex, follow"
+
+    if cert and src == f"{CERT_PREFIX}{cert['path']}/README.md" and h1m and (gg := _gitgood_url(cert["path"])):
+        end = h1m.end()
+        markdown = markdown[:end] + "\n\n" + gitgood_box(cert["code"] or cert["name"], gg) + markdown[end:]
 
     if page.is_homepage:
         meta["seo_title"] = f"{config.site_name}: Learn, Use and Build with AI - Free"
