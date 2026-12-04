@@ -133,7 +133,7 @@ Covered elsewhere: explainers/benchmarks/contamination-and-saturation.md (small 
 
 Lines the change builds on:
 > explainers/benchmarks/knowledge-and-reasoning.md:113: 6. **Is the difference bigger than the noise?** With a 198-question test, two points is four questions. Look for confidence intervals; if there are none, assume a few points are within noise.
-> explainers/benchmarks/knowledge-and-reasoning.md:116: For the practical side of running your own evals, see the hands-on [Evals for LLMs](../../learn/concepts/evals-for-llms.md).
+> explainers/benchmarks/knowledge-and-reasoning.md:116: For the practical side of running your own evals, see the hands-on `[Evals for LLMs](../../learn/concepts/evals-for-llms.md)`.
 
 Insert after line 114's list item 7 and before line 116 a new heading `### Worked check: how big is the noise?` with a short code block and 3-4 sentences:
 
