@@ -244,3 +244,56 @@ Say nothing about availability or retirement. Do not edit notes, scenarios or ge
 - `grep -qF 'last-updated: 2026-12-03' certifications/nvidia/ai-infrastructure-operations-associate/fact-sheet.md`
 - `python3 scripts/build_flashcards.py --check`
 - `python3 scripts/check_links.py`
+
+## Q-007: Re-map the NCA-GENL guide to NVIDIA's five-area exam blueprint
+
+- status: approved
+- added: 2026-12-04
+- source: docs/content-gaps-2026-11-25.md, Wave 1 table row "NCA-GENL" (guide teaches 6 domains; vendor page shows 5 areas)
+- allow: `certifications/nvidia/genai-llms-associate/README.md`, `certifications/nvidia/genai-llms-associate/fact-sheet.md`, `certifications/nvidia/genai-llms-associate/practice-plan.md`, `certifications/nvidia/genai-llms-associate/strategy.md`, `certifications/nvidia/genai-llms-associate/flashcards.csv`, `certifications/practice-questions/nvidia-genai-llms-associate.md`
+
+### Spec
+
+Source of truth: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/ (fetched 2026-12-04). It shows: code NCA-GENL, 1 hour, 50-60 multiple-choice questions, $125, valid for two years, English, prerequisite "A basic understanding of generative AI and large language models", and five weighted areas, each with a list of objectives: Core Machine Learning and AI Knowledge 30%, Software Development 24%, Experimentation 22%, Data Analysis 14%, Trustworthy AI 10%. No passing score was shown. The builder re-fetches the page and copies the objective wording from it. The guide today lists six domains with different names and weights.
+
+Covered elsewhere: certifications/nvidia/genai-llms-associate/notes/01-transformer-architecture.md (transformers), certifications/nvidia/genai-llms-associate/notes/02-prompt-engineering.md (prompting), certifications/nvidia/genai-llms-associate/notes/03-rag-vector-databases.md (RAG, embeddings), certifications/nvidia/genai-llms-associate/notes/04-fine-tuning-customization.md (fine-tuning, RLHF), certifications/nvidia/genai-llms-associate/notes/05-deployment-inference.md (serving), certifications/nvidia/genai-llms-associate/notes/06-ethics-responsible-ai.md (bias, safety), certifications/nvidia/genai-llms-associate/scenarios.md (scenarios on the old domains), certifications/practice-questions/nvidia-genai-llms-associate.md (30 questions weighted to the old domains), certifications/practice-questions/nvidia-genai-llms-professional.md (only links to this bank), certifications/README.md (hub row), certifications/nvidia/README.md (hub row), certifications/certs.json (registry entry), careers/certifications/ai-certifications-guide.md (price row, already $125), careers/roles/ai-engineer-roadmap.md (suggests the cert), docs/content-gaps-2026-11-25.md (the review that found the mismatch), certifications/nvidia/generative-ai-multimodal-associate/notes/01-core-ml-and-ai-knowledge.md (core ML), certifications/nvidia/generative-ai-multimodal-associate/notes/02-data-analysis.md (data analysis and visualization), certifications/nvidia/generative-ai-multimodal-associate/notes/03-experimentation.md (experimentation), certifications/nvidia/generative-ai-multimodal-associate/notes/04-multimodal-data.md (spaCy, NumPy, RAG), certifications/nvidia/generative-ai-multimodal-associate/notes/06-software-development.md (software development), certifications/nvidia/generative-ai-multimodal-associate/notes/07-trustworthy-ai.md (trustworthy AI), certifications/nvidia/genai-llms-professional/notes/evaluation-and-benchmarking.md (benchmarking), certifications/nvidia/genai-llms-professional/notes/fine-tuning-at-scale.md (dataset preparation, training), learn/concepts/what-is-machine-learning.md (ML basics), learn/concepts/feature-engineering-and-data-prep.md (feature engineering), learn/concepts/training-validation-and-overfitting.md (validation), learn/concepts/embeddings-and-vector-search.md (embeddings), learn/concepts/rag-explained.md (RAG), learn/concepts/prompt-engineering.md (prompting), learn/concepts/evals-for-llms.md (evaluating models), safety/governance/responsible-ai-basics.md (ethical principles), safety/governance/bias-and-fairness-testing.md (bias), safety/governance/privacy-and-data-protection-with-ai.md (privacy and consent)
+
+What is missing is only this guide's own correct blueprint and a map from each objective to study material. This item does not write new notes.
+
+Lines the change builds on:
+> certifications/nvidia/genai-llms-associate/README.md:12: - **Passing Score:** 70% (scaled scoring)
+> certifications/nvidia/genai-llms-associate/README.md:16: - **Prerequisites:** None (foundational AI/ML knowledge recommended)
+> certifications/nvidia/genai-llms-associate/README.md:18: ## Exam Domains
+> certifications/nvidia/genai-llms-associate/README.md:20: ### Domain 1: LLM Fundamentals (25%)
+> certifications/nvidia/genai-llms-associate/README.md:114: ### Domain 6: Ethics and Responsible AI (10%)
+> certifications/nvidia/genai-llms-associate/fact-sheet.md:2: last-updated: 2026-10-22
+> certifications/nvidia/genai-llms-associate/fact-sheet.md:13: **Passing Score:** 70% (scaled scoring)
+> certifications/nvidia/genai-llms-associate/fact-sheet.md:34: ## Domain 1: LLM Fundamentals (25%)
+> certifications/nvidia/genai-llms-associate/fact-sheet.md:427: ## Domain 6: Ethics and Responsible AI (10%)
+> certifications/nvidia/genai-llms-associate/practice-plan.md:5: ### Week 1: LLM Fundamentals - Architecture and Theory
+> certifications/nvidia/genai-llms-associate/strategy.md:112: ### Time Management
+> certifications/nvidia/genai-llms-associate/flashcards.csv:4: What is the passing score for NVIDIA Certified Associate - Generative AI and LLMs (NCA-GENL)?,70% (scaled scoring),exam-logistics
+> certifications/practice-questions/nvidia-genai-llms-associate.md:8: 30 questions for NCA-GENL prep, weighted toward LLM fundamentals (25%), prompt engineering (20%), and RAG and vector databases (20%).
+
+Changes:
+
+1. README.md: change the passing score line to "Not officially published" and the prerequisite line to the vendor's wording. Replace `## Exam Domains` and its six domain subsections (up to `## Core Technologies and Tools`) with `## Exam Blueprint` (copy the shape of the section of that name in `certifications/nvidia/ai-networking-professional/README.md`), citing the URL and "read 2026-12-04", with the five areas, weights and every objective from the page. For each objective, link an existing page that covers it (the guide's own notes first, then the pages listed above, after reading them) or write "not yet covered in this guide". Do not claim coverage a linked page does not give.
+2. fact-sheet.md: set `last-updated: 2026-12-04`; change the passing score to "Not officially published"; add a short blueprint table with the five areas, weights and the URL before the first topic section; rename the six `## Domain N: ... (N%)` headings to plain topic headings without weights, keeping their technical content unchanged. Fix any in-page links to the renamed headings.
+3. practice-plan.md and strategy.md: add a short note listing the five areas with weights, linking the README map, and saying the existing weekly schedule and tips are organised by topic, not by the blueprint.
+4. flashcards.csv (not listed in `certifications/flashcards-generated.txt`): change only the passing-score answer on line 4 to "Not officially published".
+5. Practice bank: change only the intro sentence at line 8, so it says the 30 questions are organised around LLM topics and are not weighted to the five-area blueprint (30/24/22/14/10), naming Core Machine Learning and AI Knowledge; set its `last-updated` to 2026-12-04.
+
+Leave duration, question count, price and delivery lines as they are unless the re-fetched page contradicts them. Say nothing about availability or retirement. Do not edit notes, scenarios or hubs.
+
+### Done when
+
+- `grep -qF '## Exam Blueprint' certifications/nvidia/genai-llms-associate/README.md`
+- `grep -qF 'Core Machine Learning and AI Knowledge' certifications/nvidia/genai-llms-associate/README.md`
+- `grep -qF 'Core Machine Learning and AI Knowledge' certifications/nvidia/genai-llms-associate/fact-sheet.md`
+- `grep -qF 'Core Machine Learning and AI Knowledge' certifications/nvidia/genai-llms-associate/practice-plan.md`
+- `grep -qF 'Core Machine Learning and AI Knowledge' certifications/nvidia/genai-llms-associate/strategy.md`
+- `grep -qF 'Core Machine Learning and AI Knowledge' certifications/practice-questions/nvidia-genai-llms-associate.md`
+- `grep -qF 'Not officially published' certifications/nvidia/genai-llms-associate/flashcards.csv`
+- `grep -qF 'last-updated: 2026-12-04' certifications/nvidia/genai-llms-associate/fact-sheet.md`
+- `python3 scripts/build_flashcards.py --check`
+- `python3 scripts/check_links.py`
