@@ -154,10 +154,11 @@ Do not change other text. Run the link checker.
 
 ## Q-005: Diagnosing an eval regression in the eval-harness project
 
-- status: approved
+- status: done
 - added: 2026-12-02
 - source: docs/content-gaps-2026-11-25.md, Wave 5 "Diagnosing an eval regression (deepen `build/projects/set-up-eval-harness.md` Step 5, which only detects one)"
 - allow: `build/projects/set-up-eval-harness.md`
+- result: 2026-12-05 loop/queue-q-005 (not pushed) - done-when + gate passed, reviewer approved: Adds the specified regression-triage section and flip-rate check, consistent with the harness code, links resolve, no ou
 
 ### Spec
 
