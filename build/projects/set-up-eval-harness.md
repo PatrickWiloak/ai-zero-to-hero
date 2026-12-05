@@ -1,7 +1,7 @@
 # Set Up an Eval Harness
 
 **In one line:** Build a small but real eval harness (golden set, automated runs, regression detection, CI gate) so quality drops show up on the pull request, not in user complaints.
-**Last reviewed:** 2026-10-21
+**Last reviewed:** 2026-12-05
 
 ---
 Build a small but real evaluation harness for an LLM app. Golden set, automated runs, regression detection, CI integration. The thing that turns "we'll know if quality drops because someone will complain" into "we'll know in 90 seconds when someone opens a PR."
@@ -251,6 +251,42 @@ for i in fixes:
 sys.exit(1 if regressions else 0)
 ```
 
+### Diagnosing a regression: real, noise, or changed instrument?
+
+A case that flips from pass to fail is not always a worse prompt. Check these three causes before you blame the change:
+
+| Cause | Why it happens | Check |
+|---|---|---|
+| Run-to-run noise | Sampled model output varies, and the LLM judge is a model call too, so both can change with no code change | Run the baseline twice and count cases whose `passed` flips. Treat a case as a regression only if it fails in a majority of repeated runs (for example 2 of 3) |
+| Changed judge | `evaluator_judge` uses `JUDGE_MODEL` and the case's rubric, so a new judge model or rubric moves the bar | Re-score the saved baseline answers with the new judge before blaming the candidate prompt |
+| Changed model version | A different `MODEL` gives different answers to the same prompt | Record the model id in each `results/run-*.json` and compare ids before diffing |
+
+To measure your own flip rate, run `python eval.py` twice with the prompt unchanged, then compare the two files with a `flaky.py`:
+
+```python
+import json
+import sys
+from pathlib import Path
+
+def load(path):
+    return {r["id"]: r["passed"] for r in json.loads(Path(path).read_text())}
+
+if len(sys.argv) != 3:
+    print("Usage: flaky.py baseline-a.json baseline-b.json")
+    sys.exit(1)
+
+a, b = load(sys.argv[1]), load(sys.argv[2])
+flips = sorted(i for i in a if i in b and a[i] != b[i])
+
+print(f"Flipped with no change: {len(flips)} of {len(a)}")
+for i in flips:
+    print(f"  {i}")
+```
+
+Temperature 0 does not make a hosted API fully deterministic; [Sampling and decoding](../../explainers/concepts/sampling-and-decoding.md) explains why. For why regression detection is the point of evals at all, see [Evals for LLMs](../../learn/concepts/evals-for-llms.md).
+
+Decision rule: the number of flips between your two baseline runs is your noise floor. A candidate whose regressions clearly exceed that floor has a real regression. If the count is within the floor, do not call it either way: repeat the runs or add more cases until the difference is clear.
+
 ## Step 6: CI integration
 
 Add to `.github/workflows/eval.yml`:
@@ -282,6 +318,7 @@ You know it works when:
 - The summary table shows pass rate per category
 - `results/run-*.json` contains per-case detail
 - A deliberate prompt change that breaks things shows up as `passed: false` in the diff
+- Two runs of the unchanged prompt show your flip rate
 
 ## Extensions
 
