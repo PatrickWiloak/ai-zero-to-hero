@@ -297,3 +297,31 @@ Leave duration, question count, price and delivery lines as they are unless the 
 - `grep -qF 'last-updated: 2026-12-04' certifications/nvidia/genai-llms-associate/fact-sheet.md`
 - `python3 scripts/build_flashcards.py --check`
 - `python3 scripts/check_links.py`
+
+## Q-008: Which hands-on projects back which cert guides
+
+- status: approved
+- added: 2026-12-06
+- source: docs/content-gaps-2026-11-25.md, Wave 4 "labs by cert" ("a hand-kept page is loop work"; a section in `careers/certifications/ai-certifications-guide.md` is one of the two targets it names)
+- allow: `careers/certifications/ai-certifications-guide.md`
+
+### Spec
+
+The review found that 9 files under `certifications/` link to `build/projects/` but no page says which of the 13 projects serve which guides. The guide's only project pointer is one sentence in step 3 of "How to prepare efficiently", linking just `chatbot-in-an-afternoon.md`. Searched the repo (`labs-by-cert`, `which projects`, `hands-on projects`, `build/projects/` under certifications/): no labs-by-cert page exists. The generator the sibling sites use (`.github/scripts/build-lab-map.py`) is out of scope; this item is the hand-kept page the review allows. No vendor facts: every mapping must come from a link or "Certs" line already in the repo.
+
+Covered elsewhere: careers/certifications/ai-certifications-guide.md (line 125: one sentence linking only the chatbot project), build/projects/build-claude-agent-with-mcp.md (its own "Certs" line: Anthropic Architect and Developer Foundations), build/projects/fine-tune-with-lora.md (its Certs line: NCP-AII, Databricks ML Professional), build/projects/run-llama-on-single-gpu.md (its Certs line: NCP-AII, NCP-AIO), build/projects/set-up-eval-harness.md (its Certs line: CCDV-F, NCP-AIO), certifications/aws/professional/genai-developer-aip-c01/practice-plan.md (links the RAG, eval harness and MCP projects), certifications/azure/ai-103/notes/02-generative-ai-and-agents.md (links evaluate-an-agent), certifications/azure/ai-103/notes/04-text-analysis-and-speech.md (links voice-agent), certifications/azure/ai-103/notes/05-information-extraction.md (links build-rag-pipeline), certifications/oracle/oci-generative-ai-professional/README.md (links build-rag-pipeline), certifications/oracle/oci-generative-ai-professional/fact-sheet.md (same), certifications/oracle/oci-generative-ai-professional/notes/03-building-llm-applications.md (same), certifications/practice-questions/oracle-oci-generative-ai-professional.md (RAG project), docs/content-gaps-2026-11-25.md (the review). Each covers one project or one guide; none gives the whole map, which is what the item adds.
+
+Lines the change builds on:
+> careers/certifications/ai-certifications-guide.md:121: ## How to prepare efficiently
+> careers/certifications/ai-certifications-guide.md:125: 3. **Get hands-on** with the vendor's console or API. Scenario questions reward people who have actually built something. The projects in [build/](../../build/projects/chatbot-in-an-afternoon.md) double as exam preparation for the developer-level exams.
+> careers/certifications/ai-certifications-guide.md:129: ## Are certifications worth it?
+
+Insert, between the end of "How to prepare efficiently" (after line 127) and line 129, a new section `## Which hands-on projects back which guides` with a short intro and one table (columns: Project, Guides that link it, Why it helps). Build it only from links that exist today: run `git grep -n "build/projects/" -- certifications` and read each project's "Next steps" section (`grep -n "Certs" build/projects/*.md`), then list for each of the 13 files in `git ls-files build/projects` the guides that link it or that its own page names, with a link to each guide README (relative paths from `careers/certifications/`, e.g. `../../certifications/nvidia/ai-infrastructure-professional/README.md`) and the project (`../../build/projects/<file>.md`). A project with no guide linking it gets the row text "No guide links this yet" rather than an invented mapping. The "Why it helps" cell is one clause drawn from the project page itself (for example the run-llama project serves the self-hosted serving topics), not a claim about exam content. Add one sentence: the table lists links that exist on this site, not the vendor's exam objectives, so check the guide's blueprint. Do not change other text. Run the link checker.
+
+### Done when
+
+- `grep -qF '## Which hands-on projects back which guides' careers/certifications/ai-certifications-guide.md`
+- `grep -qF 'build/projects/run-llama-on-single-gpu.md' careers/certifications/ai-certifications-guide.md`
+- `grep -qF 'build/projects/set-up-eval-harness.md' careers/certifications/ai-certifications-guide.md`
+- `grep -qF 'build/projects/build-rag-pipeline.md' careers/certifications/ai-certifications-guide.md`
+- `python3 scripts/check_links.py`
