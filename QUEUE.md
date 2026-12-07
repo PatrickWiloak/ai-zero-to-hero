@@ -248,10 +248,11 @@ Say nothing about availability or retirement. Do not edit notes, scenarios or ge
 
 ## Q-007: Re-map the NCA-GENL guide to NVIDIA's five-area exam blueprint
 
-- status: approved
+- status: done
 - added: 2026-12-04
 - source: docs/content-gaps-2026-11-25.md, Wave 1 table row "NCA-GENL" (guide teaches 6 domains; vendor page shows 5 areas)
 - allow: `certifications/nvidia/genai-llms-associate/README.md`, `certifications/nvidia/genai-llms-associate/fact-sheet.md`, `certifications/nvidia/genai-llms-associate/practice-plan.md`, `certifications/nvidia/genai-llms-associate/strategy.md`, `certifications/nvidia/genai-llms-associate/flashcards.csv`, `certifications/practice-questions/nvidia-genai-llms-associate.md`
+- result: 2026-12-07 loop/queue-q-007 (not pushed) - done-when + gate passed, reviewer approved: Five-area blueprint with weights and an honest objective-to-material map; only spec-listed edits, links resolve, no inve
 
 ### Spec
 
