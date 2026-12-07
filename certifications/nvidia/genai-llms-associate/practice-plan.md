@@ -1,5 +1,7 @@
 # NCA-GENL Study Plan
 
+> **Exam blueprint:** NVIDIA weights the exam across five areas: Core Machine Learning and AI Knowledge (30%), Software Development (24%), Experimentation (22%), Data Analysis (14%) and Trustworthy AI (10%). The [README](README.md) maps each objective to study material. The weekly schedule below is organised by LLM topic, not by these areas, so use the map to fill the gaps it leaves.
+
 ## 6-Week Comprehensive Study Schedule
 
 ### Week 1: LLM Fundamentals - Architecture and Theory

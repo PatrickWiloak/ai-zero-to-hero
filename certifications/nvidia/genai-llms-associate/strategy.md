@@ -1,5 +1,7 @@
 # NCA-GENL Study Strategy
 
+> **Exam blueprint:** NVIDIA weights the exam across five areas: Core Machine Learning and AI Knowledge (30%), Software Development (24%), Experimentation (22%), Data Analysis (14%) and Trustworthy AI (10%). The [README](README.md) maps each objective to study material. The phases and tips below are organised by LLM topic, not by these areas.
+
 ## Study Approach
 
 ### Phase 1: Foundation (1-2 weeks)

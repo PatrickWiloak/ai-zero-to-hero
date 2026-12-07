@@ -1,5 +1,5 @@
 ---
-last-updated: 2026-10-22
+last-updated: 2026-12-04
 ---
 
 # NVIDIA Certified Associate - Generative AI and LLMs (NCA-GENL) Fact Sheet
@@ -10,7 +10,7 @@ last-updated: 2026-10-22
 **Exam Name:** NVIDIA Certified Associate - Generative AI and LLMs
 **Duration:** 60 minutes
 **Questions:** 50-60 multiple choice questions
-**Passing Score:** 70% (scaled scoring)
+**Passing Score:** Not officially published
 **Cost:** $125 USD
 **Valid For:** 2 years
 **Delivery:** Online proctored
@@ -31,7 +31,19 @@ This certification is designed for:
 **[📖 NVIDIA Training Catalog](https://www.nvidia.com/en-us/training/online/)** - Available DLI courses
 **[📖 NVIDIA AI Enterprise](https://www.nvidia.com/en-us/data-center/products/ai-enterprise/)** - Enterprise AI platform overview
 
-## Domain 1: LLM Fundamentals (25%)
+## Exam Blueprint
+
+NVIDIA's five weighted areas, from the [official exam page](https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/) (read 2026-12-04). The topic sections below are organised by LLM topic, not by these areas. The [README](README.md) maps each objective to study material.
+
+| Area | Weight |
+|------|-------:|
+| Core Machine Learning and AI Knowledge | 30% |
+| Software Development | 24% |
+| Experimentation | 22% |
+| Data Analysis | 14% |
+| Trustworthy AI | 10% |
+
+## LLM Fundamentals
 
 This domain covers the core architecture, training methodology, and theoretical foundations of large language models.
 
@@ -102,7 +114,7 @@ This domain covers the core architecture, training methodology, and theoretical 
 **[📖 NVIDIA Nemotron Models](https://developer.nvidia.com/nemotron)** - NVIDIA's model family
 **[📖 Scaling Laws Paper](https://arxiv.org/abs/2001.08361)** - Neural language model scaling laws
 
-## Domain 2: Prompt Engineering (20%)
+## Prompt Engineering
 
 This domain covers techniques for designing effective prompts and controlling LLM behavior.
 
@@ -169,7 +181,7 @@ This domain covers techniques for designing effective prompts and controlling LL
 
 **[📖 NVIDIA NeMo Guardrails](https://docs.nvidia.com/nemo/guardrails/index.html)** - Safety toolkit for LLM applications
 
-## Domain 3: RAG and Vector Databases (20%)
+## RAG and Vector Databases
 
 This domain covers retrieval-augmented generation architecture and vector database fundamentals.
 
@@ -258,7 +270,7 @@ This domain covers retrieval-augmented generation architecture and vector databa
 **[📖 LangChain Text Splitters](https://python.langchain.com/docs/concepts/text_splitters/)** - Chunking implementations
 **[📖 LlamaIndex Documentation](https://docs.llamaindex.ai/)** - RAG framework documentation
 
-## Domain 4: Fine-Tuning and Customization (15%)
+## Fine-Tuning and Customization
 
 This domain covers methods for adapting pre-trained models to specific tasks and domains.
 
@@ -344,7 +356,7 @@ This domain covers methods for adapting pre-trained models to specific tasks and
 
 **[📖 NVIDIA NeMo Data Curator](https://docs.nvidia.com/nemo-framework/user-guide/latest/datacuration/index.html)** - Data preparation tools
 
-## Domain 5: Deployment and Inference (10%)
+## Deployment and Inference
 
 This domain covers deploying LLMs to production with optimized performance.
 
@@ -424,7 +436,7 @@ This domain covers deploying LLMs to production with optimized performance.
 
 **[📖 vLLM Documentation](https://docs.vllm.ai/)** - PagedAttention and efficient serving
 
-## Domain 6: Ethics and Responsible AI (10%)
+## Ethics and Responsible AI
 
 This domain covers responsible development and deployment of generative AI systems.
 

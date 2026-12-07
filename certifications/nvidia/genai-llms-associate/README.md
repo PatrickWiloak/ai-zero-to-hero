@@ -9,126 +9,83 @@ The NVIDIA Certified Associate - Generative AI and LLMs (NCA-GENL) exam validate
 - **Duration:** 60 minutes
 - **Number of Questions:** 50-60 multiple choice questions
 - **Question Types:** Multiple choice (single answer and multiple response)
-- **Passing Score:** 70% (scaled scoring)
+- **Passing Score:** Not officially published
 - **Cost:** $125 USD
 - **Delivery:** Online proctored
 - **Validity:** 2 years
-- **Prerequisites:** None (foundational AI/ML knowledge recommended)
+- **Prerequisites:** A basic understanding of generative AI and large language models
 
-## Exam Domains
+## Exam Blueprint
 
-### Domain 1: LLM Fundamentals (25%)
-- Understand transformer architecture and self-attention mechanisms
-- Explain tokenization strategies and vocabulary management
-- Describe pre-training objectives and data requirements
-- Differentiate between autoregressive and autoencoding models
-- Understand model scaling laws and emergent abilities
-- Explain the role of positional encoding in transformers
+From NVIDIA's [official exam page](https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/) (read 2026-12-04). Five areas, in NVIDIA's order. The page does not show a passing score.
 
-**Key Concepts:**
-- Transformer architecture (encoder, decoder, encoder-decoder)
-- Self-attention and multi-head attention mechanisms
-- Tokenization methods (BPE, WordPiece, SentencePiece)
-- Pre-training objectives (next-token prediction, masked language modeling)
-- Model families (GPT, LLaMA, BERT, T5, Mistral)
-- Scaling laws and parameter counts
-- Positional encoding (absolute, relative, rotary)
-- Embedding layers and representation learning
+| # | Area | Weight |
+|---|------|-------:|
+| 1 | Core Machine Learning and AI Knowledge | 30% |
+| 2 | Software Development | 24% |
+| 3 | Experimentation | 22% |
+| 4 | Data Analysis | 14% |
+| 5 | Trustworthy AI | 10% |
 
-### Domain 2: Prompt Engineering (20%)
-- Design effective prompts for various tasks
-- Apply prompt engineering techniques to improve output quality
-- Understand in-context learning and few-shot prompting
-- Implement chain-of-thought reasoning prompts
-- Evaluate prompt effectiveness and iterate on design
-- Use system prompts and role-based instructions
+This guide's six notes are organised by LLM topic (transformers, prompting, RAG, fine-tuning, serving, responsible AI), not by these areas. The tables below map each objective, in NVIDIA's wording, to the page that covers it. Some pages are in sister guides in this collection. NVIDIA repeats some objectives in more than one area, so they appear more than once here.
 
-**Key Concepts:**
-- Zero-shot, one-shot, and few-shot prompting
-- Chain-of-thought (CoT) prompting
-- System prompts and instruction tuning alignment
-- Temperature, top-k, and top-p sampling parameters
-- Prompt templates and structured outputs
-- Task decomposition and multi-step reasoning
-- Prompt injection awareness and mitigation
-- Output formatting and parsing strategies
+### 1. Core Machine Learning and AI Knowledge (30%)
 
-### Domain 3: RAG and Vector Databases (20%)
-- Explain retrieval-augmented generation architecture
-- Understand embedding models and vector representations
-- Configure and use vector databases for similarity search
-- Design effective chunking and indexing strategies
-- Implement document processing pipelines for RAG
-- Evaluate retrieval quality and relevance
+| Objective | Where to study it |
+|-----------|-------------------|
+| Assist in deployment and evaluation of model scalability, performance, and reliability under the supervision of senior team members. | [05-deployment-inference.md](notes/05-deployment-inference.md) (serving, batching, parallelism); "Performance Benchmarking" in [evaluation-and-benchmarking.md](../genai-llms-professional/notes/evaluation-and-benchmarking.md) |
+| Awareness of the process of extracting insights from large datasets using data mining, data visualization, and similar techniques. | "Extracting insight from large datasets" in [NCA-GENM data analysis](../generative-ai-multimodal-associate/notes/02-data-analysis.md) |
+| Build LLM use cases such as retrieval-augmented generation (RAG), chatbots, and summarizers. | [03-rag-vector-databases.md](notes/03-rag-vector-databases.md) (RAG); chatbots and summarizers in short in "LLM use cases" in [NCA-GENM multimodal data](../generative-ai-multimodal-associate/notes/04-multimodal-data.md) |
+| Curate and embed content datasets for RAGs. | "Document Ingestion", "Chunking Strategies" and "Embedding Models" in [03-rag-vector-databases.md](notes/03-rag-vector-databases.md) |
+| Familiarity with the fundamentals of machine learning (e.g., feature engineering, model comparison, cross validation). | [Feature Engineering and Data Prep](../../../learn/concepts/feature-engineering-and-data-prep.md); [Training, Validation and Overfitting](../../../learn/concepts/training-validation-and-overfitting.md) (cross-validation, metrics) |
+| Familiarity with the capabilities of Python natural language packages (spaCy, NumPy, vector databases, etc.). | "Python NLP packages and vector databases" in [NCA-GENM multimodal data](../generative-ai-multimodal-associate/notes/04-multimodal-data.md); vector databases in [03-rag-vector-databases.md](notes/03-rag-vector-databases.md) |
+| Read research papers (articles, conference papers, etc.) to identify emerging LLM trends and technologies. | Not yet covered in this guide |
+| Select and use models to create text embeddings. | "Embedding Models" in [03-rag-vector-databases.md](notes/03-rag-vector-databases.md); [Embeddings and Vector Search](../../../learn/concepts/embeddings-and-vector-search.md) |
+| Use prompt engineering principles to create prompts to achieve desired results. | [02-prompt-engineering.md](notes/02-prompt-engineering.md) |
+| Use Python packages (spaCy, NumPy, Keras, etc.) to implement specific traditional machine learning analyses. | scikit-learn examples in [Feature Engineering and Data Prep](../../../learn/concepts/feature-engineering-and-data-prep.md) and [Training, Validation and Overfitting](../../../learn/concepts/training-validation-and-overfitting.md); spaCy and NumPy basics in [NCA-GENM multimodal data](../generative-ai-multimodal-associate/notes/04-multimodal-data.md). Keras is not yet covered in this guide |
 
-**Key Concepts:**
-- RAG architecture and components (retriever, generator)
-- Embedding models and dense retrieval
-- Vector databases (FAISS, Milvus, Pinecone, Weaviate)
-- Similarity search algorithms (cosine similarity, ANN)
-- Document chunking strategies (fixed-size, semantic, recursive)
-- Indexing methods (HNSW, IVF, flat)
-- Hybrid search (dense + sparse retrieval)
-- Context window management and relevance scoring
-- NVIDIA NeMo Retriever
+### 2. Software Development (24%)
 
-### Domain 4: Fine-Tuning and Customization (15%)
-- Understand full fine-tuning vs parameter-efficient methods
-- Explain LoRA, QLoRA, and PEFT techniques
-- Design fine-tuning datasets and training configurations
-- Apply RLHF and DPO alignment methods
-- Evaluate model performance after fine-tuning
-- Understand NVIDIA NeMo for model customization
+| Objective | Where to study it |
+|-----------|-------------------|
+| Assist in the deployment and evaluations of model scalability, performance, and reliability under the supervision of a senior team member. | [05-deployment-inference.md](notes/05-deployment-inference.md); "Performance Benchmarking" in [evaluation-and-benchmarking.md](../genai-llms-professional/notes/evaluation-and-benchmarking.md) |
+| Build LLM use cases such as RAGs, chatbots, and summarizers. | [03-rag-vector-databases.md](notes/03-rag-vector-databases.md); "LLM use cases" in [NCA-GENM multimodal data](../generative-ai-multimodal-associate/notes/04-multimodal-data.md) |
+| Familiarity with the capabilities of Python natural language packages (spaCy, NumPy, vector databases, etc.). | "Python NLP packages and vector databases" in [NCA-GENM multimodal data](../generative-ai-multimodal-associate/notes/04-multimodal-data.md) |
+| Identify system data, hardware, or software components required to meet user needs. | "Identify the data, hardware and software components" in [NCA-GENM multimodal data](../generative-ai-multimodal-associate/notes/04-multimodal-data.md); GPU memory sizing in "GPU Memory Requirements" in [04-fine-tuning-customization.md](notes/04-fine-tuning-customization.md) and "KV-Cache Memory Calculation" in [05-deployment-inference.md](notes/05-deployment-inference.md) |
+| Monitor functioning of data collection, experiments, and other software processes. | Experiment tracking, in short, in "Monitor experiments and write supervised components" in [NCA-GENM multimodal data](../generative-ai-multimodal-associate/notes/04-multimodal-data.md); production monitoring in "Continuous Evaluation in Production" in [evaluation-and-benchmarking.md](../genai-llms-professional/notes/evaluation-and-benchmarking.md) |
+| Use Python packages (spaCy, NumPy, Keras, etc.) to implement specific traditional machine learning analyses. | As in area 1: scikit-learn examples in [Feature Engineering and Data Prep](../../../learn/concepts/feature-engineering-and-data-prep.md) and [Training, Validation and Overfitting](../../../learn/concepts/training-validation-and-overfitting.md). Keras is not yet covered in this guide |
+| Write software components or scripts under the supervision of a senior team member. | One paragraph on the expected level of independence in "Monitor experiments and write supervised components" in [NCA-GENM multimodal data](../generative-ai-multimodal-associate/notes/04-multimodal-data.md). Coding practice is not yet covered in this guide |
 
-**Key Concepts:**
-- Full fine-tuning vs parameter-efficient fine-tuning (PEFT)
-- LoRA (Low-Rank Adaptation) and rank selection
-- QLoRA (Quantized LoRA) for memory efficiency
-- Adapter layers and prefix tuning
-- RLHF (Reinforcement Learning from Human Feedback)
-- DPO (Direct Preference Optimization)
-- Training data preparation and quality
-- Evaluation metrics (perplexity, BLEU, ROUGE, human evaluation)
-- NVIDIA NeMo Framework for customization
-- Supervised fine-tuning (SFT) and instruction tuning
+### 3. Experimentation (22%)
 
-### Domain 5: Deployment and Inference (10%)
-- Understand inference optimization techniques
-- Explain quantization methods and their trade-offs
-- Configure model serving infrastructure
-- Optimize throughput and latency for production workloads
-- Use NVIDIA NIM and TensorRT-LLM for deployment
+| Objective | Where to study it |
+|-----------|-------------------|
+| Assist in model training and training optimization under the supervision of a senior team member. | [04-fine-tuning-customization.md](notes/04-fine-tuning-customization.md); [fine-tuning-at-scale.md](../genai-llms-professional/notes/fine-tuning-at-scale.md) |
+| Assist in preparing (e.g., scraping, tokenization) large datasets for pretraining, fine-tuning, and RLHF. | Tokenization in [01-transformer-architecture.md](notes/01-transformer-architecture.md); fine-tuning and preference data formats in "Training Data Preparation" in [04-fine-tuning-customization.md](notes/04-fine-tuning-customization.md); cleaning and deduplication in "Data Preparation for Fine-Tuning" in [fine-tuning-at-scale.md](../genai-llms-professional/notes/fine-tuning-at-scale.md). Scraping and pretraining-scale data collection are not yet covered in this guide |
+| Assist in the design and conduct of hardware or software tests for LLM applications. | "Performance Benchmarking" in [evaluation-and-benchmarking.md](../genai-llms-professional/notes/evaluation-and-benchmarking.md); [Evals for LLMs](../../../learn/concepts/evals-for-llms.md) |
+| Assist in the evaluation of current or emerging technologies to consider factors such as cost, portability, compatibility, or usability. | Cost, latency and memory when comparing models in "Model Comparison Framework" in [evaluation-and-benchmarking.md](../genai-llms-professional/notes/evaluation-and-benchmarking.md). Portability, compatibility and usability are not yet covered in this guide |
+| Awareness of, and/or participation in, data collection from human subjects (e.g., RLHF). | "RLHF" (collecting human preferences) in [04-fine-tuning-customization.md](notes/04-fine-tuning-customization.md); consent in "Privacy and consent" in [NCA-GENM trustworthy AI](../generative-ai-multimodal-associate/notes/07-trustworthy-ai.md) |
+| Evaluate and refine existing models / benchmarking. | [evaluation-and-benchmarking.md](../genai-llms-professional/notes/evaluation-and-benchmarking.md); "Evaluation Metrics" in [04-fine-tuning-customization.md](notes/04-fine-tuning-customization.md) |
+| Executes experimentation to evaluate models and pipelines. | [Evals for LLMs](../../../learn/concepts/evals-for-llms.md); RAG pipeline evaluation in "Advanced RAG Techniques" in [03-rag-vector-databases.md](notes/03-rag-vector-databases.md) |
 
-**Key Concepts:**
-- NVIDIA NIM (NVIDIA Inference Microservices)
-- TensorRT-LLM for inference optimization
-- Quantization methods (INT8, INT4, FP8, AWQ, GPTQ)
-- KV-cache optimization and paged attention
-- Batching strategies (continuous batching, dynamic batching)
-- Model parallelism (tensor, pipeline)
-- Triton Inference Server
-- Throughput vs latency trade-offs
-- Token generation and speculative decoding
-- GPU memory management for inference
+### 4. Data Analysis (14%)
 
-### Domain 6: Ethics and Responsible AI (10%)
-- Understand bias in training data and model outputs
-- Apply guardrails and safety mechanisms
-- Explain content filtering and moderation approaches
-- Describe privacy and data governance considerations
-- Implement responsible AI practices in production
+| Objective | Where to study it |
+|-----------|-------------------|
+| Awareness of the process of extracting insights from large datasets using data mining, data visualization, and similar techniques. | "Extracting insight from large datasets" in [NCA-GENM data analysis](../generative-ai-multimodal-associate/notes/02-data-analysis.md) |
+| Compare models using statistical performance metrics, such as loss functions or proportion of explained variance. | Metrics in [Training, Validation and Overfitting](../../../learn/concepts/training-validation-and-overfitting.md) (it names R², the share of variance explained, and links to where it is explained); loss and perplexity in "Evaluation Metrics" in [evaluation-and-benchmarking.md](../genai-llms-professional/notes/evaluation-and-benchmarking.md) |
+| Conduct data analysis under the supervision of a senior team member. | [NCA-GENM data analysis](../generative-ai-multimodal-associate/notes/02-data-analysis.md) |
+| Create graphs, charts, or other visualizations to convey the results of data analysis using specialized software. | Choosing a chart for a question in "Graphs, charts and visualizations" in [NCA-GENM data analysis](../generative-ai-multimodal-associate/notes/02-data-analysis.md). Plotting practice is not yet covered in this guide |
+| Identify relationships and trends or any factors that could affect the results of research. | "Relationships, trends and confounders" in [NCA-GENM data analysis](../generative-ai-multimodal-associate/notes/02-data-analysis.md) |
 
-**Key Concepts:**
-- Bias detection and mitigation in LLMs
-- NVIDIA NeMo Guardrails for safety
-- Content filtering and toxicity detection
-- Hallucination detection and mitigation
-- Privacy considerations (PII handling, data governance)
-- AI transparency and explainability
-- Regulatory compliance (EU AI Act awareness)
-- Red-teaming and adversarial testing
-- Fairness metrics and evaluation
-- Responsible deployment practices
+### 5. Trustworthy AI (10%)
+
+| Objective | Where to study it |
+|-----------|-------------------|
+| Describe the ethical principles of trustworthy AI. | "Ethical principles" in [NCA-GENM trustworthy AI](../generative-ai-multimodal-associate/notes/07-trustworthy-ai.md) (NVIDIA's four principles, NIST AI RMF); [Responsible AI Basics](../../../safety/governance/responsible-ai-basics.md) |
+| Describe the balance between data privacy and the importance of data consent. | "Privacy and consent" in [NCA-GENM trustworthy AI](../generative-ai-multimodal-associate/notes/07-trustworthy-ai.md); "Privacy and Data Governance" in [06-ethics-responsible-ai.md](notes/06-ethics-responsible-ai.md); [Privacy and Data Protection with AI](../../../safety/governance/privacy-and-data-protection-with-ai.md) |
+| Describe how to use NVIDIA and other technologies to improve AI trustworthiness. | "NVIDIA NeMo Guardrails" in [06-ethics-responsible-ai.md](notes/06-ethics-responsible-ai.md); "NVIDIA and other technologies that improve trustworthiness" in [NCA-GENM trustworthy AI](../generative-ai-multimodal-associate/notes/07-trustworthy-ai.md) |
+| Describe how to minimize bias in AI systems. | "Bias in Large Language Models" in [06-ethics-responsible-ai.md](notes/06-ethics-responsible-ai.md); [Bias and Fairness Testing in Practice](../../../safety/governance/bias-and-fairness-testing.md) |
 
 ## Core Technologies and Tools
 

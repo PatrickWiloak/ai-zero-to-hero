@@ -1,11 +1,11 @@
 ---
-last-updated: 2026-10-22
+last-updated: 2026-12-04
 difficulty: intermediate
 ---
 
 # NVIDIA Certified Associate - Generative AI and LLMs (NCA-GENL) - Practice Questions
 
-30 questions for NCA-GENL prep, weighted toward LLM fundamentals (25%), prompt engineering (20%), and RAG and vector databases (20%).
+30 questions for NCA-GENL prep, organised around LLM topics (fundamentals, prompting, RAG, fine-tuning, deployment and responsible AI). They are not weighted to NVIDIA's five-area blueprint: Core Machine Learning and AI Knowledge 30%, Software Development 24%, Experimentation 22%, Data Analysis 14% and Trustworthy AI 10%.
 
 > **Cert page:** [exams/nvidia/genai-llms-associate/](../nvidia/genai-llms-associate/README.md)
 
