@@ -302,10 +302,11 @@ Leave duration, question count, price and delivery lines as they are unless the 
 
 ## Q-008: Which hands-on projects back which cert guides
 
-- status: approved
+- status: done
 - added: 2026-12-06
 - source: docs/content-gaps-2026-11-25.md, Wave 4 "labs by cert" ("a hand-kept page is loop work"; a section in `careers/certifications/ai-certifications-guide.md` is one of the two targets it names)
 - allow: `careers/certifications/ai-certifications-guide.md`
+- result: 2026-12-08 loop/queue-q-008 (not pushed) - done-when + gate passed, reviewer approved: Every row matches a link or Certs line already in the repo, the "Why" cells come from each project's summary, links pass
 
 ### Spec
 
