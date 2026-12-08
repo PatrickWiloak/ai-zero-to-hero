@@ -1,7 +1,7 @@
 # AI Certifications Guide
 
 **In one line:** An index of the AI and machine learning certifications that are still available as of 2026-10 (Anthropic, AWS, Google Cloud, Microsoft Azure, NVIDIA, Databricks, Oracle, GitHub), which ones fit which role, which were retired in 2026, and links to the free study guide for each on this site.
-**Last reviewed:** 2026-10-22
+**Last reviewed:** 2026-12-08
 
 ---
 
@@ -125,6 +125,26 @@ This site also keeps an [Azure generative AI study track](../../certifications/a
 3. **Get hands-on** with the vendor's console or API. Scenario questions reward people who have actually built something. The projects in [build/](../../build/projects/chatbot-in-an-afternoon.md) double as exam preparation for the developer-level exams.
 4. **Learn the concepts once**: most AI exams test the same fundamentals (RAG, embeddings, fine-tuning vs prompting, evaluation, responsible AI). Start with [RAG explained](../../learn/concepts/rag-explained.md), [fine-tuning vs RAG](../../learn/concepts/fine-tuning-vs-rag.md), [evals for LLMs](../../learn/concepts/evals-for-llms.md) and [responsible AI basics](../../safety/governance/responsible-ai-basics.md).
 5. **Book the exam** before you feel ready; a date focuses study.
+
+## Which hands-on projects back which guides
+
+Each of the 13 projects in [build/](../../build/projects/chatbot-in-an-afternoon.md) is listed below with the study guides that link it, or that the project page itself names. The table lists links that exist on this site, not the vendor's exam objectives, so check the guide's blueprint before you plan around it.
+
+| Project | Guides that link it | Why it helps |
+|---|---|---|
+| [Build a coding agent loop](../../build/projects/build-a-coding-agent-loop.md) | No guide links this yet | A model in a loop with four tools, and the harness decisions that make it reliable and safe |
+| [Build a Claude agent with MCP](../../build/projects/build-claude-agent-with-mcp.md) | [AWS Generative AI Developer - Professional](../../certifications/aws/professional/genai-developer-aip-c01/README.md), [Claude Certified Architect - Foundations](../../certifications/anthropic/claude-certified-architect-foundations/README.md), [Claude Certified Developer - Foundations](../../certifications/anthropic/claude-certified-developer-foundations/README.md) | A small Claude agent with one custom MCP server over files and a SQLite database |
+| [Build a RAG pipeline](../../build/projects/build-rag-pipeline.md) | [AWS Generative AI Developer - Professional](../../certifications/aws/professional/genai-developer-aip-c01/README.md), [Azure AI-103](../../certifications/azure/ai-103/README.md), [OCI Generative AI Professional](../../certifications/oracle/oci-generative-ai-professional/README.md) | An end-to-end RAG pipeline: chunk, embed, store in pgvector, retrieve, generate and evaluate |
+| [Chatbot in an afternoon](../../build/projects/chatbot-in-an-afternoon.md) | No guide links this yet | A streaming chatbot grounded in your own document, with the cost of each conversation measured |
+| [Deploy an ML model](../../build/projects/deploy-ml-model.md) | No guide links this yet | Train, register and deploy a model to a managed inference endpoint with monitoring |
+| [Evaluate an agent end to end](../../build/projects/evaluate-an-agent-end-to-end.md) | [Azure AI-103](../../certifications/azure/ai-103/README.md) | Grade an agent on realistic tasks by the final state, with success rate, consistency and cost per success |
+| [Fine-tune with LoRA](../../build/projects/fine-tune-with-lora.md) | [NVIDIA AI Infrastructure Professional](../../certifications/nvidia/ai-infrastructure-professional/README.md), [Databricks ML Professional](../../certifications/databricks/ml-professional/README.md) | LoRA-fine-tune a small open-weights model, then prove with an eval whether it beat the base model |
+| [Prompt injection red team](../../build/projects/prompt-injection-red-team.md) | No guide links this yet | Attack a tool-using assistant with scored prompt injections, then measure which defenses helped |
+| [Run Llama on a single GPU](../../build/projects/run-llama-on-single-gpu.md) | [NVIDIA AI Infrastructure Professional](../../certifications/nvidia/ai-infrastructure-professional/README.md), [NVIDIA AI Operations Professional](../../certifications/nvidia/ai-operations-professional/README.md) | A self-hosted, OpenAI-compatible endpoint for an open-weights model on one GPU with vLLM |
+| [Set up an eval harness](../../build/projects/set-up-eval-harness.md) | [AWS Generative AI Developer - Professional](../../certifications/aws/professional/genai-developer-aip-c01/README.md), [Claude Certified Developer - Foundations](../../certifications/anthropic/claude-certified-developer-foundations/README.md), [NVIDIA AI Operations Professional](../../certifications/nvidia/ai-operations-professional/README.md) | A golden set, automated runs, regression detection and a CI gate |
+| [Structured extraction pipeline](../../build/projects/structured-extraction-pipeline.md) | [Azure AI-901](../../certifications/azure/ai-901/README.md) | Turn messy text into validated, typed records and measure field-level accuracy |
+| [Tabular ML end to end](../../build/projects/tabular-ml-end-to-end.md) | No guide links this yet | Train, compare, evaluate and save a classic model on a table of data with scikit-learn |
+| [Voice agent](../../build/projects/voice-agent.md) | [Azure AI-103](../../certifications/azure/ai-103/README.md) | A push-to-talk assistant from speech-to-text, an LLM and text-to-speech, with latency measured |
 
 ## Are certifications worth it?
 
