@@ -13,7 +13,7 @@ Working task list for **ai-zero-to-hero**. Read this at the start of a work sess
 - [x] 2026-11-24 Exam-alerts box ON in all four sites (backend live, OPTIONS 204, test signup 200). Check 2026-11-25 that the first daily run logged `z2h.alerts_run` with a baseline.
 
 ## ✍️ Content refill (loop content-refill; nobler-os docs/LOOPS.md)
-- [ ] 2026-12-06 Pat: review 1 loop-drafted guide page(s) ("Open-weight model licenses compared"), then `publish per drafts/README.md: drafts/tools/comparisons/open-weight-model-licenses.md`
+- [ ] 2026-12-06 Pat: review 1 loop-drafted guide page(s) ("Open-weight model licenses compared"), then `publish per drafts/README.md: drafts/tools/comparisons/open-weight-model-licenses.md` ✏️ 2026-12-09 (todo-sweep): still open - draft only in drafts/ (added f4a70dd), no tools/comparisons/open-weight-model-licenses.md, no later publish commit
 - [x] 2026-11-30 Published [safety/governance/ai-copyright-training-data-and-licenses.md](safety/governance/ai-copyright-training-data-and-licenses.md) after a fact pass on every case (Kadrey cite fixed to 1026, GEMA v. OpenAI added).
 - [ ] 2027-02-01 Recheck the copyright page: Getty v. Stability Court of Appeal decision (heard Nov 2026), Kadrey contributory claim, any GEMA appeal.
 - [x] 2026-11-29 Pat: from 11-15 the `queue-z2h-ai` loop builds content items (gaps, deepening, new certs) from [QUEUE.md](QUEUE.md) on local `loop/queue-q-NNN` branches; read and land each per QUEUE.md "Landing a built item" (expires 14 days). ✏️ 2026-11-25 not yet: no `loop/queue-q-*` branch waiting (QUEUE.md items are approved or done); re-dated to the 11-29 expiry. ✅ 2026-11-30 expired with nothing to land: no loop/queue-q-* branch exists.
@@ -118,7 +118,7 @@ Read-only fleet audit (9 agents, nothing changed). Each line: effort S (<half da
 - [x] ~~IndexNow first submission~~ ✅ done 2026-09-30: the deploy step's first run was accepted
       (HTTP 202, all 189 URLs). If a later run 403s, check `<site>/<key>.txt` is served
       (key in `.github/site/indexnow-key.txt`) and rerun `python3 scripts/notify_indexnow.py --all`.
-- [ ] 2026-12-06 check: GSC URL Inspection on https://ai.noblerworks.com/ (`sc-domain:noblerworks.com`) reads "Submitted and indexed". ✏️ 2026-11-22 FAIL via API (WIF, nobler-reporting): still "Crawled - currently not indexed", last crawl 2026-10-21, fetch OK, canonical self. Pat: Request indexing in the GSC UI (API can't). ✏️ 2026-12-01 API: still "Crawled - currently not indexed", last crawl 2026-10-21.
+- [ ] 2026-12-06 check: GSC URL Inspection on https://ai.noblerworks.com/ (`sc-domain:noblerworks.com`) reads "Submitted and indexed". ✏️ 2026-11-22 FAIL via API (WIF, nobler-reporting): still "Crawled - currently not indexed", last crawl 2026-10-21, fetch OK, canonical self. Pat: Request indexing in the GSC UI (API can't). ✏️ 2026-12-01 API: still "Crawled - currently not indexed", last crawl 2026-10-21. ✏️ 2026-12-09 (todo-sweep): still open - no newer GSC result found in TODO.md or repo docs; needs a live URL Inspection (API/UI) and Request indexing is UI-only.
 - [x] ✅ 2026-11-07 PASS (sitemap read 11-06, 712 URLs, 0 errors; 380 pages with impressions, `sc-domain:noblerworks.com`) **2026-11-01 check** (re-dated 2026-10-15 after the FAIL below; was 2026-10-14): Search Console -> Sitemaps shows `sitemap.xml` as read with ~190 URLs and
       Pages -> Indexed above zero (old URL-prefix property for the github.io URL, retired,
       owners pat@noblerworks.com and the `nobler-reporting` service account).
