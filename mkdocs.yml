@@ -102,6 +102,8 @@ theme:
 # build time. See the docstring in scripts/site_hooks.py.
 hooks:
   - scripts/site_hooks.py
+  # /llms.txt from the nav + home page (byte-identical in all four repos).
+  - scripts/llms_txt.py
 
 plugins:
   - search:

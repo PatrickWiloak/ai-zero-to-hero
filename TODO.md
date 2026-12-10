@@ -4,6 +4,10 @@ Working task list for **ai-zero-to-hero**. Read this at the start of a work sess
 
 ---
 
+## llms.txt (2026-12-09)
+
+- [ ] 2026-12-10 (Claude) after the deploy, check `curl -sI https://ai.noblerworks.com/llms.txt` is 200 and the key-facts numbers match the home page; then tick engineering-standards TODO (llms.txt, rule 8).
+
 ## Search pruning (2026-12-02)
 
 - [ ] 2027-01-13 Judge: Search Console `sc-domain:noblerworks.com`, pages on ai.noblerworks.com with impressions in the last 14 days vs 9 (2026-11-17..30). Still mostly "Crawled - currently not indexed" (URL Inspection)? Prune deeper: zero-impression `resources/` leaves next.
