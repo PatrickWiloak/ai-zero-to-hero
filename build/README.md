@@ -17,7 +17,7 @@ Hands-on projects and the patterns production AI systems are made of. **21** pag
 | [Fine-Tune with LoRA](projects/fine-tune-with-lora.md) | LoRA-fine-tune a small open-weights model on a tiny dataset, then prove with an eval whether it beat the base model. | 2026-10-21 |
 | [Red-Team Your Own App for Prompt Injection](projects/prompt-injection-red-team.md) | Build a small tool-using assistant, attack it with a scored suite of prompt injections hidden in documents, then add layered defenses and prove with numbers which ones actually helped. | 2026-10-21 |
 | [Run Llama on a Single GPU](projects/run-llama-on-single-gpu.md) | Stand up a self-hosted, OpenAI-compatible endpoint for an open-weights Llama model on one GPU with vLLM. | 2026-10-21 |
-| [Set Up an Eval Harness](projects/set-up-eval-harness.md) | Build a small but real eval harness (golden set, automated runs, regression detection, CI gate) so quality drops show up on the pull request, not in user complaints. | 2026-10-21 |
+| [Set Up an Eval Harness](projects/set-up-eval-harness.md) | Build a small but real eval harness (golden set, automated runs, regression detection, CI gate) so quality drops show up on the pull request, not in user complaints. | 2026-12-05 |
 | [Tabular ML End to End](projects/tabular-ml-end-to-end.md) | Train, compare, evaluate and save a classic machine learning model on a table of data with scikit-learn, in about 40 lines of Python and under an hour. | 2026-11-07 |
 
 ## Patterns

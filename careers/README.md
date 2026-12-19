@@ -28,4 +28,4 @@ The roles, the roadmaps, the interviews and the certifications. **13** pages. Ge
 
 | Page | In one line | Reviewed |
 |------|-------------|----------|
-| [AI Certifications Guide](certifications/ai-certifications-guide.md) | An index of the AI and machine learning certifications that are still available as of 2026-10 (Anthropic, AWS, Google Cloud, Microsoft Azure, NVIDIA, Databricks, Oracle, GitHub), which ones fit which role, which were retired in 2026, and links to the free study guide for each on this site. | 2026-10-22 |
+| [AI Certifications Guide](certifications/ai-certifications-guide.md) | An index of the AI and machine learning certifications that are still available as of 2026-10 (Anthropic, AWS, Google Cloud, Microsoft Azure, NVIDIA, Databricks, Oracle, GitHub), which ones fit which role, which were retired in 2026, and links to the free study guide for each on this site. | 2026-12-08 |
