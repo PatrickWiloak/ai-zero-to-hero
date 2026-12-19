@@ -38,7 +38,7 @@ LLaMA 2 is not a ground-up redesign. The base architecture is the same decoder-o
 
 **Chat models via RLHF:** LLaMA 1 shipped only base pretrained weights. LLaMA 2 ships both the base models and the Llama-2-Chat variants, which go through supervised fine-tuning followed by iterative RLHF. This is the core addition - the alignment work is the paper's main contribution, not the base model architecture.
 
-**Commercial license:** The LLaMA 2 Community License permits commercial use for most organizations. The one exception is companies with more than 700 million monthly active users (targeting large platforms) who must seek a separate agreement from Meta.
+**Commercial license:** The LLaMA 2 Community License permits commercial use for most organizations. The one exception is companies that had more than 700 million monthly active users on the Llama 2 release date (targeting large platforms) who must seek a separate agreement from Meta.
 
 ---
 

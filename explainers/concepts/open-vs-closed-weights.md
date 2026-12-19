@@ -58,7 +58,7 @@ Licences are where "open" gets specific. Some representative examples, as of Sep
 
 | Model family | Licence | Notable terms |
 |---|---|---|
-| **Llama 4** (Meta, April 2025) | Llama 4 Community License | Companies whose products exceeded 700 million monthly active users must request a separate licence; must display "Built with Llama"; fine-tuned derivatives must start their name with "Llama"; bound by an Acceptable Use Policy |
+| **Llama 4** (Meta, April 2025) | Llama 4 Community License | Companies whose products had over 700 million monthly active users on the Llama 4 release date must request a separate licence (a one-time test, not an ongoing ceiling); must display "Built with Llama"; fine-tuned derivatives must start their name with "Llama"; bound by an Acceptable Use Policy |
 | **Gemma 1-3** (Google) | Gemma Terms of Use | Custom terms with a Prohibited Use Policy |
 | **Gemma 4** (Google, March 2026) | Apache 2.0 | Standard permissive licence |
 | **DeepSeek-R1** (January 2025) | MIT | Explicitly allows commercial use and distillation into other models |
