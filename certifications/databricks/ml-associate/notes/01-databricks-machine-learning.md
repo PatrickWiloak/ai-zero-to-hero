@@ -1,8 +1,10 @@
-# Section 1: Databricks Machine Learning (38%)
+# Section 1: Databricks Machine Learning (36%)
 
-**Last reviewed:** 2026-11-07
+**Last reviewed:** 2026-12-19
 
-This is the biggest section of the exam, and it is the one that is least about machine learning and most about the Databricks platform around it. The questions ask what a tool is for, which API call does a job, and which of two similar-sounding options is the current one. Everything below follows the order of the official exam guide ([August 2026 guide](https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Machine-Learning-Associate-Exam-Guide-August-2026.pdf)): MLOps strategy and ML runtimes, AutoML, feature tables in Unity Catalog, MLflow tracking, the Unity Catalog model registry, and promotion with aliases.
+This is the biggest section of the exam, and it is the one that is least about machine learning and most about the Databricks platform around it. The questions ask what a tool is for, which API call does a job, and which of two similar-sounding options is the current one. Everything below follows the order of the official exam guide ([December 2026 guide](https://www.databricks.com/sites/default/files/2026-11/Databricks-Certified-Machine-Learning-Associate-Transition-Exam-Guide-Dec-9-2026.pdf), live from December 9, 2026): MLOps strategy and ML runtimes, feature tables in Unity Catalog, MLflow tracking, the Unity Catalog model registry, promotion with aliases, comparing runs, and autologging.
+
+**Changed 2026-12-09.** The two AutoML objectives are gone from this section (and AutoML is no longer named in the guide's audience description). Two objectives are new: comparing two MLflow runs to choose a model for production, and using autologging. The weight went from 38% to 36%.
 
 **[📖 Machine learning on Databricks](https://docs.databricks.com/aws/en/machine-learning/)** - Entry point to the platform docs for this section
 
@@ -16,7 +18,7 @@ The guide's advice reduces to a handful of ideas the exam likes to test:
 
 - **Separate environments by stage.** Development, staging and production are kept apart, with defined transitions between them. Data scientists experiment in development. Staging is where the pipeline *code* is tested (unit tests on pull requests, integration tests of the whole set of pipelines). Production is owned by ML engineers, and data scientists typically get read-only access there.
 - **Everything lives in a governed home.** Code in Git, data as Delta tables under access control, experiments tracked in MLflow, and model lifecycle managed in Unity Catalog.
-- **In most situations, promote code, not models.** The docs say this ensures all code in the ML process goes through the same review and integration testing, and that production models are trained by production code. We come back to the exceptions in the promotion section below.
+- **In most situations, promote code, not models.** The docs say this ensures all code in the ML process goes through the same review and integration testing, and that production models are trained by production code. We come back to the exceptions in the promotion section below, and Section 4 now tests the same choice as "deploy code or deploy model" ([note 04](04-model-deployment.md)).
 - **Start with scheduled retraining.** The docs recommend beginning with scheduled, periodic retraining and moving to triggered retraining when needed.
 - **Reference aliases, not version numbers.** Inference pipelines read the model that holds the Champion alias, so promoting a new version does not require editing the pipeline.
 
@@ -32,24 +34,6 @@ Three smaller facts from the same page that could appear as distractors or answe
 
 - **ML runtime** - a Databricks Runtime variant that comes with machine learning and deep learning libraries pre-installed and tested together, so a team does not build the environment itself.
 - **Dedicated access mode** - the cluster access mode that is set automatically when you pick the machine learning runtime, and that Unity Catalog data access from ML compute requires.
-
-## AutoML: model selection, feature selection and what it adds
-
-AutoML takes a dataset and a target and does the repetitive part of model building for you. According to the docs it cleans and prepares the data, runs distributed training and hyperparameter tuning across multiple algorithms, and selects the best model using open source evaluation algorithms (scikit-learn, xgboost, LightGBM, Prophet and ARIMA), then presents the results. It supports classification, regression and forecasting, from either a low-code UI or the Python API.
-
-**[📖 What is AutoML?](https://docs.databricks.com/aws/en/machine-learning/automl/)** - AutoML workflow, supported problem types and algorithms
-
-The point the exam keeps returning to is *transparency*. AutoML generates a source code notebook for every trial, "allowing you to review, reproduce, and modify the code as needed", so it is not a black box: a data scientist can open the best trial's notebook and continue from there. For classification and regression, notebooks for data exploration and the best trial are imported to the workspace and the other trial notebooks are saved as MLflow artifacts. SHAP feature importance code is included but off by default (`shap_enabled = True` turns it on).
-
-So the two advantages to remember:
-
-1. **Selection:** it compares several algorithm families and hyperparameter settings for you and ranks them, so you start from a measured baseline instead of a guess.
-2. **Development speed with editable code:** the baseline arrives as notebooks you can read and extend.
-
-What AutoML is not: it does not remove the need for judgment about the metric, the leakage in your features, or whether the model should ship.
-
-- **AutoML** - a Databricks capability that prepares data, trains and tunes models across several algorithms, picks the best, and generates editable notebooks for the trials.
-- **Trial notebook** - the generated source code for a single AutoML trial, which you can review, reproduce and modify.
 
 ## Feature tables in Unity Catalog
 
@@ -192,6 +176,43 @@ Promotion is one call that *reassigns* the alias. Nothing is deleted, the old ve
 - **Champion and challenger** - the convention of giving the serving version the champion alias and the candidate the challenger alias, and promoting by moving champion to the winner.
 - **Promote code versus promote models** - the two promotion strategies; code promotion is the usual recommendation, and model promotion fits cases where retraining in production is not possible.
 
+## Comparing two runs to choose a production model
+
+The guide asks you to "compare the performance of two MLflow runs to select a model for production". There are two ways to do it, and the exam can ask about either.
+
+- **In the UI.** On the experiment page, tick the runs you want and click **Compare**. The docs say the Comparing Runs page "presents information about the selected runs in tabular format", and you can also build charts of parameters and metrics. You can compare runs from one experiment or from several.
+- **In code.** Pull both runs with `search_runs` (or `get_run` when you already have the two run IDs) and compare the same metric on the same validation data.
+
+**[📖 View training results with MLflow runs](https://docs.databricks.com/aws/en/mlflow/runs)** - The Compare runs section, checked 2026-12-19
+
+The judgment part matters more than the click path. A fair comparison uses the same metric, computed on the same held-out data, and the metric is the one the business objective calls for (Section 3 covers which). If the challenger wins, you register it and move the champion alias (above); if the two are close, the simpler or cheaper model is usually the safer production choice. The MLOps docs add that data scientists should be able to "compare the performance of new models to models currently in production", which is why production monitoring tables are made readable from development.
+
+```python
+# Not run here: the same search_runs pattern as the run above, filtered to two candidates
+runs = mlflow.search_runs(experiment_ids=[exp_id],
+                          filter_string="tags.candidate = 'yes'",
+                          order_by=["metrics.validation_rmse ASC"])
+print(runs[["run_id", "params.alpha", "metrics.validation_rmse"]].head(2))
+```
+
+## Autologging
+
+Autologging captures parameters, metrics, model files and lineage without explicit `log_*` calls. The Databricks docs say that when you attach an interactive Python notebook to a cluster, Databricks Autologging calls `mlflow.autolog()` for you, so training a supported library's model in a notebook is tracked automatically. Two facts worth remembering:
+
+- **Serverless is different.** The docs say autologging "is not automatically enabled on serverless compute"; there you call `mlflow.autolog()` yourself.
+- **The defaults log models and signatures.** The default call is `mlflow.autolog(log_input_examples=False, log_model_signatures=True, log_models=True, ...)`. A logged signature matters because Unity Catalog requires one to register a model version.
+
+You can also turn on autologging for one library (`mlflow.sklearn.autolog()`, `mlflow.pyspark.ml.autolog()`), and you can mix it with manual calls: autologging records the standard parameters and metrics, and you add a custom metric or a plot with `mlflow.log_metric` or `mlflow.log_artifact` inside the same run. Autologging covers training sessions in supported frameworks; it does not decide which run is best or register anything for you.
+
+**[📖 Databricks Autologging](https://docs.databricks.com/aws/en/mlflow/databricks-autologging)** - How it is turned on, defaults and customizing it, checked 2026-12-19
+
+- **Databricks Autologging** - the Databricks feature that calls `mlflow.autolog()` for interactive notebooks on clusters, so parameters, metrics and models are tracked without explicit logging calls; on serverless compute you call it yourself.
+- **Comparing runs** - selecting two or more runs on the experiment page and clicking Compare (or querying them in code) to choose the model for production on the same metric and data.
+
+## AutoML (no longer an objective)
+
+AutoML was in the August 2026 guide and is not in the December 2026 one. It still exists on Databricks (it prepares data, trains and tunes several algorithms and generates an editable notebook per trial), so it may appear as a distractor or as background, but there is no objective to study for it now.
+
 ## Check yourself against the objectives
 
-Say what the MLOps recommendation is and where the exceptions come from; say what AutoML adds and why its notebooks matter; write the create, write, train and score sequence for a feature table from memory; explain online versus offline; name the call that finds the best run; and explain alias promotion and why stages are gone. Questions for this section are in the [Databricks ML Associate bank](../../../practice-questions/databricks-ml-associate.md).
+Say what the MLOps recommendation is and where the exceptions come from; say why Unity Catalog feature tables beat workspace ones; write the create, write, train and score sequence for a feature table from memory; explain online versus offline; name the call that finds the best run and the calls that log by hand; explain alias promotion and why stages are gone; say how you compare two runs fairly; and say when autologging is on by default and when you must call it. Questions for this section are in the [Databricks ML Associate bank](../../../practice-questions/databricks-ml-associate.md).

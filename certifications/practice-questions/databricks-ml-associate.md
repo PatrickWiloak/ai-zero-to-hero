@@ -1,11 +1,11 @@
 ---
-last-updated: 2026-11-07
+last-updated: 2026-12-19
 difficulty: intermediate
 ---
 
 # Databricks Certified Machine Learning Associate - Practice Questions
 
-30 original questions on the four sections of the current exam guide, in the guide's weights: Databricks Machine Learning (38%, 11 questions), Data Processing (19%, 6), Model Development (31%, 9) and Model Deployment (12%, 4). They are written for this guide and are not Databricks exam questions. Each answer explains why the other options are wrong.
+34 original questions on the four sections of the December 2026 exam guide (live from December 9, 2026), roughly in the guide's weights: Databricks Machine Learning (36%, 11 questions), Data Processing (20%, 6), Model Development (31%, 11) and Model Deployment and Monitoring (13%, 6; one extra each for the new monitoring and deploy-pattern objectives). They are written for this guide and are not Databricks exam questions. Each answer explains why the other options are wrong.
 
 > **Cert page:** [exams/databricks/ml-associate/](../databricks/ml-associate/README.md)
 
@@ -84,19 +84,19 @@ D. It trains models without any cluster compute
 ---
 
 ### Question 5
-**Section 1. Scenario:** A team wants a fast baseline and a view into how it was built so the data scientists can keep improving it.
+**Section 1. Scenario:** Two MLflow runs in one experiment trained candidate churn models. The team must pick one for production and wants a fair comparison.
 
-A. Run AutoML and treat the leaderboard as final because the code is hidden
-B. Run AutoML, then open and edit the generated notebook of the best trial
-C. Skip baselines and write a deep network first
-D. Export the data to a spreadsheet and fit a trend line
+A. Pick the run that finished most recently, because later runs include the latest code
+B. Pick the run with the higher training accuracy, since training data is the largest sample
+C. Compare both runs on the same validation metric and data, using the experiment page's Compare view or search_runs, and register the winner
+D. Compare one run's validation F1 with the other run's test accuracy, since both measure quality
 
 <details>
 <summary>Answer</summary>
 
-**Correct: B**
+**Correct: C**
 
-**Why:** AutoML trains and tunes several algorithms and generates source code notebooks for the trials, which can be reviewed and modified. It is a glass box, not a hidden result.
+**Why:** A fair comparison uses the same metric on the same held-out data; the MLflow UI's Compare view and search_runs both show it. Recency says nothing about quality, training accuracy rewards overfitting, and different metrics on different data cannot be compared.
 </details>
 
 ---
@@ -354,19 +354,19 @@ D. Estimators and transformers are the same, only the name differs
 ---
 
 ### Question 20
-**Section 3. Scenario:** A tuning job uses scikit-learn models on a Databricks cluster and wants to run trials in parallel with Hyperopt. Which trials object fits?
+**Section 3. Scenario:** An Optuna objective on Databricks must let each trial choose between an SVR and a random forest regressor and then tune that model's own hyperparameters. Which line declares the model choice?
 
-A. Trials, because it automatically distributes work to every worker
-B. SparkTrials is only for MLlib models
-C. No trials object exists; Hyperopt cannot run in parallel
-D. SparkTrials, because the models are single-machine and each trial can run as a Spark task
+A. model = trial.suggest_float("model", ["SVR", "RandomForestRegressor"])
+B. model = trial.suggest_int("model", 0, 1), then use the integer as the model name in the branches that follow
+C. model = trial.suggest_categorical("model", ["SVR", "RandomForestRegressor"])
+D. model = study.best_params["model"], read before the first trial starts
 
 <details>
 <summary>Answer</summary>
 
-**Correct: D**
+**Correct: C**
 
-**Why:** SparkTrials distributes single-machine models. Trials is used when the objective itself uses distributed training such as MLlib. One more fact: Hyperopt is no longer maintained upstream, and Databricks recommends Optuna or Ray Tune.
+**Why:** suggest_categorical samples one value from a list of named choices, so the objective can branch on the name. suggest_float needs numeric bounds, suggest_int returns 0 or 1 rather than a name, and best_params only exists after trials have run. (Hyperopt and SparkTrials are off the December 2026 exam.)
 </details>
 
 ---
@@ -480,6 +480,42 @@ D. The validation set is too small to say anything, so nothing can be concluded
 ---
 
 ### Question 27
+**Section 3. Scenario:** A loan model declined an applicant, and the product owner asks which inputs drove that single decision. The model is a gradient-boosted tree ensemble.
+
+A. Show the model's global feature importance chart, because it explains every individual prediction equally
+B. Compute SHAP values for that applicant's row and show the features with the largest positive and negative contributions
+C. Retrain the model without each feature in turn and compare accuracy
+D. Report the model's overall ROC AUC
+
+<details>
+<summary>Answer</summary>
+
+**Correct: B**
+
+**Why:** SHAP values explain one prediction: the base value plus the row's SHAP values equals that prediction, so the largest contributions are the drivers. Global importance describes the model on average, retraining measures overall accuracy loss, and AUC says nothing about one applicant.
+</details>
+
+---
+
+### Question 28
+**Section 3. Scenario:** A team proposes an ML model to route support tickets. A simple keyword rule already routes 94 percent correctly, there are 800 labeled tickets, and misroutes are cheap to fix. What is the best assessment?
+
+A. Build a deep learning model immediately, since ML always beats rules
+B. Collect no data and deploy the rule forever, because ML is never worth it for text
+C. Use AutoML on the 800 tickets and ship whatever it returns
+D. ML is hard to justify now: the baseline is strong, data is limited and the value of an improvement is small; revisit if volume, data or cost of errors grows
+
+<details>
+<summary>Answer</summary>
+
+**Correct: D**
+
+**Why:** The guide's tests are data availability, baseline performance and ROI. A strong baseline, little data and cheap errors mean a model would cost more than it returns. The other options ignore one or more of those tests.
+</details>
+
+---
+
+### Question 29
 **Section 4. Scenario:** A bank scores a risk model once each night across all accounts and writes the results to a table that analysts read the next morning. Which approach fits?
 
 A. A low-latency real-time endpoint called once per account, so each score is returned within milliseconds as the account is processed
@@ -497,7 +533,7 @@ D. Batch inference on a schedule, writing predictions to a Delta table
 
 ---
 
-### Question 28
+### Question 30
 **Section 4. Scenario:** A scientist has a registered model and a 50,000-row pandas DataFrame that fits in driver memory. What is the straightforward batch route?
 
 A. Create a serving endpoint for the single call
@@ -515,7 +551,7 @@ D. Retrain the model on the DataFrame first
 
 ---
 
-### Question 29
+### Question 31
 **Section 4. Scenario:** A client sends feature rows to a custom model endpoint as JSON. Which input format does Databricks recommend for tabular data?
 
 A. dataframe_records, because it guarantees column order and is the format Databricks recommends for tabular data
@@ -533,7 +569,7 @@ D. A pickled file in the request body
 
 ---
 
-### Question 30
+### Question 32
 **Section 4. Scenario:** A team wants 10 percent of live requests to go to a candidate model and 90 percent to the current one, from a single URL. What do they configure?
 
 A. Two separate endpoints and a client that flips a coin
@@ -547,6 +583,42 @@ D. One endpoint with two served entities and traffic_config routes of 90 and 10 
 **Correct: D**
 
 **Why:** One Model Serving endpoint can serve several models of the same kind and split traffic by percentage with traffic_config routes. Calling a served model directly bypasses the split.
+</details>
+
+---
+
+### Question 33
+**Section 4. Scenario:** A model's inference table has a timestamp, the inputs, the prediction and the model version. The team wants to be alerted when this week's inputs differ from the data the model was trained on.
+
+A. Create a data profile of type inference on the table, set the training data as the baseline table, and alert on the drift metrics table (for example PSI of 0.2 or more on key features)
+B. Create a snapshot profile with no baseline and compare it to last week by eye
+C. Turn on autologging on the serving endpoint
+D. Retrain the model every hour so drift cannot happen
+
+<details>
+<summary>Answer</summary>
+
+**Correct: A**
+
+**Why:** Baseline drift compares a window to a baseline table, and the docs suggest the training or validation data as the baseline for an inference profile. Drift statistics land in a Delta metric table you can alert on. Snapshot profiles fit non-time-series tables, autologging tracks training, and constant retraining hides drift rather than detecting it.
+</details>
+
+---
+
+### Question 34
+**Section 4. Scenario:** A large document classifier costs thousands of dollars in GPU time to train and is retrained once a quarter. The team works in a single workspace without CI/CD. Which deployment approach fits?
+
+A. Deploy code, retraining the model from scratch in staging and again in production every time
+B. Deploy the model: train once, test the artifact in staging, then promote it to production
+C. Deploy neither; serve the model from the data scientist's notebook
+D. Deploy code, because Databricks forbids deploying model artifacts
+
+<details>
+<summary>Answer</summary>
+
+**Correct: B**
+
+**Why:** Databricks recommends deploy code in most situations, but lists very expensive or hard-to-reproduce training, a single workspace and no CI/CD as reasons to deploy models. Retraining twice more per release would multiply the GPU cost.
 </details>
 
 ---

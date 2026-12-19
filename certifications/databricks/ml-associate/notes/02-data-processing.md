@@ -1,12 +1,12 @@
-# Section 2: Data Processing (19%)
+# Section 2: Data Processing (20%)
 
-**Last reviewed:** 2026-11-07
+**Last reviewed:** 2026-12-19
 
-The exam page calls this section "ML Workflows" while the exam guide calls it "Data Processing"; the guide is the authority and the objectives below are copied from it, in its order. This is the section where plain data-science judgment is tested: which summary to run, how to define an outlier, what to do with missing values and categorical columns, and when a log transform is the right tool. The Databricks-specific parts are small (`dbutils.data.summarize`, Spark DataFrame methods and Spark ML's `Imputer` and `OneHotEncoder`).
+The exam guide calls this section "Data Processing"; the exam page still showed the older name "ML Workflows" (and the older 19% weight) when checked on 2026-12-19. The guide is the authority, and the objectives below are copied from it, in its order. **Changed 2026-12-09:** the nine objectives are the same as in the August 2026 guide; only the weight moved, from 19% to 20%. This is the section where plain data-science judgment is tested: which summary to run, how to define an outlier, what to do with missing values and categorical columns, and when a log transform is the right tool. The Databricks-specific parts are small (`dbutils.data.summarize`, Spark DataFrame methods and Spark ML's `Imputer` and `OneHotEncoder`).
 
 Every number below comes from code I ran in a throwaway virtual environment: scikit-learn 1.9.1, pandas, and PySpark 4.3.0 in local mode (Databricks itself was not available). The Spark ML calls are the same ones the exam names.
 
-**[📖 Exam guide (August 2026)](https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Machine-Learning-Associate-Exam-Guide-August-2026.pdf)** - The official Section 2 objectives
+**[📖 Exam guide (December 2026)](https://www.databricks.com/sites/default/files/2026-11/Databricks-Certified-Machine-Learning-Associate-Transition-Exam-Guide-Dec-9-2026.pdf)** - The official Section 2 objectives
 
 ## Summary statistics on a Spark DataFrame
 

@@ -1,8 +1,8 @@
 # Databricks ML Associate - Exam-Style Scenarios
 
-**Last reviewed:** 2026-11-07
+**Last reviewed:** 2026-12-19
 
-Eight original scenarios, one or two per section, written for this guide (not taken from any exam). Read the situation, decide, then open the answer. Section weights: Databricks Machine Learning 38%, Data Processing 19%, Model Development 31%, Model Deployment 12%.
+Eleven original scenarios, two to four per section, written for this guide (not taken from any exam). Read the situation, decide, then open the answer. Section weights (December 2026 guide): Databricks Machine Learning 36%, Data Processing 20%, Model Development 31%, Model Deployment and Monitoring 13%.
 
 ---
 
@@ -74,7 +74,38 @@ Eight original scenarios, one or two per section, written for this guide (not ta
 
 ---
 
-## Scenario 8 (Section 4): Sending 5 percent to a challenger
+## Scenario 8 (Section 3): Tuning two model types in parallel
+
+**Situation.** A team on Databricks wants Optuna to choose between gradient-boosted trees and logistic regression, tune each one's own settings, and run trials on the cluster's workers instead of one notebook driver. Each model is plain scikit-learn.
+
+**What do they do?** Write one objective that starts with `trial.suggest_categorical("model", ["gbt", "logreg"])`, then branches: the trees branch suggests depth and learning rate, the logistic branch suggests the regularization strength. Run it with `MlflowSparkStudy` and `MlflowStorage`, so trials run on PySpark executors and the results are recorded in an MLflow experiment.
+
+**Why.** Optuna builds the search space while the objective runs, so each branch can have its own hyperparameters. Each trial is a single-node model, which is exactly the case where distributing the trials pays off. Hyperopt's `SparkTrials` did this job before; Hyperopt is no longer maintained and is off the exam.
+
+---
+
+## Scenario 9 (Section 4): Is the model drifting?
+
+**Situation.** A churn model has served for three months. Its request log is an inference table with a timestamp, the inputs, the prediction, the model version and a label that arrives 30 days later. The team wants to know whether this week's inputs look like the training data and whether accuracy is falling.
+
+**What do they do?** Create an inference profile on the table (prediction, timestamp, model ID and label columns, daily granularity) with the training set as the baseline table. Read baseline drift and consecutive drift in the drift metrics table (KS, Wasserstein and PSI for numeric inputs; chi-square and the distances for categorical ones), and model quality in the profile metrics table, then set an alert, for example on PSI of 0.2 or more for key features.
+
+**Why.** Baseline drift answers "different from what the model learned on"; consecutive drift answers "different from last week". Input drift with stable accuracy may be harmless; falling accuracy on stable inputs points to concept drift. Both are visible once labels are joined.
+
+---
+
+## Scenario 10 (Section 4): Deploy code or deploy model?
+
+**Situation.** Team A retrains a fraud model weekly; it has separate dev, staging and production workspaces with CI/CD, and only production can read the full transaction data. Team B trains a large document classifier once a quarter at high GPU cost, in a single workspace with no CI/CD.
+
+**What do they do?** Team A deploys code: the reviewed training pipeline runs in production on production data. Team B deploys the model: train once, test the artifact in staging, promote it.
+
+**Why.** The Databricks deployment patterns page recommends deploy code in most situations, and lists very expensive or hard-to-reproduce training, a single workspace, and no CI/CD as reasons to deploy models.
+
+---
+
+## Scenario 11 (Section 4): Sending 5 percent to a challenger
+
 
 **Situation.** A model serving endpoint serves `current` (Unity Catalog model, version 3). A new version was validated offline, and the team wants 5 percent of live requests to go to it while they watch.
 

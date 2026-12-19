@@ -61,7 +61,7 @@ Unstructured pruning leaves zeros scattered through dense tensors, so it saves m
 
 ## Hyperparameter tuning and training optimization
 
-Tuning searches settings such as learning rate, batch size and depth. Grid, random and Bayesian strategies are explained in the [Databricks ML Associate model development note](../../../databricks/ml-associate/notes/03-model-development.md) with a run of Hyperopt; the same ideas apply here. Training optimization covers the efficiency tools above, plus gradient clipping (note 1) and early stopping. The reading list includes NVIDIA NeMo, described in its docs as "a scalable and cloud-native generative AI framework" built on PyTorch, with documented support for mixed precision and model optimization (quantization, pruning, distillation) among other topics; the pages I read do not detail them.
+Tuning searches settings such as learning rate, batch size and depth. Grid, random and Bayesian strategies are explained in the [Databricks ML Associate model development note](../../../databricks/ml-associate/notes/03-model-development.md) with a run of Optuna; the same ideas apply here. Training optimization covers the efficiency tools above, plus gradient clipping (note 1) and early stopping. The reading list includes NVIDIA NeMo, described in its docs as "a scalable and cloud-native generative AI framework" built on PyTorch, with documented support for mixed precision and model optimization (quantization, pruning, distillation) among other topics; the pages I read do not detail them.
 
 **[📖 NVIDIA NeMo Framework overview](https://docs.nvidia.com/nemo-framework/user-guide/latest/overview.html)** - What NeMo is and which training topics it documents
 

@@ -1,12 +1,12 @@
 # Section 3: Model Development (31%)
 
-**Last reviewed:** 2026-11-07
+**Last reviewed:** 2026-12-19
 
-This section is the classic machine learning core: choose an algorithm, build a training pipeline, tune it, validate it, score it with the right metric and diagnose bias and variance. Follow the order of the [official exam guide (August 2026)](https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Machine-Learning-Associate-Exam-Guide-August-2026.pdf). All outputs below are real: scikit-learn 1.9.1, PySpark 4.3.0 (local mode) and Hyperopt, run in a throwaway environment outside the repo. Anything that needs a Databricks workspace is marked not run.
+This section is the classic machine learning core: choose an algorithm, build a training pipeline, tune it, validate it, score it with the right metric, diagnose bias and variance, and explain the result. It follows the [official exam guide (December 2026)](https://www.databricks.com/sites/default/files/2026-11/Databricks-Certified-Machine-Learning-Associate-Transition-Exam-Guide-Dec-9-2026.pdf), live from December 9, 2026. Outputs below are real: scikit-learn 1.9.1 and PySpark 4.3.0 (local mode) for the older examples, and scikit-learn 1.10.0, Optuna 5.1.0 and SHAP 0.54.1 for the tuning, SHAP and feature-selection runs, all in throwaway environments outside the repo. Anything that needs a Databricks workspace is marked not run.
 
-**Hyperopt caveat.** The guide still lists Hyperopt's `fmin`, so you must know it. But Databricks' own docs now say the open-source Hyperopt "is no longer being maintained", that it is not included in Databricks Runtime ML after 16.4 LTS ML, and that Databricks recommends Optuna or Ray Tune instead. Expect `fmin` on the exam, and Optuna in real work.
+**Changed 2026-12-09.** Hyperopt is gone from the outline: the objective "Use Hyperopt's fmin operation" is replaced by "Use Optuna to perform distributed hyperparameter tuning". Four objectives are new: whether ML is the right approach at all, deep learning versus traditional ML, SHAP explanations, and feature selection with importance scores. The weight stays at 31%. Older study material that teaches `fmin` and `SparkTrials` is for the retired exam; Databricks' docs say open-source Hyperopt "is no longer being maintained" and is not in Databricks Runtime ML after 16.4 LTS ML.
 
-**[📖 Hyperparameter tuning on Databricks](https://docs.databricks.com/aws/en/machine-learning/automl-hyperparam-tuning/)** - Optuna, Ray Tune and Hyperopt status
+**[📖 Hyperparameter tuning on Databricks](https://docs.databricks.com/aws/en/machine-learning/automl-hyperparam-tuning/)** - Optuna, Ray Tune and the Hyperopt deprecation note (page dated Sep 11, 2026; read 2026-12-19)
 
 ## Choosing an algorithm for a scenario
 
@@ -17,11 +17,11 @@ This section is the classic machine learning core: choose an algorithm, build a 
 | Predict a number | Regression | Linear regression (baseline, interpretable), random forest or gradient-boosted trees (non-linear) |
 | Predict one of several labels | Classification | Logistic regression, random forest, gradient-boosted trees |
 | No labels, find groups | Clustering | k-means |
-| Predict a value over time, with seasonality | Forecasting | Prophet, ARIMA (the AutoML forecasting options) |
+| Predict a value over time, with seasonality | Forecasting | Prophet, ARIMA |
 | Must explain to a regulator | Interpretability first | Linear or logistic regression, a shallow decision tree |
 | Tabular data, want strong accuracy | Ensembles of trees | Random forest, XGBoost, LightGBM |
 
-The table is a general guide; the Spark ML and AutoML docs list these same families (AutoML classification uses decision trees, random forests, logistic regression, XGBoost and LightGBM). The reasoning step the exam rewards is to match the *target type* first and the *constraint* second.
+The table is general practice; the Spark ML docs and the Databricks AutoML docs list these same families (AutoML classification uses decision trees, random forests, logistic regression, XGBoost and LightGBM). The reasoning step the exam rewards is to match the *target type* first and the *constraint* second.
 
 ## Mitigating data imbalance
 
@@ -74,45 +74,92 @@ preds = model.transform(test_df)
 - **Estimator** - a Spark ML component with a `fit()` method that learns from a DataFrame and returns a Model, which is a Transformer.
 - **Pipeline** - an ordered chain of transformers and estimators that is itself an estimator; fitting it returns a PipelineModel.
 
-## Hyperparameter tuning: Hyperopt, random, grid and Bayesian search
+## Hyperparameter tuning with Optuna: random, grid and Bayesian search
 
 A hyperparameter is a setting you choose before training (tree depth, regularization strength). Tuning is a search over them, and the search strategies differ in cost:
 
-- **Grid search** tries every combination of the values you list. Thorough but the cost multiplies with each added hyperparameter.
+- **Grid search** tries every combination of the values you list. Thorough, but the cost multiplies with each added hyperparameter.
 - **Random search** samples combinations at random from ranges you set. It often finds good settings with far fewer trials, especially when only a few hyperparameters matter.
-- **Bayesian search** uses the results of earlier trials to decide the next one. Hyperopt's TPE (Tree of Parzen Estimators, `tpe.suggest`) is Bayesian-style.
+- **Bayesian search** uses the results of earlier trials to decide the next one. Optuna's default sampler, TPE (Tree-structured Parzen Estimator), works this way.
 
-Hyperopt's `fmin` takes the objective function `fn`, the search `space`, the algorithm `algo` (the docs say the most commonly used are `hyperopt.rand.suggest` for random search and `hyperopt.tpe.suggest` for TPE), `max_evals` ("the number of models to fit") and a `trials` object. I ran both algorithms on a random forest with 15 evaluations each:
+### Optuna's pieces: study, trial, objective, sampler, pruner
 
-```
-tpe best {'max_depth': 11.0, 'n_estimators': 80.0} best F1 0.906 models fit (trials): 15
-rand best {'max_depth': 11.0, 'n_estimators': 80.0} best F1 0.906 models fit (trials): 15
-```
+Optuna has four ideas, and the guide's sample question tests the second.
 
-They found the same best settings here: on a tiny two-parameter space and only 15 trials, a smart search has little to be smart about. The advantage of Bayesian search shows when evaluations are expensive and the space is large; do not read this run as proof that the two are equivalent.
-
-```python
-# Hyperopt fmin as run above
-best = fmin(fn=obj, space=space, algo=tpe.suggest, max_evals=15, trials=Trials())
-```
-
-**[📖 Hyperopt concepts](https://docs.databricks.com/aws/en/machine-learning/automl-hyperparam-tuning/hyperopt-concepts)** - fmin arguments, Trials versus SparkTrials, parallelism and MLflow logging
-
-### Parallelizing single-node models
-
-This is the objective "Parallelize single node models for hyperparameter tuning". The docs split it cleanly: `SparkTrials` distributes tuning of **single-machine models** (scikit-learn, for example) across Spark workers, with each trial a one-task Spark job; `Trials` is for objective functions that are already distributed (MLlib or Horovod), and the docs say not to use `SparkTrials` with those. `parallelism` sets how many trials run at once (default: number of executors, max 128), and there is a trade-off: higher parallelism is faster but each trial sees fewer past results, which weakens an adaptive search like TPE. With `SparkTrials`, `fmin` is logged as a parent MLflow run with each trial as a child run.
+1. **Objective function.** A Python function that takes a `trial`, builds and trains a model, and returns the number to optimize (a validation error to minimize, or a score to maximize).
+2. **The search space is defined inside the objective,** by calling `trial.suggest_*` methods: `suggest_float(name, low, high, log=...)` for continuous values, `suggest_int(name, low, high)` for integers, and `suggest_categorical(name, choices)` for a set of named options such as which model to use. Because the space is built while the function runs, it can branch: an SVR trial asks for `C`, a random forest trial asks for `max_depth`. Databricks calls this a "dynamic search space".
+3. **Study.** `optuna.create_study(direction="minimize")` holds all the trials; `study.optimize(objective, n_trials=...)` runs them; `study.best_params` and `study.best_value` give the winner.
+4. **Sampler and pruner.** The sampler picks the next hyperparameters (`TPESampler` is the default, `RandomSampler` is random search, `GridSampler` is grid search). A pruner stops an unpromising trial early, based on intermediate values the objective reports with `trial.report` and checks with `trial.should_prune()`. Databricks' docs list `MedianPruner` as the default pruner for its Spark study class.
 
 ```python
-# Not run here: needs a Spark cluster and a Databricks runtime that includes Hyperopt (from the Databricks docs pattern)
-from hyperopt import SparkTrials
-with mlflow.start_run():
-    best = fmin(fn=obj, space=space, algo=tpe.suggest, max_evals=32,
-                trials=SparkTrials(parallelism=4))
+# Run locally (Optuna 5.1.0, scikit-learn 1.10.0, the scikit-learn diabetes dataset)
+def objective(trial):
+    name = trial.suggest_categorical("regressor", ["SVR", "RandomForestRegressor"])
+    if name == "SVR":
+        m = SVR(C=trial.suggest_float("svr_c", 1e-2, 1e3, log=True))
+    else:
+        m = RandomForestRegressor(max_depth=trial.suggest_int("rf_max_depth", 2, 16),
+                                  n_estimators=50, random_state=0)
+    m.fit(X_train, y_train)
+    return mean_squared_error(y_val, m.predict(X_val)) ** 0.5   # RMSE, minimized
+
+study = optuna.create_study(direction="minimize", sampler=optuna.samplers.TPESampler(seed=0))
+study.optimize(objective, n_trials=30)
 ```
 
-- **Hyperopt** - a Python library for hyperparameter search; `fmin` minimizes an objective over a search space (not maintained upstream, and not in Databricks Runtime ML after 16.4 LTS ML).
-- **fmin** - the Hyperopt function that runs a search, taking an objective function, a search space, an algorithm, `max_evals` and a trials object.
-- **SparkTrials** - the Hyperopt trials class that runs single-machine model trials in parallel as Spark tasks; do not use it with distributed algorithms such as MLlib.
+```
+TPE best RMSE 56.0 {'regressor': 'SVR', 'svr_c': 6.776} trials 30 {'SVR': 19, 'RandomForestRegressor': 11}
+Random best RMSE 56.6 {'regressor': 'SVR', 'svr_c': 12.251} trials 30 {'SVR': 15, 'RandomForestRegressor': 15}
+Grid trials run: 4 best {'regressor': 'RandomForestRegressor', 'rf_max_depth': 4}
+pruner: complete 16 pruned 4
+```
+
+Read the first two lines together. With the same 30-trial budget, TPE spent 19 trials on SVR once SVR started winning, while random search split its trials evenly; TPE ended slightly better (56.0 against 56.6). That is what "uses earlier results" looks like, but on a small problem the gap is small, so do not read this as proof that TPE always wins. The grid line shows `GridSampler` running exactly the four listed depths. The last line is a separate 20-trial study with `MedianPruner`: 4 trials were stopped early because their intermediate RMSE was worse than the median of earlier trials at the same step.
+
+The guide's sample question is about the first line of the objective: to let Optuna choose between model types, use `trial.suggest_categorical('regressor', ['SVR', 'RandomForestRegressor'])`. `suggest_float` and `suggest_uniform` need numeric bounds, and `suggest_int(..., 0, 1)` returns 0 or 1, not a model name.
+
+**[📖 Optuna documentation](https://optuna.readthedocs.io/en/stable/)** - Study, Trial, samplers and pruners
+
+### Distributed tuning on Databricks, and parallelizing single-node models
+
+The objectives "Parallelize single node models for hyperparameter tuning" and "Use Optuna to perform distributed hyperparameter tuning" are the same job seen from two sides: each trial trains one small, single-machine model (scikit-learn, for example), and many trials run at once on different machines.
+
+Databricks documents this pattern on its Optuna page (dated Nov 2, 2026; read 2026-12-19). MLflow 3 adds two classes:
+
+- **`MlflowStorage`** (`mlflow.optuna.storage`) lets Optuna use the MLflow Tracking Server as its storage backend, so all workers share one record of the study. It batches writes to avoid REST API throttling.
+- **`MlflowSparkStudy`** (`mlflow.pyspark.optuna.study`) "enables launching parallel Optuna studies using PySpark executors". It wraps an Optuna study, and takes a study name, the storage, and optional `sampler` (default `TPESampler`) and `pruner` (default `MedianPruner`).
+
+The docs say MLflow 3 is pre-installed in Databricks Runtime 17.1 ML and above; on older runtimes you `%pip install` MLflow and Optuna.
+
+```python
+# Not run here: needs a Databricks cluster (adapted from the Databricks Optuna page)
+import mlflow
+from mlflow.optuna.storage import MlflowStorage
+from mlflow.pyspark.optuna.study import MlflowSparkStudy
+
+mlflow_storage = MlflowStorage(experiment_id=experiment_id)
+mlflow_study = MlflowSparkStudy(study_name="spark-mlflow-tuning", storage=mlflow_storage)
+mlflow_study.optimize(objective, n_trials=8, n_jobs=4)
+best_params = mlflow_study.best_params
+```
+
+(The docs example ends with `best_params = study.best_params`, which names a variable it never created; the line above uses the study object it did create. I have not run either on Databricks.)
+
+The Databricks tuning overview also says Optuna "can be easily parallelized with Joblib", and names Ray Tune as the other recommended option. Locally, `study.optimize(objective, n_trials=16, n_jobs=4)` runs four trials at a time in threads on one machine (in my run: 16 trials, best RMSE 56.2); that is parallel but not distributed.
+
+The trade-off from the Hyperopt days still holds, because it is about any adaptive search: running more trials at once finishes sooner, but each new trial has seen fewer finished results, so a Bayesian sampler has less to learn from. The split of work also matters: distribute the *trials* when each model is single-node. When the model itself already trains across the cluster (Spark MLlib), the old Hyperopt docs said to run trials without Spark-level parallelism and let the training use the cluster; the Databricks Optuna page does not discuss that case, so treat it as reasoning carried over, not a documented Optuna rule.
+
+**MLflow logging.** With `MlflowStorage`, the study's trials are recorded in an MLflow experiment. Without it, a common pattern is to open a parent run around `study.optimize` and log each trial's parameters and metric inside the objective, as a nested run (`mlflow.start_run(nested=True)`); the [MLflow note on runs](01-databricks-machine-learning.md) covers the logging calls.
+
+**[📖 Hyperparameter tuning with Optuna](https://docs.databricks.com/aws/en/machine-learning/automl-hyperparam-tuning/optuna)** - MlflowStorage, MlflowSparkStudy and a notebook example
+
+- **Optuna** - an open-source hyperparameter tuning library in which the search space is defined inside the objective function through `trial.suggest_*` calls; the Databricks-recommended replacement for Hyperopt.
+- **Study** - the Optuna object that runs and stores all trials (`create_study`, `optimize`, `best_params`).
+- **Trial** - one evaluation of the objective; it suggests hyperparameters and reports the result.
+- **suggest_categorical** - the Trial method for choosing among named options, such as which model type to train.
+- **Sampler** - the Optuna component that picks the next hyperparameters: TPESampler (default, Bayesian-style), RandomSampler, GridSampler.
+- **Pruner** - the Optuna component that stops unpromising trials early from reported intermediate values, such as MedianPruner.
+- **MlflowSparkStudy** - the MLflow class that runs an Optuna study's trials in parallel on PySpark executors, with MlflowStorage as the shared store.
 - **Random search** - tuning by sampling hyperparameter combinations at random from the allowed ranges.
 - **Bayesian search** - tuning that uses the results of earlier trials to choose the next hyperparameters, as TPE does.
 
@@ -224,6 +271,77 @@ Depth 1 is underfit (both errors high). Depth 3 is the best on validation (0.362
 - **Variance** - error from a model that is too sensitive to the training data, which shows as low training error and high validation error (overfitting).
 - **Regularization** - a penalty that constrains model complexity to reduce overfitting.
 
+## Is machine learning the right approach?
+
+New objective: "Assess whether a machine learning approach is appropriate for a business problem based on data availability, baseline performance, and ROI considerations." This is judgment, and the guide names the three tests, so answer in that order:
+
+1. **Data availability.** Is there enough historical data, with the outcome you want to predict (labels), that reflects the conditions the model will face? No labels and no way to get them means supervised learning is not possible yet; a handful of examples means rules or a simple heuristic will do as well.
+2. **Baseline performance.** What does the simplest alternative achieve: a business rule, the current manual process, or a trivial model (always predict the majority class, or the mean)? The imbalance run above is the warning: 0.901 accuracy against a 0.890 "always majority" baseline is almost no improvement. ML is worth building only if it beats the baseline by a margin that matters.
+3. **ROI.** Does the value of the improvement exceed the cost of building, serving, monitoring and retraining the model? A small gain on a low-value decision, or a problem a fixed rule solves well, rarely pays for an ML system.
+
+Signals that ML fits: a repeated decision at volume, patterns too complex for hand-written rules, data that keeps arriving, and a tolerance for some errors. Signals that it does not: a deterministic rule exists, the cost of any error is unacceptable without human review, or there is no data. This framing is general practice, not a Databricks doc; the exam objective supplies the three tests.
+
+## Deep learning versus traditional machine learning
+
+New objective: "Compare the computational requirements, training time, and data needs of deep learning versus traditional machine learning algorithms for a given problem."
+
+| | Traditional ML (linear models, trees, boosting) | Deep learning (neural networks) |
+|---|---|---|
+| Best data type | Structured, tabular data | Unstructured data: images, audio, text |
+| Data needed | Works on thousands of rows | Usually needs much more data, or a pretrained model to fine-tune |
+| Compute | CPU is enough | GPUs for most real training |
+| Training time | Seconds to minutes on modest data | Hours or more; tuning is slower still |
+| Feature engineering | Manual features matter a lot | Learns features from raw input |
+| Interpretability | Easier (coefficients, tree importances, SHAP) | Harder |
+
+The exam-style answer: for a tabular problem of moderate size, start with gradient-boosted trees or a linear baseline; reach for deep learning when the input is unstructured, the data is large, and the accuracy gain justifies GPU cost and longer training. On Databricks, the ML runtime ships both kinds of library, and the runtime docs point custom GPU deep learning work to AI Runtime (see [note 01](01-databricks-machine-learning.md)). The table is general practice, not quoted from a Databricks page.
+
+## Explaining predictions with SHAP
+
+New objective: "Use SHAP values to explain individual model predictions and identify the most influential features for stakeholder communication."
+
+A SHAP value is one feature's contribution to one prediction, measured against a base value (the model's average prediction). The contributions add up: base value plus the sum of a row's SHAP values equals that row's prediction. That additivity is what makes SHAP useful for explaining a single decision. Averaging the absolute SHAP values over many rows gives a global ranking of which features matter most.
+
+```python
+# Run locally (SHAP 0.54.1, scikit-learn 1.10.0, diabetes data, random forest)
+explainer = shap.TreeExplainer(rf)
+sv = explainer.shap_values(X_val)
+```
+
+```
+base 151.7 sum shap 98.9 base+sum 250.6 pred 250.6
+row0 top: [('bmi', 76.7), ('bp', 20.3), ('s5', -5.1)]
+mean|SHAP| top: [('bmi', 30.6), ('s5', 27.2), ('bp', 8.0), ('s3', 5.1)]
+```
+
+For the first validation row, the average prediction is 151.7, and the features push it up by 98.9 to exactly the model's prediction, 250.6. The story for a stakeholder: "this patient's prediction is high mainly because of BMI (+76.7) and blood pressure (+20.3)". The third line is the global view: across the validation set, BMI and `s5` matter most. `TreeExplainer` is the fast, exact choice for tree models; SHAP has other explainers for other model types.
+
+On Databricks, AutoML's generated notebooks include SHAP code (off by default), and MLflow can log SHAP explanations; the exam objective is about using and reading the values, which the example above covers.
+
+**[📖 SHAP documentation](https://shap.readthedocs.io/en/latest/)** - Explainers, plots and the additivity property
+
+- **SHAP value** - one feature's contribution to one prediction relative to the model's base value; a row's SHAP values sum to its prediction minus the base value.
+- **Base value** - the model's average prediction over the background data, which SHAP contributions start from.
+- **Global importance from SHAP** - the mean absolute SHAP value of each feature over many rows, used to rank the most influential features.
+
+## Feature selection with importance scores
+
+New objective: "Use feature importance scores to perform feature selection and reduce model complexity." Fewer features means a simpler model that is faster to train and serve, easier to explain, and less prone to overfitting on noise. The recipe: train a model, rank features by importance, keep the ones above a threshold, retrain, and compare the validation score.
+
+Importance can come from a tree model's impurity-based `feature_importances_`, from permutation importance, or from mean absolute SHAP values. In the SHAP run above, the impurity ranking (`bmi` 0.376, `s5` 0.295, `bp` 0.085) agreed with SHAP on the top three. In scikit-learn, `SelectFromModel` does the cut. I built a classification problem with 40 features, of which 6 carry signal:
+
+```
+all 40 features CV acc 0.85 | selected 6 CV acc 0.911
+```
+
+Selecting by importance kept exactly 6 features, and 5-fold cross-validated accuracy rose from 0.85 to 0.911, because the random forest no longer wasted splits on 34 noise columns. Real data is rarely this clean, so always compare the score before and after; if it drops noticeably, the cut was too aggressive. Two cautions: impurity-based importances favor high-cardinality features, and importances from correlated features are split between them, so a feature that looks weak may matter together with its twin. Select features on training data only (inside cross-validation), or the validation score will be optimistic.
+
+**[📖 Feature selection in scikit-learn](https://scikit-learn.org/stable/modules/feature_selection.html)** - SelectFromModel and related tools
+
+- **Feature importance** - a score of how much a feature contributes to a model's predictions, from impurity reduction, permutation or SHAP.
+- **Feature selection** - keeping only the most useful features to reduce complexity, training time and overfitting.
+- **SelectFromModel** - the scikit-learn transformer that keeps the features whose importance from a fitted model is above a threshold.
+
 ## Check yourself against the objectives
 
-Name the algorithm family for a scenario and justify it; list the imbalance remedies and say which one the problem asks for; state the Estimator and Transformer difference in one sentence; explain what `SparkTrials` is for and when not to use it; count models for a grid and fold count; pick a metric from a cost statement; and diagnose over- and underfitting from two error numbers. Questions for this section are in the [Databricks ML Associate bank](../../../practice-questions/databricks-ml-associate.md).
+Name the algorithm family for a scenario and justify it; list the imbalance remedies and say which one the problem asks for; state the Estimator and Transformer difference in one sentence; write an Optuna objective with `suggest_categorical` and say how Databricks distributes the trials; count models for a grid and fold count; pick a metric from a cost statement; diagnose over- and underfitting from two error numbers; apply the three tests for whether ML fits a problem; compare deep learning and traditional ML on data, compute and time; read a row's SHAP values; and use importances to cut features. Questions for this section are in the [Databricks ML Associate bank](../../../practice-questions/databricks-ml-associate.md).
