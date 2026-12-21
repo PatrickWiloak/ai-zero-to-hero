@@ -251,4 +251,5 @@ Plan: [docs/CONTENT-GAPS.md](docs/CONTENT-GAPS.md) (pillars + certs; papers stay
 - [x] 2026-11-07 Wave 4: safety - AI privacy, AI incident response, deepfakes, bias testing, US state AI laws.
 - [x] 2026-11-07 Wave 4 fact pass done: see docs/VERIFICATION-2026-11-07.md (Colorado repealed and replaced by SB26-189; unverifiable list there).
 - [x] 2026-11-25 Gap review [docs/content-gaps-2026-11-25.md](docs/content-gaps-2026-11-25.md): 5 waves (Wave 1: 8 NVIDIA/Databricks guides on wrong blueprints) ✅ 2026-11-25 listed in nobler-os content.json (`14b3b2568`), loop builds the waves; Wave 3 GCP "not run" notes + GAPS.md queue done by hand.
-- [ ] 2026-12-07 Recheck Wave 4 dated facts (docs/VERIFICATION-2026-11-07.md): Colorado SB26-189 AG rules (due 2027-01-01), California AI bills and SB 53 effective date, vendor model names in image/speech/embeddings pages.
+- [x] 2026-12-07 Recheck Wave 4 dated facts. ✅ 2026-12-20 done (docs/VERIFICATION-2026-11-07.md "Recheck 2026-12-20"): Colorado rules adopted 11-19, effective 2027-01-14 (secondary); CA 2026 laws added; Nano Banana 3 + OpenAI speech ids updated
+- [ ] 2027-01-15 Colorado SB26-189 takes effect 2027-01-01, its rules (4 CCR 904-6) 2027-01-14: confirm both on coag.gov/ai or the Code of Colorado Regulations and drop "secondary" from us-state-ai-laws.md

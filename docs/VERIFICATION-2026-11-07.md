@@ -132,3 +132,15 @@ No keyed answer was wrong in any bank, so nothing was re-lettered and the balanc
 - AI-103: DALL-E 3 date, question count, price, image-analyzer confidence, Custom Translator with document translation, azure-ai-projects 2.x vs 1.x, Q7/Q18/Q24 rest on design practice.
 - AI-901: lab yes/no (not stated), Azure OpenAI and Agent Service renames, speech WER and diarisation claims.
 - Databricks: promote-code-versus-model exceptions are labelled "my reading" in note 01 (the MLOps page lists none).
+
+## Recheck 2026-12-20 (Wave 4 dated facts)
+
+Public pages only. Colorado's coag.gov/ai returned an empty page (fetch and curl), and law-firm summaries returned 403, so the Colorado rule dates and the California 2026 session laws rest on secondary sources and are labelled so on the page.
+
+| Page | Old | New | Source |
+|---|---|---|---|
+| us-state-ai-laws.md (Colorado) | AG rules due on or before 2027-01-01 | Rules adopted 2026-11-19 at 4 CCR 904-6 (ADMT + Chatbot Safety Act HB26-1263); AG opinion 2026-12-09; Colorado Register publication scheduled 2026-12-25; rule effective date 2027-01-14 per the SOS docket (secondary). Statute still effective 2027-01-01 | https://ppc.land/colorados-ai-rules-take-effect-january-14-13-days-after-the-laws/ |
+| us-state-ai-laws.md (California) | SB 53 effective date from secondary summaries; no 2026 session laws | SB 53 effective 2026-01-01 (still secondary); added SB 947 No Robo Bosses Act (effective 2027-07-01), AB 1979 health care AI (2027-01-01), SB 813 + AB 1405 audit framework (signed 2026-09-09), all from news reports | https://www.upi.com/Top_News/US/2026/10/01/california-artificial-intelligence/5411790881596 , https://www.hklaw.com/en/insights/publications/2026/10/keeping-humans-in-the-loop-california-sets-new-ground-rules , https://en.wikipedia.org/wiki/California_AI_laws |
+| image-and-video-generation.md | Nano Banana 2.1, 2 Lite, 2, Pro, legacy | Nano Banana 3 added (8K), Gemini 3.1 Flash / Flash Lite Image, 3 Pro Image, 2.5 Flash Image; Omni Flash id `gemini-omni-1.2-flash`; OpenAI GPT Image 2.5/2.6 names unchanged, none deprecated | https://aistudio.google.com/docs/image-generation , https://aistudio.google.com/docs/video , https://developers.openai.com/api/docs/guides/image-generation |
+| speech-asr-tts-providers.md | formats without flac/ogg; TTS replacement unnamed | `gpt-live-transcribe` for live audio; flac and ogg added; TTS replacement `gpt-realtime-2.1-mini` (Realtime API), 9 voices on tts-1/-hd; shutdown dates unchanged (2027-01-06 TTS, 2027-02-26 STT) | https://developers.openai.com/api/docs/guides/speech-to-text , https://developers.openai.com/api/docs/guides/text-to-speech |
+| embedding-models.md | Cohere and Voyage rows | no change (Cohere v5 Pro/Fast, v4, v3 variants; Voyage 4 series, finance-2, law-2 match). OpenAI embeddings page not refetched | https://docs.cohere.com/docs/cohere-embed , https://docs.voyageai.com/docs/embeddings |

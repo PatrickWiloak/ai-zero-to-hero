@@ -1,7 +1,7 @@
 # Image and Video Generation Compared
 
 **In one line:** Pick an image or video generator by what you need to control (editing precision, text in images, reference consistency, audio), by licence and provenance rules, and by how stable the model line is, because model names here change within months.
-**Last reviewed:** 2026-11-07
+**Last reviewed:** 2026-12-20
 
 ---
 
@@ -18,7 +18,7 @@
 | Vendor / API | Image | Video | Notes from the docs |
 |---|---|---|---|
 | **OpenAI** (Image API, Responses API) | GPT Image models (`gpt-image-2.5-sunburst` for editing precision, `gpt-image-2.5-flare` for fast everyday generation; 2.6 versions add complexity control, markup-guided edits, SVG and animated GIF output) | Not on the image guide page | Generate and edit endpoints; masks guide edits but are prompt-based so exact shapes may not be followed; streaming partial images |
-| **Google** (Gemini API, "Nano Banana" family) | Nano Banana 2.1, 2 Lite, 2, Pro and a legacy model; text-to-image, multi-turn editing, up to 14 reference images depending on model, 1K to 4K output | Gemini Omni Flash: 3 to 15 second videos with native audio, text/image/video inputs, up to 6 reference images for character consistency | Docs state all generated images include a SynthID watermark. The Veo 3.1 preview models listed were shut down on October 22, 2026 |
+| **Google** (Gemini API, "Nano Banana" family) | Nano Banana 3 (`gemini-nano-banana-3`), 2.1, Gemini 3.1 Flash and Flash Lite Image, 3 Pro Image and the older 2.5 Flash Image; text-to-image, multi-turn editing, up to 14 reference images depending on model, 1K to 4K output (Nano Banana 3 adds 8K; 3.1 Flash Image adds 512px) | Gemini Omni Flash (`gemini-omni-1.2-flash`): 3 to 15 second videos with native audio, text/image/video inputs, up to 6 reference images for character consistency | Docs state all generated images include a SynthID watermark. The Veo 3.1 preview models listed were shut down on October 22, 2026 |
 | **Stability AI** (platform API) | Stable Diffusion 3.5 and Stable Image services; generate and edit | Not mentioned on the docs home page | Also lists 3D and Stable Audio; licensing and self-hosting terms were not on the page, so check them |
 | **Midjourney** | Not verified | Not verified | Its help-centre page returned HTTP 403; no facts claimed |
 
