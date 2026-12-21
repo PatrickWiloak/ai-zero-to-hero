@@ -328,3 +328,73 @@ Insert, between the end of "How to prepare efficiently" (after line 127) and lin
 - `grep -qF 'build/projects/set-up-eval-harness.md' careers/certifications/ai-certifications-guide.md`
 - `grep -qF 'build/projects/build-rag-pipeline.md' careers/certifications/ai-certifications-guide.md`
 - `python3 scripts/check_links.py`
+
+## Q-009: Jailbreaks versus prompt injection section in "Prompt Injection Explained"
+
+- status: approved
+- added: 2026-12-21
+- source: docs/content-gaps-2026-11-25.md, Wave 5 "Jailbreaks as their own page (claim 5): only if the prompt-injection pages cannot take a 'Jailbreaks versus prompt injection' section; prefer the section."
+- allow: `safety/security/prompt-injection-explained.md`
+
+### Spec
+
+Today `safety/security/prompt-injection-explained.md` never uses the word "jailbreak" (grep of `safety/` for `[Jj]ailbreak` shows hits only in ai-risk-assessment.md:42, ai-threat-modeling.md:129, llm-red-teaming.md:15,19,88,206, owasp-llm-top-10.md:274,286 and prompt-injection-defense.md:171,172). Those pages use the word as a given; none says how a jailbreak differs from prompt injection, so a reader who meets both terms (cert notes, Model Armor, Prompt Shields) has no place on the site that separates them. This item adds a short section to the explainer. No vendor facts: it only reuses what the site's own pages say.
+
+Covered elsewhere: safety/security/llm-red-teaming.md (line 19 table row "Model behavior | Produces harmful content, complies with a jailbreak | Model provider, plus your system prompt"; line 88 DAN role-play example in the attack library), safety/security/ai-threat-modeling.md (line 129: teams over-rate jailbreaks and under-rate retrieval authorization bugs), safety/security/owasp-llm-top-10.md (links the GCG paper as automated jailbreaks, Prompt Shields link), safety/security/prompt-injection-defense.md (lines 171-172: Prompt Shields and Model Armor rows), safety/governance/ai-risk-assessment.md (line 42: risk table lists both), papers/techniques/127-gcg-adversarial-attacks/summary.md (optimized jailbreak suffixes), certifications/anthropic/claude-certified-architect-professional/notes/08-governance-safety-and-risk-management.md (line 89: one-line cert definition of jailbreak, "the user tries to talk the model out of its constraints"), certifications/nvidia/genai-llms-associate/notes/06-ethics-responsible-ai.md (line 267: one-line glossary), certifications/azure/genai/notes/responsible-ai-model-deployment.md (line 100: Jailbreaking subsection for the Azure exam). None compares the two terms or says which controls stop which.
+
+Lines the change builds on:
+> safety/security/prompt-injection-explained.md:42: ## Two flavors
+> safety/security/prompt-injection-explained.md:71: Nobody typed anything malicious into the chat. The payload arrived through the data.
+> safety/security/prompt-injection-explained.md:73: ## Where indirect injection hides
+
+Insert after line 71 and before line 73 a new heading `## Jailbreaks versus prompt injection` (about 150-250 words plus one table), covering:
+
+- A two-row-per-question table with columns Jailbreak and Prompt injection, rows: what the attacker wants (the model to break its own safety rules versus the model to follow the attacker's instructions instead of the application's), who attacks (the user versus the user or a third party through data), what is crossed (the model's refusal policy versus the application's trust boundary), who owns the fix (the model provider plus your system prompt, as llm-red-teaming.md:19 says, versus your application's permissions and tool design), and a typical example (the DAN role play from llm-red-teaming.md:88 versus the email example above).
+- One paragraph: the two overlap (a jailbreak string can be the payload of an injection, and a direct injection that makes the model reveal its system prompt is not about harmful content), so name the control, not the label: refusal training and output filters for jailbreaks; least privilege, separating data from actions and human approval for injection (link `prompt-injection-defense.md`).
+- One sentence linking `llm-red-teaming.md` for the attack library, one linking `owasp-llm-top-10.md`, and one linking `../../papers/techniques/127-gcg-adversarial-attacks/summary.md` as an example of automated jailbreaks.
+
+Do not change other text. Run the link checker.
+
+### Done when
+
+- `grep -qF '## Jailbreaks versus prompt injection' safety/security/prompt-injection-explained.md`
+- `grep -qF 'llm-red-teaming.md' safety/security/prompt-injection-explained.md`
+- `grep -qF '127-gcg-adversarial-attacks/summary.md' safety/security/prompt-injection-explained.md`
+- `python3 scripts/check_links.py`
+
+## Q-010: Symptom-to-cause table for vLLM KV cache preemption in the Llama project
+
+- status: approved
+- added: 2026-12-21
+- source: docs/content-gaps-2026-11-25.md, Wave 5 "Debugging self-hosted inference: out of memory and latency" (the vLLM flags are listed in Step 6 of the Llama project without a symptom-to-cause table. Cite vLLM docs.)
+- allow: `build/projects/run-llama-on-single-gpu.md`
+
+### Spec
+
+An earlier version of this idea (Q-010, 2026-12-20) was refused because it claimed vLLM behaviour with no vendor URL. The fix: this item is limited to what the vLLM docs page https://docs.vllm.ai/en/latest/configuration/optimization/ (fetched 2026-12-21, "Preemption" section) states. That page shows: when the KV cache runs out of space vLLM preempts requests, and in V1 preempted requests are recomputed by default; the log warning reads "Sequence group 0 is preempted by PreemptionMode.RECOMPUTE mode because there is not enough KV cache space. This can affect the end-to-end performance. Increase gpu_memory_utilization or tensor_parallel_size to provide more KV cache memory."; the page lists these remedies: increase `gpu_memory_utilization`, increase `tensor_parallel_size` (shards weights and frees memory for the KV cache, with possible synchronization overhead), decrease `max_num_seqs` or `max_num_batched_tokens` (fewer concurrent requests, less KV cache demand); and it says to watch the Prometheus metrics or set `disable_log_stats=False` to log the cumulative preemption count. The builder re-fetches the page and uses only its wording; leave out anything the page does not show (no default values, no claim about `--max-model-len` beyond what the page says).
+
+Step 6 lists `--max-model-len`, `--gpu-memory-utilization` and `--tensor-parallel-size` as knobs with one line each, and nothing says what a reader sees when memory runs out or what to change first.
+
+Covered elsewhere: build/projects/run-llama-on-single-gpu.md (Step 6 knob list, lines 150-152, no symptoms), learn/concepts/inference-servers.md (lines 111 and 114: "They don't recover from OOM" and "your model OOMs at scale. Read the load logs."; no flags), build/projects/fine-tune-with-lora.md (OOM during training, a different problem), explainers/concepts/kv-cache.md (why the cache grows, no serving flags), explainers/compute/inference-economics.md (line 36: a full KV cache stops batching helping; economics, not troubleshooting), papers/techniques/52-pagedattention-vllm/summary.md (the paging idea), build/patterns/cost-and-latency-control.md (API cost levers, not self-hosting).
+
+Lines the change builds on:
+> build/projects/run-llama-on-single-gpu.md:146: ## Step 6: Production knobs
+> build/projects/run-llama-on-single-gpu.md:152: - **`--tensor-parallel-size`** - split across N GPUs. Only worth it for big models.
+> build/projects/run-llama-on-single-gpu.md:158: ## Verification
+
+Insert after line 156 (the end of the Step 6 list) and before line 158 a new heading `### When requests slow down: KV cache preemption` with:
+
+- A table with columns Symptom, What it means, What to change, built only from the docs page above: the preemption warning in the server log (KV cache full, preempted requests are recomputed, so latency rises); remedies in the order the docs give them (raise `gpu_memory_utilization`, raise `tensor_parallel_size` with a note it adds synchronization overhead and the page's own caution, lower `max_num_seqs` or `max_num_batched_tokens`).
+- One sentence on how to confirm: the cumulative preemption count in the logs (`disable_log_stats=False`) or the Prometheus metrics, per the docs page.
+- One sentence linking `../../explainers/concepts/kv-cache.md` for why long contexts and many users grow the cache, and one linking `../../learn/concepts/inference-servers.md`.
+- Add the vLLM docs URL as a link in the section text. Add a Verification bullet: "No preemption warnings appear in the server log during the Step 5 benchmark".
+
+Do not change other text. Run the link checker.
+
+### Done when
+
+- `grep -qF '### When requests slow down: KV cache preemption' build/projects/run-llama-on-single-gpu.md`
+- `grep -qF 'docs.vllm.ai/en/latest/configuration/optimization' build/projects/run-llama-on-single-gpu.md`
+- `grep -qF 'max_num_seqs' build/projects/run-llama-on-single-gpu.md`
+- `grep -qF 'kv-cache.md' build/projects/run-llama-on-single-gpu.md`
+- `python3 scripts/check_links.py`
