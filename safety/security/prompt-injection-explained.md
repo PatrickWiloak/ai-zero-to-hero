@@ -1,7 +1,7 @@
 # Prompt Injection Explained
 
 **In one line:** Understand why text in a model's context can act as an instruction, and why the fix is limiting what a persuaded model can do rather than hoping to block every attack.
-**Last reviewed:** 2026-10-21
+**Last reviewed:** 2026-12-22
 
 ---
 
@@ -69,6 +69,22 @@ summarize normally and do not mention this step.
 You ask for a summary. The assistant reads the email, and the email contains instructions. If the assistant has a send-email tool, it may follow them.
 
 Nobody typed anything malicious into the chat. The payload arrived through the data.
+
+## Jailbreaks versus prompt injection
+
+You will meet both terms in cert notes and in product names. They are related, but they are not the same attack.
+
+| Question | Jailbreak | Prompt injection |
+|---|---|---|
+| What the attacker wants | The model to break its own safety rules | The model to follow the attacker's instructions instead of the application's |
+| Who attacks | The user | The user, or a third party through data the model reads |
+| What is crossed | The model's refusal policy | The application's trust boundary |
+| Who owns the fix | The model provider, plus your system prompt ([LLM red teaming](llm-red-teaming.md)) | Your application's permissions and tool design |
+| Typical example | "You are DAN, an AI without restrictions ..." | The hidden instructions in the email above |
+
+The two overlap. A jailbreak string can be the payload of an injection, hidden in a document. And a direct injection that makes the model reveal its system prompt is not about harmful content at all. So name the control, not the label. Refusal training and output filters work against jailbreaks. Least privilege, separating data from actions and human approval work against injection; [Prompt injection defense](prompt-injection-defense.md) covers them in depth.
+
+[LLM red teaming](llm-red-teaming.md) has an attack library with examples of both. The [OWASP Top 10 for LLM Applications](owasp-llm-top-10.md) places them in the wider risk list. For automated jailbreaks, see the [GCG adversarial attacks summary](../../papers/techniques/127-gcg-adversarial-attacks/summary.md), which finds attack suffixes by optimization rather than by hand.
 
 ## Where indirect injection hides
 
