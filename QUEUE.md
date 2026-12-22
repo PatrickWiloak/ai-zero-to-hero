@@ -399,3 +399,39 @@ Do not change other text. Run the link checker.
 - `grep -qF 'max_num_seqs' build/projects/run-llama-on-single-gpu.md`
 - `grep -qF 'kv-cache.md' build/projects/run-llama-on-single-gpu.md`
 - `python3 scripts/check_links.py`
+
+## Q-011: Two real incidents walked through the lifecycle in "AI Incident Response"
+
+- status: approved
+- added: 2026-12-22
+- source: docs/content-gaps-2026-11-25.md, Wave 5 "AI incident case studies" (the review says `safety/security/ai-incident-response.md` "cites the AI Incident Database but walks through no real case"; this item deepens that page instead of adding a new one)
+- allow: `safety/security/ai-incident-response.md`
+
+### Spec
+
+`safety/security/ai-incident-response.md` has the lifecycle table, a severity scale and a tabletop suggestion, but its `## Practice` section names only invented scenarios ("agent emailed a customer list to the wrong address; chatbot told a user something dangerous"), and the page links no real case. The review's proposed new page (`ai-incident-case-studies.md`) would need a generated hub row, header lines and count checks; a short section on the existing page gives the same value with one file. No new vendor or outside facts: the section uses only the two cases that the site already states and cites, and the builder must not add details beyond these lines.
+
+Covered elsewhere: work/enablement/acceptable-use-policy.md (line 19: Samsung engineers pasted source code and meeting notes into ChatGPT in April 2023, Samsung banned generative AI tools on company devices in May 2023; line 134: Moffatt v. Air Canada, a tribunal held Air Canada liable for wrong refund information its website chatbot gave; sources at lines 161 and 170), work/use-cases/customer-support-automation.md (line 13: the Air Canada case in one bullet; source line 120), work/playbooks/for-support-and-ops.md (line 13: one bullet; source line 139), docs/content-gaps-2026-11-25.md (the review). Those pages state each case in one or two sentences as a policy or liability point; none maps a case onto the incident lifecycle, the failure class or the control that would have caught it, which is what this item adds. Searched 'Chevrolet' and 'DPD': no hits in the repo, so do not add them (that would need primary sources the builder cannot cite from here).
+
+Lines the change builds on:
+> safety/security/ai-incident-response.md:20: ## The lifecycle
+> safety/security/ai-incident-response.md:41: ## Practice
+> safety/security/ai-incident-response.md:43: Run a tabletop exercise each half year: pick a scenario (agent emailed a customer list to the wrong address; chatbot told a user something dangerous), and walk through who does what. Time how long it takes to disable the feature. Fix whatever blocked you. See also [agent security](agent-security.md) and [LLM red teaming](llm-red-teaming.md).
+> safety/security/ai-incident-response.md:45: ## Common mistakes
+
+Insert after line 43 and before line 45 a new heading `## Two real incidents, walked through the lifecycle` (about 200-300 words plus one table):
+
+- A table with columns Case, What happened (one sentence, only as stated in work/enablement/acceptable-use-policy.md lines 19 and 134), Failure class, Lifecycle phase that would have caught it, Control. Rows: Samsung 2023 (failure class: staff data leak into a third-party tool through missing policy and approved alternative; phase Prepare; control: an acceptable-use rule plus an approved tool, the page's own wording "no clear rule and no approved alternative") and Moffatt v. Air Canada 2024 (failure class: customer-facing chatbot stated a policy that did not exist, and the company owned the statement; phase Detect, then Learn; control: sampled review of answers against the real policy and adding the failing question to the eval set, per the Recover row).
+- One paragraph on the lesson both share: neither needed an attacker, which is why the page's "wider than breaches" point matters, and the severity scale would rate them at different levels (say which level each fits and why, using the scale's own examples at lines 36-39).
+- Link the two cases to `../../work/enablement/acceptable-use-policy.md` (relative path, for the policy and sources), link `../../work/use-cases/customer-support-automation.md`, and copy the two source URLs from acceptable-use-policy.md lines 161 and 170 into the page's `## Sources` list (Bloomberg, McCarthy Tetrault) as text lines in the page's existing format, marked "(cited on the linked page)" rather than "fetched".
+- Add one sentence to `## Practice`-adjacent text: "Replay either case as your tabletop scenario." Do not change other text, not the frontmatter or the `Last reviewed` line.
+
+Run the link checker.
+
+### Done when
+
+- `grep -qF '## Two real incidents, walked through the lifecycle' safety/security/ai-incident-response.md`
+- `grep -qF 'Moffatt' safety/security/ai-incident-response.md`
+- `grep -qF 'Samsung' safety/security/ai-incident-response.md`
+- `grep -qF 'work/enablement/acceptable-use-policy.md' safety/security/ai-incident-response.md`
+- `python3 scripts/check_links.py`
