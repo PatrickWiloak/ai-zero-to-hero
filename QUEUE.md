@@ -331,10 +331,11 @@ Insert, between the end of "How to prepare efficiently" (after line 127) and lin
 
 ## Q-009: Jailbreaks versus prompt injection section in "Prompt Injection Explained"
 
-- status: approved
+- status: done
 - added: 2026-12-21
 - source: docs/content-gaps-2026-11-25.md, Wave 5 "Jailbreaks as their own page (claim 5): only if the prompt-injection pages cannot take a 'Jailbreaks versus prompt injection' section; prefer the section."
 - allow: `safety/security/prompt-injection-explained.md`
+- result: 2026-12-22 loop/queue-q-009 (not pushed) - done-when + gate passed, reviewer approved: Adds the specified jailbreak vs injection section, grounded in the site's own pages, links resolve, no other text change
 
 ### Spec
 
