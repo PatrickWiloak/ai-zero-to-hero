@@ -4,6 +4,11 @@ Working task list for **ai-zero-to-hero**. Read this at the start of a work sess
 
 ---
 
+## Old NVIDIA note URLs (2026-12-22)
+
+- [x] 2026-12-22 Google still showed 3 notes deleted in the 11-07 NCP-OUSD/NCP-AIN rewrites (404): `MOVED_PAGES` in `scripts/site_hooks.py` stubs them (meta refresh, noindex) to 05-data-modeling, 01-composition, 03-infiniband-networking#UFM.
+- [ ] 2026-12-23 (Claude) after the Pages deploy: `curl -s https://ai.noblerworks.com/certifications/nvidia/ai-networking-professional/notes/05-ufm/ | grep refresh` (and the two openusd notes) shows the stub.
+
 ## llms.txt (2026-12-09)
 
 - [x] ✅ 2026-12-09 live, 200. Was: 2026-12-10 (Claude) after the deploy, check `curl -sI https://ai.noblerworks.com/llms.txt` is 200 and the key-facts numbers match the home page; then tick engineering-standards TODO (llms.txt, rule 8).

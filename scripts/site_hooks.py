@@ -415,3 +415,49 @@ def on_page_context(context, page, config, nav, **kwargs):
         # "</" inside a <script> would end it early.
         page.meta["jsonld"] = json.dumps(doc, ensure_ascii=False).replace("</", "<\\/")
     return context
+
+
+# Moved pages (2026-12-22). GitHub Pages has no server redirects, so each old URL gets a
+# stub: a meta refresh plus a canonical link, noindexed (the pattern cloud-zero-to-hero's
+# site_hooks.py MOVED uses for whole prefixes). These three notes were deleted when the
+# NVIDIA guides were rewritten to the official blueprints (2026-11-07), and Google still
+# showed them. Old page path -> new page path (+ optional #anchor), both without a slash.
+MOVED_PAGES = {
+    "certifications/nvidia/openusd-development-professional/notes/01-usd-fundamentals":
+        "certifications/nvidia/openusd-development-professional/notes/05-data-modeling",
+    "certifications/nvidia/openusd-development-professional/notes/02-scene-composition":
+        "certifications/nvidia/openusd-development-professional/notes/01-composition",
+    "certifications/nvidia/ai-networking-professional/notes/05-ufm":
+        "certifications/nvidia/ai-networking-professional/notes/03-infiniband-networking"
+        "#using-ufm-to-monitor-links-and-bandwidth",
+}
+
+_STUB = (
+    '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved</title>'
+    '<link rel="canonical" href="{canonical}"><meta name="robots" content="noindex">'
+    '<meta http-equiv="refresh" content="0; url={url}"></head>'
+    '<body><p>This page moved to <a href="{url}">{url}</a>.</p></body></html>'
+)
+
+
+def redirect_stubs(site_dir: Path, site_url: str) -> list[Path]:
+    """Write a stub index.html at each old path in MOVED_PAGES. Returns the stubs."""
+    base = site_url.rstrip("/") + "/"
+    written = []
+    for old, new in MOVED_PAGES.items():
+        page, _, anchor = new.partition("#")
+        if not (site_dir / page / "index.html").is_file():
+            raise RuntimeError(f"redirect target {page} was not built - update MOVED_PAGES in site_hooks.py")
+        stub = site_dir / old / "index.html"
+        if stub.exists():
+            raise RuntimeError(f"{old} is a real page again - drop it from MOVED_PAGES")
+        canonical = base + page + "/"
+        url = canonical + (f"#{anchor}" if anchor else "")
+        stub.parent.mkdir(parents=True, exist_ok=True)
+        stub.write_text(_STUB.format(canonical=canonical, url=url), encoding="utf-8")
+        written.append(stub)
+    return written
+
+
+def on_post_build(config, **kwargs):
+    redirect_stubs(Path(config["site_dir"]), config["site_url"] or "/")
