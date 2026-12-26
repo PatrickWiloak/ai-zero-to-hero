@@ -4,6 +4,11 @@ Working task list for **ai-zero-to-hero**. Read this at the start of a work sess
 
 ---
 
+## Quizzes, flashcards, Nobler Works lines (2026-12-26)
+
+- [x] 2026-12-26 All 34 practice banks showed options run together and raw `**Correct: B**` on the site: fixed at build time and made clickable, with scores and retry. Flashcards got a one-at-a-time mode. 9 guides end with a Nobler Works line.
+- [ ] Check whether the cloud, data and security practice banks have the same broken rendering; if so port `quiz_markdown()` and `study.js`.
+
 ## Search metadata + link tags (2026-12-26)
 
 - [x] 2026-12-26 `safety/README.md` regenerated (CI red on main since 12-22). Sitemap `lastmod` + `dateModified` from git, 206 cert titles shortened (longest 156 -> 87), UTM tags on gitGood / Nobler Works links: all in `scripts/site_hooks.py`.

@@ -286,7 +286,7 @@ def render_flashcard_pages(idx: dict, site: Path) -> int:
             "",
             f"# {c['name']} Flashcards",
             "",
-            f"{total} cards from this guide's fact sheet and notes. Click a question to reveal the answer.",
+            f"{total} cards from this guide's fact sheet and notes. Click a question to reveal the answer, or study them one at a time.",
             "",
             "To study with spaced repetition, download [flashcards.csv](flashcards.csv) and import it into "
             "Anki or Quizlet (comma separated, first row is the header). Back to the [study guide](README.md).",

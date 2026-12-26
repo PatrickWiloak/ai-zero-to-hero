@@ -302,9 +302,13 @@ B. Disable streaming, because streamed responses are billed at a higher per-toke
 C. Switch to GPT-3.5, which has the same quality as GPT-4o and accepts 8K-token prompts at a lower price per token
 D. Enable prompt caching on the static system prompt prefix so cached tokens are discounted
 
+<details>
+<summary>Answer</summary>
+
 **Correct: D**
 
 **Why:** Azure OpenAI supports prompt caching for repeated prompt prefixes (and a "global standard" deployment uses it). Cached tokens are charged at a fraction of normal input rate. Splitting the static system prompt up front and the variable user content at the end maximizes hit rate.
+</details>
 
 ---
 

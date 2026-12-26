@@ -108,6 +108,10 @@
   {{ super() }}
   {# Opt-in Google Analytics + cookie banner. Canonical copy: engineering-standards/scripts/templates/. #}
   <script defer src="{{ 'assets/javascripts/site-analytics.js' | url }}"></script>
+  {# Clickable quizzes and one-at-a-time flashcards (this site only). #}
+  {% if page and (page.file.src_uri.startswith("certifications/practice-questions/") or page.file.src_uri.endswith("/flashcards.md")) %}
+  <script defer src="{{ 'assets/javascripts/study.js' | url }}"></script>
+  {% endif %}
   <script>
   (function () {
     var hero = document.querySelector(".home-hero");

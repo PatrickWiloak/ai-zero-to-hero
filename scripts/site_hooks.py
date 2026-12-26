@@ -103,6 +103,77 @@ def gitgood_box(code: str, url: str) -> str:
         f"    Ready to test yourself? Try the [{code} practice questions on gitGood.dev]({url}),"
         " our practice app, alongside this guide.\n"
     )
+
+
+# One closing line about Nobler Works (who makes this site) on the few guides whose
+# reader may want software built: .github/site/nobler-works.json, page -> question.
+# Site only, so the markdown stays clean. Keep the list short.
+def nobler_line(src: str) -> str:
+    lines = json.loads((_SITE_DIR / "nobler-works.json").read_text(encoding="utf-8"))
+    if missing := [p for p in lines if not (_SITE_DIR.parents[1] / p).is_file()]:
+        raise RuntimeError(f"nobler-works.json names pages that do not exist: {missing}")
+    if src not in lines:
+        return ""
+    return (
+        f"\n\n---\n\n**{lines[src]}** Nobler Works makes this site and builds custom software."
+        " [Tell us what you need](https://noblerworks.com/).\n"
+    )
+
+
+# Practice-question banks. In the markdown the options are plain "A. ..." lines and
+# the answer sits in a bare <details>: GitHub copes, Python-Markdown runs the four
+# options together and prints the answer's markdown raw. quiz_markdown() rewrites
+# both at build time; assets/javascripts/study.js then makes them clickable.
+BANK_PREFIX = "certifications/practice-questions/"
+_OPTIONS_RE = re.compile(
+    r"^A\. (?P<a>.+)\nB\. (?P<b>.+)\nC\. (?P<c>.+)\nD\. (?P<d>.+)\n\s*"
+    r"<details>\s*<summary>Answer</summary>\s*\*\*Correct: (?P<ok>[A-D])\*\*",
+    re.MULTILINE,
+)
+_BANK_CERT_RE = re.compile(r"\*\*Cert page:\*\*\s*\[[^\]]*\]\(\.\./([^)]+)/README\.md\)")
+CERT_ROOT = Path(__file__).resolve().parents[1] / "certifications"
+_BANKS: dict[str, tuple[str, int]] | None = None
+
+
+def quiz_markdown(markdown: str, src: str) -> str:
+    """Options as a lettered list and answers as rendered markdown."""
+
+    def block(m: re.Match) -> str:
+        items = "\n".join(f'<li markdown="span">{m.group(k).strip()}</li>' for k in "abcd")
+        return (
+            f'<ol class="quiz-options" type="A" data-answer="{m.group("ok")}" markdown="1">\n{items}\n</ol>\n\n'
+            f'<details class="quiz-answer" markdown="1">\n<summary>Answer</summary>\n\n**Correct: {m.group("ok")}**'
+        )
+
+    out, done = _OPTIONS_RE.subn(block, markdown)
+    asked = len(re.findall(r"^### Question ", markdown, re.MULTILINE))
+    if done != asked:
+        raise RuntimeError(f"{src}: {asked} questions but {done} in the quiz format (A-D lines, <details>, **Correct: X**)")
+    return out
+
+
+def _bank_for(cert_path: str) -> tuple[str, int]:
+    """(bank file name, number of questions) for a cert, ("", 0) without one."""
+    global _BANKS
+    if _BANKS is None:
+        _BANKS = {}
+        for f in sorted((CERT_ROOT / "practice-questions").glob("*.md")):
+            text = f.read_text(encoding="utf-8")
+            if m := _BANK_CERT_RE.search(text):
+                _BANKS[m.group(1)] = (f.name, len(re.findall(r"^### Question ", text, re.MULTILINE)))
+    return _BANKS.get(cert_path, ("", 0))
+
+
+def practice_box(cert_path: str, name: str) -> str:
+    """Links from an exam landing page to this site's own quiz and flashcards."""
+    up = "../" * (cert_path.count("/") + 1)
+    bank, count = _bank_for(cert_path)
+    links = [f"[Take the {count}-question {name} quiz]({up}practice-questions/{bank})"] if bank else []
+    if (CERT_ROOT / cert_path / "flashcards.csv").is_file():
+        links.append("[study the flashcards](flashcards.md)" if links else "[Study the flashcards](flashcards.md)")
+    return f"**Test yourself here:** {' or '.join(links)}. Free, no signup.\n" if links else ""
+
+
 # Guide pillars (see PILLARS in build_manifest.py) carry the explainer header,
 # so their meta description comes from the same "In one line" pitch.
 PILLAR_PREFIXES = ("learn/", "work/", "build/", "tools/", "safety/", "careers/")
@@ -408,6 +479,20 @@ def on_page_markdown(markdown, page, config, files, **kwargs):
     if cert and src == f"{CERT_PREFIX}{cert['path']}/README.md" and h1m and (gg := _gitgood_url(cert["path"])):
         end = h1m.end()
         markdown = markdown[:end] + "\n\n" + gitgood_box(cert["code"] or cert["name"], gg) + markdown[end:]
+    if cert and src == f"{CERT_PREFIX}{cert['path']}/README.md" and h1m:
+        if box := practice_box(cert["path"], cert["code"] or cert["name"]):
+            end = h1m.end()
+            markdown = markdown[:end] + "\n\n" + box + markdown[end:]
+
+    markdown += nobler_line(src)
+
+    if src.startswith(BANK_PREFIX):
+        markdown = quiz_markdown(markdown, src)
+        m = _BANK_CERT_RE.search(markdown)
+        if m and (gg := _gitgood_url(m.group(1))):
+            markdown = markdown.rstrip() + (
+                f"\n\n## More practice\n\nFinished this set? [Practise this exam on gitGood.dev]({gg}), our practice app.\n"
+            )
 
     if page.is_homepage:
         meta["seo_title"] = f"{config.site_name}: Learn, Use and Build with AI - Free"
