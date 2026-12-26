@@ -26,6 +26,7 @@
 - [ ] **Reference:** [GPU Operator Docs](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/index.html)
 
 ### Week 4: Infrastructure and Troubleshooting
+- [ ] Study [05-ai-essentials-and-infrastructure-choices.md](notes/05-ai-essentials-and-infrastructure-choices.md)
 - [ ] Study GPU driver management
 - [ ] Learn common GPU issues and resolution
 - [ ] Practice log analysis (dmesg, Xid errors)

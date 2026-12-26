@@ -1,0 +1,31 @@
+Question,Answer,Tags
+How long is the NVIDIA Certified Professional - Generative AI & LLMs (NCP-GENL) exam?,120 minutes,exam-logistics
+How many questions are on the NVIDIA Certified Professional - Generative AI & LLMs (NCP-GENL) exam?,60-70 questions,exam-logistics
+What is the passing score for NVIDIA Certified Professional - Generative AI & LLMs (NCP-GENL)?,Not officially published,exam-logistics
+What does the NVIDIA Certified Professional - Generative AI & LLMs (NCP-GENL) exam cost?,$200 USD,exam-logistics
+How long is NVIDIA Certified Professional - Generative AI & LLMs (NCP-GENL) valid for?,2 years,exam-logistics
+Mean pooling (model compression and training techniques),"averaging the token vectors of a text into one embedding, leaving out padding tokens.","notes,model-compression-and-training-techniques"
+Last-token pooling (model compression and training techniques),"using a decoder's vector for the final real token, the only one that has seen the whole text.","notes,model-compression-and-training-techniques"
+Constrained decoding (model compression and training techniques),"blocking tokens that would break a required format, so the output always matches a schema, list or grammar.","notes,model-compression-and-training-techniques"
+Structured pruning (model compression and training techniques),"removing whole neurons, heads or layers, which makes the model smaller and faster on any hardware.","notes,model-compression-and-training-techniques"
+2:4 sparsity (model compression and training techniques),"a pattern with two zeros in every four weights, which NVIDIA GPUs from Ampere onward can accelerate.","notes,model-compression-and-training-techniques"
+Post-training quantization (model compression and training techniques),"reducing a trained model's number format without retraining, sometimes with a small calibration set.","notes,model-compression-and-training-techniques"
+Quantization-aware training (model compression and training techniques),"training while simulating low precision, so the model learns to tolerate rounding.","notes,model-compression-and-training-techniques"
+Calibration (model compression and training techniques),running sample inputs to find the range of activations before converting them to a smaller number format.,"notes,model-compression-and-training-techniques"
+Knowledge distillation (model compression and training techniques),training a small student model to match a larger teacher's output probabilities.,"notes,model-compression-and-training-techniques"
+Distillation temperature (model compression and training techniques),a value that softens the teacher's probabilities so the student also learns from the less likely classes.,"notes,model-compression-and-training-techniques"
+Masked language modeling (model compression and training techniques),training an encoder to predict hidden tokens from the words on both sides.,"notes,model-compression-and-training-techniques"
+Causal language modeling (model compression and training techniques),training a decoder to predict each next token from the tokens before it.,"notes,model-compression-and-training-techniques"
+Contrastive loss (model compression and training techniques),a training loss that pulls matching pairs together and pushes non-matching pairs apart.,"notes,model-compression-and-training-techniques"
+Hard negative (model compression and training techniques),"a wrong example that closely resembles the right one, which teaches an embedding model more than a random one.","notes,model-compression-and-training-techniques"
+Patience (model compression and training techniques),how many evaluations without improvement to allow before early stopping ends training.,"notes,model-compression-and-training-techniques"
+Catastrophic forgetting (model compression and training techniques),"losing abilities a model had before fine-tuning, found by testing the old tasks again.","notes,model-compression-and-training-techniques"
+Ablation study (model compression and training techniques),turning off one part of a system at a time to measure how much each contributes.,"notes,model-compression-and-training-techniques"
+Learning rate warm-up (model compression and training techniques),starting with a small learning rate and raising it over the first steps to keep training stable.,"notes,model-compression-and-training-techniques"
+Beam search (model compression and training techniques),"keeping the best few partial outputs at each step instead of one, useful when there is a single close-to-right answer.","notes,model-compression-and-training-techniques"
+GEMM (model compression and training techniques),"general matrix multiplication, the operation behind attention and linear layers that Tensor Cores speed up.","notes,model-compression-and-training-techniques"
+Gradient accumulation (model compression and training techniques),"adding gradients from several small batches before one update, to imitate a larger batch.","notes,model-compression-and-training-techniques"
+Sliding-window attention (model compression and training techniques),"letting each token attend only to the most recent tokens, which caps memory use on long inputs.","notes,model-compression-and-training-techniques"
+Nsight Systems (model compression and training techniques),"NVIDIA's timeline profiler, which shows how CPU, GPU, memory copies and communication overlap.","notes,model-compression-and-training-techniques"
+Nsight Compute (model compression and training techniques),"NVIDIA's profiler for one GPU kernel, used after a timeline shows which kernel is slow.","notes,model-compression-and-training-techniques"
+Dynamo (model compression and training techniques),"NVIDIA's open-source framework for serving generative models across many GPUs, working with engines such as vLLM and TensorRT-LLM.","notes,model-compression-and-training-techniques"

@@ -29,22 +29,102 @@ From NVIDIA's [official exam page](https://www.nvidia.com/en-us/learn/certificat
 | 9 | Production Monitoring and Reliability | 7% |
 | 10 | Safety, Ethics, and Compliance | 5% |
 
-NVIDIA's page describes each area in a sentence or two and links a separate study guide with more detail, which is not mapped here. The page's text for Model Optimization is close to its Model Deployment text, and its Fine-Tuning text is about OpenUSD and looks like a mistake, so for those two the table goes by the area's name.
+The objectives below are shortened from NVIDIA's separate study guide, linked on the exam page (read 2026-12-26). They are clearer than the exam page, whose Fine-Tuning text is about OpenUSD and looks like a mistake. [model-compression-and-training-techniques.md](notes/model-compression-and-training-techniques.md) covers the hands-on techniques that the topic notes leave out.
 
-### Where to study each area
+### 1. LLM Architecture (6%)
 
-| Area | What it covers | Where to study it |
-|------|----------------|-------------------|
-| LLM Architecture (6%) | Core LLM structures and mechanisms | [advanced-llm-architecture.md](notes/advanced-llm-architecture.md) |
-| Prompt Engineering (13%) | Adapting LLMs with prompting, chain-of-thought, domain adaptation, zero/one/few-shot learning and output control | [02-prompt-engineering.md](../genai-llms-associate/notes/02-prompt-engineering.md) in the NCA-GENL guide; [Prompt Engineering](../../../learn/concepts/prompt-engineering.md); [Structured Outputs](../../../learn/concepts/structured-outputs.md) for output control |
-| Data Preparation (9%) | Cleaning, curating and organizing datasets, tokenization and vocabulary management | "Data Preparation for Fine-Tuning" in [fine-tuning-at-scale.md](notes/fine-tuning-at-scale.md); "NeMo Data Curator" in [nemo-framework.md](notes/nemo-framework.md); "Tokenization Strategies" in [advanced-llm-architecture.md](notes/advanced-llm-architecture.md) |
-| Model Optimization (17%) | See the note above | "Quantization", "KV Cache Management" and "Batching Strategies" in [tensorrt-llm.md](notes/tensorrt-llm.md); [Quantization and Distillation](../../../learn/concepts/quantization-and-distillation.md) |
-| Fine-Tuning (13%) | See the note above | [fine-tuning-at-scale.md](notes/fine-tuning-at-scale.md); [nemo-framework.md](notes/nemo-framework.md) |
-| Evaluation (7%) | Metrics, framework design, benchmarking, error analysis and scalable evaluation | [evaluation-and-benchmarking.md](notes/evaluation-and-benchmarking.md) |
-| GPU Acceleration and Optimization (14%) | Multi-GPU and distributed setups, parallelism, memory and batch optimization, and profiling | "Distributed Training with Megatron" in [nemo-framework.md](notes/nemo-framework.md); "Multi-GPU Inference" in [tensorrt-llm.md](notes/tensorrt-llm.md); profiling in [NCP-AII performance tuning](../ai-infrastructure-professional/notes/05-performance-tuning.md) |
-| Model Deployment (9%) | Containerized pipelines, orchestration, efficient serving and real-time monitoring | "Integration with Triton Inference Server" in [tensorrt-llm.md](notes/tensorrt-llm.md); "Production RAG Deployment" in [production-rag.md](notes/production-rag.md); NIM in the [fact sheet](fact-sheet.md); [NCP-AIO model deployment](../ai-operations-professional/notes/02-model-deployment.md) |
-| Production Monitoring and Reliability (7%) | Dashboards, reliability metrics, logs, root cause analysis, retraining and versioning | "Continuous Evaluation in Production" in [evaluation-and-benchmarking.md](notes/evaluation-and-benchmarking.md); [LLMOps and Observability](../../../build/patterns/llmops-observability.md) |
-| Safety, Ethics, and Compliance (5%) | Auditing for bias and fairness, guardrails, and monitoring for ethical compliance | "Safety and Alignment Evaluation" in [evaluation-and-benchmarking.md](notes/evaluation-and-benchmarking.md); [Bias and Fairness Testing](../../../safety/governance/bias-and-fairness-testing.md); [Guardrails Architecture](../../../build/patterns/guardrails-architecture.md) |
+| Objective | Where to study it |
+|-----------|-------------------|
+| 1.1 Analyze encoder-decoder structures and their uses | "Transformer Architecture Deep Dive" in [advanced-llm-architecture.md](notes/advanced-llm-architecture.md); "Architecture Variants" in [NCA-GENL transformer architecture](../genai-llms-associate/notes/01-transformer-architecture.md) |
+| 1.2 Describe transformers and self-attention | "Self-Attention Mechanism" in [NCA-GENL transformer architecture](../genai-llms-associate/notes/01-transformer-architecture.md); "Attention Variants" in [advanced-llm-architecture.md](notes/advanced-llm-architecture.md) |
+| 1.3 Write code to extract embeddings from encoders and decoders | "Getting embeddings from encoders and decoders" in [model-compression-and-training-techniques.md](notes/model-compression-and-training-techniques.md) |
+| 1.4 Implement advanced sampling techniques | "Tuning settings and proving what helped" and "Constrained decoding" in [model-compression-and-training-techniques.md](notes/model-compression-and-training-techniques.md) |
+| 1.5 Understand output sampling in decoders | "Output Control Parameters" in [NCA-GENL prompt engineering](../genai-llms-associate/notes/02-prompt-engineering.md) |
+| 1.6 Understand embeddings | [Embeddings and Vector Search](../../../learn/concepts/embeddings-and-vector-search.md) |
+
+### 2. Prompt Engineering (13%)
+
+| Objective | Where to study it |
+|-----------|-------------------|
+| 2.1 Engineer prompts, chain-of-thought and prompt learning | "Chain-of-Thought (CoT) Prompting" in [NCA-GENL prompt engineering](../genai-llms-associate/notes/02-prompt-engineering.md); "P-Tuning and Prompt Tuning" in [fine-tuning-at-scale.md](notes/fine-tuning-at-scale.md) |
+| 2.2 Use zero-shot, one-shot and few-shot prompting | "Prompting Fundamentals" in [NCA-GENL prompt engineering](../genai-llms-associate/notes/02-prompt-engineering.md) |
+| 2.3 Train decoders with causal language modeling | "Training objectives for encoders and decoders" in [model-compression-and-training-techniques.md](notes/model-compression-and-training-techniques.md); "Causal Language Modeling (CLM)" in [NCA-GENL transformer architecture](../genai-llms-associate/notes/01-transformer-architecture.md) |
+| 2.4 Design LLM wrappers with validation and constrained decoding | "Constrained decoding" in [model-compression-and-training-techniques.md](notes/model-compression-and-training-techniques.md); [Structured Outputs](../../../learn/concepts/structured-outputs.md) |
+
+### 3. Data Preparation (9%)
+
+| Objective | Where to study it |
+|-----------|-------------------|
+| 3.1 Clean and curate data, and analyze imbalance and distributions | "NeMo Data Curator" in [nemo-framework.md](notes/nemo-framework.md); [Feature Engineering and Data Prep](../../../learn/concepts/feature-engineering-and-data-prep.md) |
+| 3.2 Organize datasets and check formats | "Data Preparation for Fine-Tuning" in [fine-tuning-at-scale.md](notes/fine-tuning-at-scale.md) |
+| 3.3 Select and train tokenizers, and choose vocabulary size | "Tokenization Strategies" in [advanced-llm-architecture.md](notes/advanced-llm-architecture.md); the [BPE paper summary](../../../papers/techniques/136-bpe-subword-units/summary.md) |
+
+### 4. Model Optimization (17%)
+
+| Objective | Where to study it |
+|-----------|-------------------|
+| 4.1 Apply pruning, sparsity and quantization | "Pruning and sparsity" in [model-compression-and-training-techniques.md](notes/model-compression-and-training-techniques.md); "Quantization" in [tensorrt-llm.md](notes/tensorrt-llm.md) |
+| 4.2 Choose quantization strategies and measure accuracy | "Quantization choices" in [model-compression-and-training-techniques.md](notes/model-compression-and-training-techniques.md); [Quantization and Distillation](../../../learn/concepts/quantization-and-distillation.md) |
+| 4.3 Implement knowledge distillation | "Knowledge distillation" in [model-compression-and-training-techniques.md](notes/model-compression-and-training-techniques.md) |
+| 4.4 Tune hyperparameters, schedules and batch size | "Tuning settings and proving what helped" in [model-compression-and-training-techniques.md](notes/model-compression-and-training-techniques.md) |
+| 4.5 Use advanced sampling and ablation studies | "Tuning settings and proving what helped" in [model-compression-and-training-techniques.md](notes/model-compression-and-training-techniques.md) |
+| 4.6 Apply TensorRT, sliding-window attention and key-value caching | "Memory, attention and long inputs" in [model-compression-and-training-techniques.md](notes/model-compression-and-training-techniques.md); "KV Cache Management" in [tensorrt-llm.md](notes/tensorrt-llm.md) |
+| 4.7 Train encoders with masked language modeling and next sentence prediction | "Training objectives for encoders and decoders" in [model-compression-and-training-techniques.md](notes/model-compression-and-training-techniques.md) |
+
+### 5. Fine-Tuning (13%)
+
+| Objective | Where to study it |
+|-----------|-------------------|
+| 5.1 Align models with SFT, RLHF, DPO or GRPO | "RLHF and Alignment" in [fine-tuning-at-scale.md](notes/fine-tuning-at-scale.md); the [GRPO paper summary](../../../papers/techniques/38-grpo/summary.md) |
+| 5.2 Use contrastive loss, LoRA, adapters and P-tuning | "Contrastive loss for embeddings" in [model-compression-and-training-techniques.md](notes/model-compression-and-training-techniques.md); "LoRA (Low-Rank Adaptation)" in [fine-tuning-at-scale.md](notes/fine-tuning-at-scale.md) |
+| 5.3 Implement early stopping and select metrics | "Early stopping and choosing metrics" in [model-compression-and-training-techniques.md](notes/model-compression-and-training-techniques.md) |
+| 5.4 Mitigate hallucinations and assess fine-tuning impact | [Hallucinations](../../../learn/concepts/hallucinations.md); "Early stopping and choosing metrics" in [model-compression-and-training-techniques.md](notes/model-compression-and-training-techniques.md) |
+
+### 6. Evaluation (7%)
+
+| Objective | Where to study it |
+|-----------|-------------------|
+| 6.1 Analyze benchmarks, human and LLM-as-a-judge evaluations | "LLM-as-Judge Evaluation" and "Evaluation Metrics" in [evaluation-and-benchmarking.md](notes/evaluation-and-benchmarking.md) |
+| 6.2 Diagnose failure modes with error analysis | [Evals for LLMs](../../../learn/concepts/evals-for-llms.md); "Step 4: look at transcripts, then change one thing" in [Evaluate an Agent End to End](../../../build/projects/evaluate-an-agent-end-to-end.md) |
+| 6.3 Benchmark deployments across platforms | "Performance Benchmarking" in [evaluation-and-benchmarking.md](notes/evaluation-and-benchmarking.md) |
+| 6.4 Design evaluation frameworks | "Continuous Evaluation in Production" in [evaluation-and-benchmarking.md](notes/evaluation-and-benchmarking.md); [Set Up an Eval Harness](../../../build/projects/set-up-eval-harness.md) |
+
+### 7. GPU Acceleration and Optimization (14%)
+
+| Objective | Where to study it |
+|-----------|-------------------|
+| 7.1 Configure multi-GPU and distributed training | "Distributed Training with Megatron" in [nemo-framework.md](notes/nemo-framework.md); "Distributed Fine-Tuning" in [fine-tuning-at-scale.md](notes/fine-tuning-at-scale.md) |
+| 7.2 Apply mixed precision and manage batches and memory | [NCP-AII performance tuning](../ai-infrastructure-professional/notes/05-performance-tuning.md); the [Mixed Precision Training paper summary](../../../papers/techniques/143-mixed-precision-training/summary.md) |
+| 7.3 Distribute attention GEMM work and use gradient accumulation | "Memory, attention and long inputs" in [model-compression-and-training-techniques.md](notes/model-compression-and-training-techniques.md) |
+| 7.4 Find bottlenecks with CUDA profiling | "Finding GPU bottlenecks" in [model-compression-and-training-techniques.md](notes/model-compression-and-training-techniques.md); [NCP-AII performance tuning](../ai-infrastructure-professional/notes/05-performance-tuning.md) |
+
+### 8. Model Deployment (9%)
+
+| Objective | Where to study it |
+|-----------|-------------------|
+| 8.1 Analyze trade-offs between encoder, decoder and encoder-decoder models | "Dynamo and Triton" in [model-compression-and-training-techniques.md](notes/model-compression-and-training-techniques.md) |
+| 8.2 Build containerized pipelines with dynamic batching and Dynamo-Triton | "Dynamo and Triton" in [model-compression-and-training-techniques.md](notes/model-compression-and-training-techniques.md); "Integration with Triton Inference Server" in [tensorrt-llm.md](notes/tensorrt-llm.md) |
+| 8.3 Configure serving on Kubernetes and in Docker, with monitoring | [NCP-AIO model deployment](../ai-operations-professional/notes/02-model-deployment.md); "Production RAG Deployment" in [production-rag.md](notes/production-rag.md) |
+
+### 9. Production Monitoring and Reliability (7%)
+
+| Objective | Where to study it |
+|-----------|-------------------|
+| 9.1 Define dashboards and reliability metrics | "Metrics that matter" in [LLMOps and Observability](../../../build/patterns/llmops-observability.md) |
+| 9.2 Track logs, errors and anomalies to find root causes | "What to trace" in [LLMOps and Observability](../../../build/patterns/llmops-observability.md) |
+| 9.3 Benchmark deployed agents against earlier versions | "Evaluation: offline and online" in [LLMOps and Observability](../../../build/patterns/llmops-observability.md); "Delivery, versions and cost" in [NCP-AAI operating agents](../agentic-ai-professional/notes/06-operating-agents.md) |
+| 9.4 Implement automated tuning, retraining and versioning | "Feedback that improves the agent" in [NCP-AAI operating agents](../agentic-ai-professional/notes/06-operating-agents.md) |
+| 9.5 Keep live systems available, transparent and trusted | "Transparency, audit and licences" in [NCP-AAI operating agents](../agentic-ai-professional/notes/06-operating-agents.md); "Incident response for LLM features" in [LLMOps and Observability](../../../build/patterns/llmops-observability.md) |
+
+### 10. Safety, Ethics, and Compliance (5%)
+
+| Objective | Where to study it |
+|-----------|-------------------|
+| 10.1 Apply responsible AI practices | [Responsible AI Basics](../../../safety/governance/responsible-ai-basics.md) |
+| 10.2 Audit LLMs for bias and fairness | "Safety and Alignment Evaluation" in [evaluation-and-benchmarking.md](notes/evaluation-and-benchmarking.md); [Bias and Fairness Testing](../../../safety/governance/bias-and-fairness-testing.md) |
+| 10.3 Configure monitoring for production LLMs | [LLMOps and Observability](../../../build/patterns/llmops-observability.md) |
+| 10.4 Implement bias detection and mitigation | "Bias Mitigation" in [NCA-GENL responsible AI](../genai-llms-associate/notes/06-ethics-responsible-ai.md); [Bias and Fairness Testing](../../../safety/governance/bias-and-fairness-testing.md) |
+| 10.5 Implement guardrails | [Guardrails Architecture](../../../build/patterns/guardrails-architecture.md); "NVIDIA NeMo Guardrails" in [NCA-GENL responsible AI](../genai-llms-associate/notes/06-ethics-responsible-ai.md) |
 
 ## Key Study Areas
 

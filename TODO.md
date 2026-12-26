@@ -68,7 +68,7 @@ Read-only fleet audit (9 agents, nothing changed). Each line: effort S (<half da
 - [ ] Next pillar page: AI news digest + RSS. (Paper lineage graph skipped 2026-10-21: `papers.json` has no builds-on/citation field, so it could only be hand-typed; add that field first.)
 - [x] 2026-10-21 Split from cloud-data-ai-security-zero-to-hero on 2026-10-21; AI cert guides wired in as `certifications/` (index `certs.json`, generated hub + nav, flashcard pages).
 - [x] 2026-11-07 Flashcard generator ported (`scripts/build_flashcards.py`, runs in `build_manifest.py`); decks added for CCDV-F (35) and Databricks GenAI Associate (20).
-- [ ] 2026-12-15 (✏️ 2026-12-01 re-dated from 11-22: not reached, size M) Flashcards still missing (hub shows "-"): Databricks ML Professional and NCP-ADS decks done 2026-12-26; still missing: NVIDIA GenAI LLMs Professional (add `- **Term** - definition` lines to its notes); `python3 scripts/build_flashcards.py --report` lists them.
+- [x] 2026-12-26 Flashcards: Databricks ML Professional, NCP-ADS and NVIDIA GenAI LLMs Professional decks generated from their new notes.
 - [x] 2026-11-07 "Check yourself" quiz (3-4 questions, collapsed answers) added to all 38 `learn/concepts/` pages; strict build verified. When a concepts page changes, re-check its quiz still matches the text.
 - [ ] 2027-04-19: re-review every guide page (180-day stale warning starts).
 
@@ -114,8 +114,9 @@ Read-only fleet audit (9 agents, nothing changed). Each line: effort S (<half da
 - [ ] 2026-12-15 Re-verify the 7 fact-sheets (AIF-C01, MLS-C01, AIP-C01, Azure GenAI, Databricks ML Pro, NVIDIA x2) (2026-05-03) on vendor pages, bump `last-updated` (365-d fail: 2027-05-03); date or exempt the 21 undated READMEs. `python3 scripts/check_freshness.py --days 120`.
 - [x] 2026-12-26 Seven guides re-mapped to the vendor blueprint (weights, logistics, objective-to-page map): NCA-AIIO, NCP-AII, NCP-AIO, NCP-AAI, NCP-GENL, NCP-ADS, Databricks ML Professional. Three of the 7 fact-sheets above (Databricks ML Pro, NCA-AIIO, NCP-AII) are re-verified with it; AIF-C01, MLS-C01, AIP-C01 and Azure GenAI remain.
 - [x] 2026-12-26 Notes the maps marked "Not yet covered": Databricks ML Pro (06, 07), NCP-ADS (05), NCP-AII (06, 07), NCP-AIO (06, 07). All from vendor docs; the NVIDIA cluster commands were not run (no hardware).
-- [ ] Still open there: ClusterKit (NCP-AII) and Fleet Command steps (NCP-AIO), because no public NVIDIA docs were found 2026-12-26; recheck. Small gaps remain in NCA-AIIO, NCA-GENL and one NCP-AAI objective.
-- [ ] Map NCP-AAI and NCP-GENL to the objectives in NVIDIA's study guide PDFs (linked on each exam page; readable since 2026-12-26). NCP-ADS done.
+- [ ] Still open there: ClusterKit (NCP-AII) and Fleet Command steps (NCP-AIO), because no public NVIDIA docs were found 2026-12-26; recheck.
+- [x] 2026-12-26 NCP-AAI (53 objectives) and NCP-GENL (45) mapped to NVIDIA's study guide PDFs; gaps filled (AAI note 06, GENL compression note, NCA-AIIO 05, NCA-GENL 07).
+- [ ] NeMo Agent Toolkit reached end of life (NVIDIA README, 2026-12-26) but NCP-AAI still names it; recheck the study guide for NeMo Relay, Fabric or Helix.
 
 ### 🟠 Discoverability (added 2026-08-31)
 

@@ -1,6 +1,6 @@
 # NCP-AAI Agentic AI Professional Study Plan
 
-> **Exam blueprint:** NVIDIA weights the exam across ten areas: Agent Architecture and Design (15%), Agent Development (15%), Evaluation and Tuning (13%), Deployment and Scaling (13%), Cognition, Planning, and Memory (10%), Knowledge Integration and Data Handling (10%), NVIDIA Platform Implementation (7%), Run, Monitor, and Maintain (7%), Safety, Ethics, and Compliance (5%) and Human-AI Interaction and Oversight (5%). The [README](README.md) maps each area to study material. The weekly schedule below is organised by topic, not by these areas. No single area dominates, so cover all ten; evaluation, deployment and data handling need the linked pages because the five notes say little about them.
+> **Exam blueprint:** NVIDIA weights the exam across ten areas: Agent Architecture and Design (15%), Agent Development (15%), Evaluation and Tuning (13%), Deployment and Scaling (13%), Cognition, Planning, and Memory (10%), Knowledge Integration and Data Handling (10%), NVIDIA Platform Implementation (7%), Run, Monitor, and Maintain (7%), Safety, Ethics, and Compliance (5%) and Human-AI Interaction and Oversight (5%). The [README](README.md) maps each objective to study material. The weekly schedule below is organised by topic, not by these areas. No single area dominates, so cover all ten; evaluation, deployment and data handling need [note 06](notes/06-operating-agents.md) and the linked pages, because the first five notes say little about them.
 
 ## 8-Week Intensive Study Schedule
 
@@ -125,6 +125,7 @@
 ### Phase 3: Production and Exam Prep (Weeks 6-8)
 
 #### Week 6: Production Deployment
+- [ ] Study [06-operating-agents.md](notes/06-operating-agents.md) (interfaces, A2A, delivery, feedback, audit)
 
 #### Day 1-2: Scaling Agent Systems
 - [ ] Deploy agent backend on Kubernetes with auto-scaling

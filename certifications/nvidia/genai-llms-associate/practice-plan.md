@@ -227,6 +227,7 @@
 ## Supplementary Study Activities
 
 ### Weekly Labs (Pick at Least One Per Week)
+- [ ] Read [07-working-on-an-llm-team.md](notes/07-working-on-an-llm-team.md), then run its Keras example and its script with the test
 - [ ] Lab 1: Explore model architectures on Hugging Face Model Hub
 - [ ] Lab 2: Build a chatbot with system prompts and sampling controls
 - [ ] Lab 3: Create a RAG pipeline with FAISS and LangChain
