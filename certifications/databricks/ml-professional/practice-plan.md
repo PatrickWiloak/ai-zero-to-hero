@@ -57,11 +57,12 @@
 - [ ] Read: [Custom PyFunc](https://mlflow.org/docs/latest/python_api/mlflow.pyfunc.html)
 
 #### Day 17-18: Advanced Hyperparameter Tuning
-- [ ] Practice conditional search spaces with Hyperopt
+- [ ] Tune the same model with Optuna and with Ray, and log both to MLflow
 - [ ] Learn early stopping and warm-starting
-- [ ] Understand parallelism tradeoffs in SparkTrials
+- [ ] Understand why more trials at once can weaken a guided search
 - [ ] Review Notes: `notes/03-advanced-ml.md`
-- [ ] Read: [Hyperopt](https://docs.databricks.com/en/machine-learning/automl-hyperparam-tuning/index.html)
+- [ ] Review Notes: `notes/06-distributed-training.md`
+- [ ] Read: [When to use Spark or Ray](https://docs.databricks.com/aws/en/machine-learning/ray/spark-ray-overview)
 
 #### Day 19-21: Distributed Training
 - [ ] Understand data parallelism vs model parallelism
@@ -77,6 +78,7 @@
 - [ ] Practice REST API queries to serving endpoints
 - [ ] Understand auto-scaling and scale-to-zero
 - [ ] Review Notes: `notes/04-deployment-serving.md`
+- [ ] Review Notes: `notes/07-testing-and-realtime-features.md`
 - [ ] Read: [Model Serving](https://docs.databricks.com/en/machine-learning/model-serving/index.html)
 
 #### Day 24-25: Deployment Strategies

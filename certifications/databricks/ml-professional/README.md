@@ -24,7 +24,7 @@ From Databricks' [official exam page](https://www.databricks.com/learn/certifica
 | 2 | ML Ops | 44% |
 | 3 | Model Deployment | 12% |
 
-This guide's five notes are organised by topic, and some predate the current exam guide (it was published on 2025-09-30). In particular, tuning is now tested with Optuna and Ray, not Hyperopt, and Spark ML is a large part of Model Development. The ML Associate notes are newer and cover several of these objectives, so the tables link to them. Databricks has also renamed some features: its docs now call Lakehouse Monitoring "data profiling", while the exam guide keeps the older name.
+This guide's seven notes are organised by topic, and the first five predate the current exam guide (it was published on 2025-09-30). In particular, tuning is now tested with Optuna and Ray, not Hyperopt, and Spark ML is a large part of Model Development. The ML Associate notes are newer and cover several of these objectives, so the tables link to them. Databricks has also renamed some features: its docs now call Lakehouse Monitoring "data profiling", while the exam guide keeps the older name.
 
 ### 1. Model Development (44%)
 
@@ -32,7 +32,7 @@ This guide's five notes are organised by topic, and some predate the current exa
 
 | Objective | Where to study it |
 |-----------|-------------------|
-| Identify when SparkML is recommended based on the data, model, and use case requirements. | "Choosing an algorithm for a scenario" in [ML Associate: model development](../ml-associate/notes/03-model-development.md) (general choice). When to pick Spark ML is not yet covered in this guide |
+| Identify when SparkML is recommended based on the data, model, and use case requirements. | "When Spark ML is the right choice" in [06-distributed-training.md](notes/06-distributed-training.md); "Choosing an algorithm for a scenario" in [ML Associate: model development](../ml-associate/notes/03-model-development.md) |
 | Construct an ML pipeline using SparkML. | "Estimators and transformers; building a training pipeline" in [ML Associate: model development](../ml-associate/notes/03-model-development.md) |
 | Apply the appropriate estimator and/or transformer given a use case. | "Estimators and transformers; building a training pipeline" in [ML Associate: model development](../ml-associate/notes/03-model-development.md) |
 | Tune a SparkML model using MLlib. | "Cross-validation versus a train-validation split" in [ML Associate: model development](../ml-associate/notes/03-model-development.md) |
@@ -44,13 +44,13 @@ This guide's five notes are organised by topic, and some predate the current exa
 
 | Objective | Where to study it |
 |-----------|-------------------|
-| Scale distributed training pipelines using SparkML and pandas Function APIs/UDFs. | Not yet covered in this guide |
+| Scale distributed training pipelines using SparkML and pandas Function APIs/UDFs. | "Four ways to spread the work" and "Training one model per group with the pandas Function API" in [06-distributed-training.md](notes/06-distributed-training.md) |
 | Perform distributed hyperparameter tuning using Optuna and integrate it with MLflow. | "Distributed tuning on Databricks" in [ML Associate: model development](../ml-associate/notes/03-model-development.md) (`MlflowSparkStudy`) |
-| Perform distributed hyperparameter tuning using Ray. | Not yet covered in this guide |
-| Evaluate the trade-offs between vertical and horizontal scaling for machine learning workloads in Databricks environments. | Not yet covered in this guide |
+| Perform distributed hyperparameter tuning using Ray. | "Tuning with Ray" in [06-distributed-training.md](notes/06-distributed-training.md) |
+| Evaluate the trade-offs between vertical and horizontal scaling for machine learning workloads in Databricks environments. | "A bigger machine or more machines" in [06-distributed-training.md](notes/06-distributed-training.md) |
 | Evaluate and select appropriate parallelization (model parallelism, data parallelism) strategies for large-scale ML training. | "Distributed Training" in [03-advanced-ml.md](notes/03-advanced-ml.md) |
-| Compare Ray and Spark for distributing ML training workloads. | Not yet covered in this guide |
-| Use the Pandas Function API to parallelize group-specific model training and perform inference. | Not yet covered in this guide |
+| Compare Ray and Spark for distributing ML training workloads. | "Ray or Spark" in [06-distributed-training.md](notes/06-distributed-training.md) |
+| Use the Pandas Function API to parallelize group-specific model training and perform inference. | "Training one model per group with the pandas Function API" in [06-distributed-training.md](notes/06-distributed-training.md) |
 
 **Advanced MLflow usage**
 
@@ -58,7 +58,7 @@ This guide's five notes are organised by topic, and some predate the current exa
 |-----------|-------------------|
 | Utilize nested runs using MLflow for tracking complex experiments. | One paragraph on parent and nested runs under "Distributed tuning on Databricks" in [ML Associate: model development](../ml-associate/notes/03-model-development.md) |
 | Log custom metrics, parameters, and artifacts programmatically in MLflow to track advanced experimentation workflows. | "MLflow: finding the best run, logging, and the UI" in [ML Associate: Databricks machine learning](../ml-associate/notes/01-databricks-machine-learning.md) |
-| Create custom model objects using real-time feature engineering. | "Custom MLflow Models (PyFunc)" in [02-mlops-pipeline.md](notes/02-mlops-pipeline.md) (the model class). Real-time features inside it are not yet covered in this guide |
+| Create custom model objects using real-time feature engineering. | "Features at request time" in [07-testing-and-realtime-features.md](notes/07-testing-and-realtime-features.md); "Custom MLflow Models (PyFunc)" in [02-mlops-pipeline.md](notes/02-mlops-pipeline.md) |
 
 **Advanced Feature Store concepts**
 
@@ -66,9 +66,9 @@ This guide's five notes are organised by topic, and some predate the current exa
 |-----------|-------------------|
 | Ensure point-in-time correctness in feature lookups to prevent data leakage during model training and inference. | "Point-in-Time Lookups" in [01-feature-engineering.md](notes/01-feature-engineering.md) |
 | Build automated pipelines for feature computation using the FeatureEngineering Client. | "Feature Store Architecture" in [01-feature-engineering.md](notes/01-feature-engineering.md); "Create and write" in [ML Associate: Databricks machine learning](../ml-associate/notes/01-databricks-machine-learning.md) |
-| Configure online tables for low-latency applications using Databricks SDK. | "Online versus offline feature tables" in [ML Associate: Databricks machine learning](../ml-associate/notes/01-databricks-machine-learning.md) (concepts). SDK configuration is not yet covered in this guide |
-| Design scalable solutions for ingesting and processing streaming data to generate features in real time. | Not yet covered in this guide |
-| Develop on-demand features using feature serving for consistent use across training and production environments. | Not yet covered in this guide |
+| Configure online tables for low-latency applications using Databricks SDK. | "Online stores with the SDK" in [07-testing-and-realtime-features.md](notes/07-testing-and-realtime-features.md); "Online versus offline feature tables" in [ML Associate: Databricks machine learning](../ml-associate/notes/01-databricks-machine-learning.md) |
+| Design scalable solutions for ingesting and processing streaming data to generate features in real time. | "Features from a stream" in [07-testing-and-realtime-features.md](notes/07-testing-and-realtime-features.md) |
+| Develop on-demand features using feature serving for consistent use across training and production environments. | "Features at request time" in [07-testing-and-realtime-features.md](notes/07-testing-and-realtime-features.md) |
 
 ### 2. ML Ops (44%)
 
@@ -83,17 +83,17 @@ This guide's five notes are organised by topic, and some predate the current exa
 
 | Objective | Where to study it |
 |-----------|-------------------|
-| Implement unit tests for individual functions in Databricks notebooks to ensure they produce expected outputs when given specific inputs. | Not yet covered in this guide |
-| Identify types of testing performed (unit and integration) in various environment stages (dev, test, prod, etc.). | "CI/CD for ML" in [02-mlops-pipeline.md](notes/02-mlops-pipeline.md) (in short) |
-| Design an integration test for machine learning systems that incorporates common pipelines: feature engineering, training, evaluation, deployment, and inference. | "Model Validation Gates" in [02-mlops-pipeline.md](notes/02-mlops-pipeline.md) covers checks before promotion. An end-to-end integration test is not yet covered in this guide |
-| Compare the benefits and challenges of approaches for organizing functions and unit tests. | Not yet covered in this guide |
+| Implement unit tests for individual functions in Databricks notebooks to ensure they produce expected outputs when given specific inputs. | "Unit tests for notebook functions" in [07-testing-and-realtime-features.md](notes/07-testing-and-realtime-features.md) |
+| Identify types of testing performed (unit and integration) in various environment stages (dev, test, prod, etc.). | "Integration tests for the whole pipeline" in [07-testing-and-realtime-features.md](notes/07-testing-and-realtime-features.md); "CI/CD for ML" in [02-mlops-pipeline.md](notes/02-mlops-pipeline.md) |
+| Design an integration test for machine learning systems that incorporates common pipelines: feature engineering, training, evaluation, deployment, and inference. | "Integration tests for the whole pipeline" in [07-testing-and-realtime-features.md](notes/07-testing-and-realtime-features.md); "Model Validation Gates" in [02-mlops-pipeline.md](notes/02-mlops-pipeline.md) |
+| Compare the benefits and challenges of approaches for organizing functions and unit tests. | "Where functions and tests can live" in [07-testing-and-realtime-features.md](notes/07-testing-and-realtime-features.md) |
 
 **Environment architectures**
 
 | Objective | Where to study it |
 |-----------|-------------------|
 | Design and implement scalable Databricks environments for machine learning projects using best practices. | "CI/CD for ML" in [02-mlops-pipeline.md](notes/02-mlops-pipeline.md); "MLOps strategy and best practices" in [ML Associate: Databricks machine learning](../ml-associate/notes/01-databricks-machine-learning.md) |
-| Define and configure Databricks ML assets using DABs (Databricks Asset Bundles): model serving endpoints, MLflow experiments, ML registered models. | What bundles are for, under "CI/CD for ML" in [02-mlops-pipeline.md](notes/02-mlops-pipeline.md). Bundle configuration is not yet covered in this guide |
+| Define and configure Databricks ML assets using DABs (Databricks Asset Bundles): model serving endpoints, MLflow experiments, ML registered models. | "Declaring ML assets in a bundle" in [07-testing-and-realtime-features.md](notes/07-testing-and-realtime-features.md) |
 
 **Automated retraining**
 
@@ -114,7 +114,7 @@ This guide's five notes are organised by topic, and some predate the current exa
 | Detect data drift by comparing current data distributions to a known baseline or between successive time windows. | Baseline and consecutive drift under "Detecting drift with data profiling" in [ML Associate: deployment and monitoring](../ml-associate/notes/04-model-deployment.md) |
 | Evaluate model performance trends over time using an inference table. | "Model Performance Monitoring" in [05-monitoring.md](notes/05-monitoring.md); "Inference Tables" in [04-deployment-serving.md](notes/04-deployment-serving.md) |
 | Define custom metrics in Lakehouse Monitoring metrics tables. | "Creating a custom metric" in [ML Associate: deployment and monitoring](../ml-associate/notes/04-model-deployment.md) |
-| Evaluate metrics based on different data granularities and feature slicing. | Granularities under "Detecting drift with data profiling" in [ML Associate: deployment and monitoring](../ml-associate/notes/04-model-deployment.md). Slicing is not yet covered in this guide |
+| Evaluate metrics based on different data granularities and feature slicing. | "Monitoring by slice and time window" in [07-testing-and-realtime-features.md](notes/07-testing-and-realtime-features.md); granularities under "Detecting drift with data profiling" in [ML Associate: deployment and monitoring](../ml-associate/notes/04-model-deployment.md) |
 | Monitor endpoint health by tracking infrastructure metrics such as latency, request rate, error rate, CPU usage, and memory usage. | "Cost and Operational Monitoring" in [05-monitoring.md](notes/05-monitoring.md) (in short) |
 
 ### 3. Model Deployment (12%)
@@ -211,3 +211,5 @@ This guide's five notes are organised by topic, and some predate the current exa
 | [notes/03-advanced-ml.md](notes/03-advanced-ml.md) | Advanced ML techniques |
 | [notes/04-deployment-serving.md](notes/04-deployment-serving.md) | Model deployment and serving |
 | [notes/05-monitoring.md](notes/05-monitoring.md) | Model monitoring and drift detection |
+| [notes/06-distributed-training.md](notes/06-distributed-training.md) | Spark ML, pandas Function APIs, Ray and scaling choices |
+| [notes/07-testing-and-realtime-features.md](notes/07-testing-and-realtime-features.md) | Tests, asset bundles, real-time features and sliced monitoring |

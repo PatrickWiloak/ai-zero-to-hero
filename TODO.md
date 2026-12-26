@@ -68,7 +68,7 @@ Read-only fleet audit (9 agents, nothing changed). Each line: effort S (<half da
 - [ ] Next pillar page: AI news digest + RSS. (Paper lineage graph skipped 2026-10-21: `papers.json` has no builds-on/citation field, so it could only be hand-typed; add that field first.)
 - [x] 2026-10-21 Split from cloud-data-ai-security-zero-to-hero on 2026-10-21; AI cert guides wired in as `certifications/` (index `certs.json`, generated hub + nav, flashcard pages).
 - [x] 2026-11-07 Flashcard generator ported (`scripts/build_flashcards.py`, runs in `build_manifest.py`); decks added for CCDV-F (35) and Databricks GenAI Associate (20).
-- [ ] 2026-12-15 (✏️ 2026-12-01 re-dated from 11-22: not reached, size M) Flashcards still missing (hub shows "-"): add `- **Term** - definition` Key terms to Databricks ML Professional notes (ML Associate done 2026-11-07) (verify vs docs), NVIDIA ADS + GenAI LLMs Professional after the rewrite; `python3 scripts/build_flashcards.py --report` lists them.
+- [ ] 2026-12-15 (✏️ 2026-12-01 re-dated from 11-22: not reached, size M) Flashcards still missing (hub shows "-"): Databricks ML Professional and NCP-ADS decks done 2026-12-26; still missing: NVIDIA GenAI LLMs Professional (add `- **Term** - definition` lines to its notes); `python3 scripts/build_flashcards.py --report` lists them.
 - [x] 2026-11-07 "Check yourself" quiz (3-4 questions, collapsed answers) added to all 38 `learn/concepts/` pages; strict build verified. When a concepts page changes, re-check its quiz still matches the text.
 - [ ] 2027-04-19: re-review every guide page (180-day stale warning starts).
 
@@ -113,7 +113,7 @@ Read-only fleet audit (9 agents, nothing changed). Each line: effort S (<half da
 - [x] 2026-11-10 Freshness workflow on main; dispatched run 42795046085 green: 137 pages, 7 over 120 days (all `last-updated: 2026-05-03`, 191 d), 21 undated READMEs, none near the 365-day fail.
 - [ ] 2026-12-15 Re-verify the 7 fact-sheets (AIF-C01, MLS-C01, AIP-C01, Azure GenAI, Databricks ML Pro, NVIDIA x2) (2026-05-03) on vendor pages, bump `last-updated` (365-d fail: 2027-05-03); date or exempt the 21 undated READMEs. `python3 scripts/check_freshness.py --days 120`.
 - [x] 2026-12-26 Seven guides re-mapped to the vendor blueprint (weights, logistics, objective-to-page map): NCA-AIIO, NCP-AII, NCP-AIO, NCP-AAI, NCP-GENL, NCP-ADS, Databricks ML Professional. Three of the 7 fact-sheets above (Databricks ML Pro, NCA-AIIO, NCP-AII) are re-verified with it; AIF-C01, MLS-C01, AIP-C01 and Azure GenAI remain.
-- [ ] Write the notes those maps mark "Not yet covered in this guide", largest first: NCP-AII cluster tests (HPL, ClusterKit, burn-in, firmware checks), NCP-AIO (BCM, Run:ai, Fleet Command, DOCA on DPU), Databricks ML Pro (Ray, pandas Function APIs, unit and integration tests, on-demand and streaming features), NCP-ADS (time-series anomalies, CRISP-DM, benchmarking, synthetic data).
+- [ ] Write the notes those maps mark "Not yet covered in this guide", largest first: NCP-AII cluster tests (HPL, ClusterKit, burn-in, firmware checks), NCP-AIO (BCM, Run:ai, Fleet Command, DOCA on DPU), (Databricks ML Pro and NCP-ADS notes done 2026-12-26.)
 - [ ] Map NCP-AAI, NCP-GENL and NCP-ADS to the objectives in NVIDIA's study guide PDFs (linked on each exam page; not read 2026-12-26, the host was blocked).
 
 ### 🟠 Discoverability (added 2026-08-31)
