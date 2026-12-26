@@ -1,8 +1,8 @@
 Question,Answer,Tags
 How long is the NVIDIA Certified Professional - AI Infrastructure (NCP-AII) exam?,120 minutes,exam-logistics
-How many questions are on the NVIDIA Certified Professional - AI Infrastructure (NCP-AII) exam?,60-70 questions,exam-logistics
+How many questions are on the NVIDIA Certified Professional - AI Infrastructure (NCP-AII) exam?,70-75 questions,exam-logistics
 What is the passing score for NVIDIA Certified Professional - AI Infrastructure (NCP-AII)?,Not officially published,exam-logistics
-What does the NVIDIA Certified Professional - AI Infrastructure (NCP-AII) exam cost?,$200 USD,exam-logistics
+What does the NVIDIA Certified Professional - AI Infrastructure (NCP-AII) exam cost?,$400 USD,exam-logistics
 How long is NVIDIA Certified Professional - AI Infrastructure (NCP-AII) valid for?,2 years,exam-logistics
 Inference serving (dgx systems),Multiple small models on one GPU,"notes,dgx-systems"
 Multi-tenancy (dgx systems),Isolated GPU resources per tenant,"notes,dgx-systems"

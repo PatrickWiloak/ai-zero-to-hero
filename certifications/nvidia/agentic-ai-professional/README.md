@@ -4,55 +4,47 @@
 
 The NVIDIA Certified Professional - Agentic AI certification validates your ability to design, build, and deploy agentic AI systems that can reason, plan, use tools, and collaborate through multi-agent orchestration. This certification covers NVIDIA NIM microservices, NeMo Guardrails, and production patterns for autonomous AI agents.
 
-**Exam Code:** NCP-AAI
-**Exam Duration:** 120 minutes
-**Number of Questions:** 60-70 questions
-**Exam Format:** Multiple choice
-**Cost:** $200 USD
-**Validity:** 2 years
-**Prerequisites:** Recommended experience with LLM application development and AI agent frameworks
+- **Exam Code:** NCP-AAI
+- **Exam Duration:** 120 minutes
+- **Number of Questions:** 60-70 questions
+- **Exam Format:** Multiple choice
+- **Cost:** $200 USD
+- **Validity:** 2 years
+- **Prerequisites:** 1-2 years of experience in AI/ML roles and hands-on work with production-level agentic AI projects
 
-## Exam Domains
+## Exam Blueprint
 
-### Domain 1: Agentic AI Architectures (20%)
-- Agent design patterns - ReAct, Plan-and-Execute, Reflexion
-- Single-agent vs multi-agent system design
-- Memory systems - short-term, long-term, episodic
-- State management and conversation context
-- Agent evaluation and debugging approaches
-- Architecture selection for different use cases
+From NVIDIA's [official exam page](https://www.nvidia.com/en-us/learn/certification/agentic-ai-professional/) (read 2026-12-26). Ten areas, in NVIDIA's order. The page does not show a passing score. Its registration button was marked "Coming soon" on that date, so check that you can book before you plan an exam day.
 
-### Domain 2: Tool Use and Function Calling (20%)
-- Function calling with LLMs - schema definition, parameter extraction
-- Tool orchestration and execution pipelines
-- API integration patterns for agents
-- Error handling and retry strategies for tool calls
-- Dynamic tool selection and routing
-- Custom tool development best practices
+| # | Area | Weight |
+|---|------|-------:|
+| 1 | Agent Architecture and Design | 15% |
+| 2 | Agent Development | 15% |
+| 3 | Evaluation and Tuning | 13% |
+| 4 | Deployment and Scaling | 13% |
+| 5 | Cognition, Planning, and Memory | 10% |
+| 6 | Knowledge Integration and Data Handling | 10% |
+| 7 | NVIDIA Platform Implementation | 7% |
+| 8 | Run, Monitor, and Maintain | 7% |
+| 9 | Safety, Ethics, and Compliance | 5% |
+| 10 | Human-AI Interaction and Oversight | 5% |
 
-### Domain 3: Planning and Reasoning (20%)
-- Chain-of-thought and step-by-step reasoning
-- Task decomposition and sub-task planning
-- Self-reflection and iterative refinement
-- Decision-making under uncertainty
-- Goal-directed behavior and success criteria
-- Evaluation of reasoning quality
+NVIDIA's page describes each area in one sentence and links a separate study guide with more detail, which is not mapped here. This guide's five notes are organised by topic (architectures, tools, multi-agent systems, NIM, guardrails), so the table below matches each area to the pages that help with it.
 
-### Domain 4: NVIDIA NIM and Infrastructure (20%)
-- NVIDIA NIM microservices for agent backends
-- Model selection for agentic workloads
-- Deployment patterns for agent systems
-- Scaling agent infrastructure
-- Latency optimization for interactive agents
-- Integration with NVIDIA AI Enterprise
+### Where to study each area
 
-### Domain 5: Safety, Guardrails, and Production (20%)
-- NVIDIA NeMo Guardrails for agent safety
-- Input/output filtering and content moderation
-- Topical and behavioral guardrails
-- Agent monitoring and observability
-- Production deployment patterns
-- Testing and validation of agent systems
+| Area | What it covers | Where to study it |
+|------|----------------|-------------------|
+| Agent Architecture and Design (15%) | How agents are structured, interact, reason and communicate | [01-agentic-architectures.md](notes/01-agentic-architectures.md); [03-multi-agent-systems.md](notes/03-multi-agent-systems.md); [Agent Architectures](../../../build/patterns/agent-architectures.md) |
+| Agent Development (15%) | Building, integrating and enhancing agents | [02-tool-use-function-calling.md](notes/02-tool-use-function-calling.md); "Integration with Agent Frameworks" in [04-nim-microservices.md](notes/04-nim-microservices.md); [Build a Coding Agent Loop](../../../build/projects/build-a-coding-agent-loop.md) |
+| Evaluation and Tuning (13%) | Measuring, comparing and optimizing agent performance | "Testing Strategies" in [05-safety-guardrails.md](notes/05-safety-guardrails.md); [Evaluate an Agent End to End](../../../build/projects/evaluate-an-agent-end-to-end.md); [Evals for LLMs](../../../learn/concepts/evals-for-llms.md) |
+| Deployment and Scaling (13%) | Putting agentic systems into operation and scaling them | "Deployment Options" and "Scaling Configuration" in [04-nim-microservices.md](notes/04-nim-microservices.md); [Cost and Latency Control](../../../build/patterns/cost-and-latency-control.md) |
+| Cognition, Planning, and Memory (10%) | Reasoning strategies, decision-making and memory management | "Memory Systems" and the planning patterns in [01-agentic-architectures.md](notes/01-agentic-architectures.md); [Memory for Agents](../../../learn/concepts/memory-for-agents.md) |
+| Knowledge Integration and Data Handling (10%) | Bringing in external knowledge and handling different data types | [RAG Explained](../../../learn/concepts/rag-explained.md); [production-rag.md](../genai-llms-professional/notes/production-rag.md) in the NCP-GENL guide; [Multimodal Models](../../../learn/concepts/multimodal-models.md) |
+| NVIDIA Platform Implementation (7%) | Using NVIDIA hardware and software for agentic systems | [04-nim-microservices.md](notes/04-nim-microservices.md); NeMo Guardrails in [05-safety-guardrails.md](notes/05-safety-guardrails.md) |
+| Run, Monitor, and Maintain (7%) | Operating, monitoring and maintaining agents after deployment | "Production Monitoring" in [05-safety-guardrails.md](notes/05-safety-guardrails.md); [LLMOps and Observability](../../../build/patterns/llmops-observability.md) |
+| Safety, Ethics, and Compliance (5%) | Responsible operation, ethical standards, and legal and regulatory rules | [05-safety-guardrails.md](notes/05-safety-guardrails.md); [Agent and Tool Security](../../../safety/security/agent-security.md); [Responsible AI Basics](../../../safety/governance/responsible-ai-basics.md) |
+| Human-AI Interaction and Oversight (5%) | Systems that let people oversee and work with agents | "Tool Call Safety" (human approval) in [05-safety-guardrails.md](notes/05-safety-guardrails.md); "human-in-the-loop checkpoints" in [Agent Architectures](../../../build/patterns/agent-architectures.md). Interface design is not yet covered in this guide |
 
 ## Key Study Areas
 
@@ -110,7 +102,7 @@ The NVIDIA Certified Professional - Agentic AI certification validates your abil
 2. **NVIDIA DLI Courses:** Complete courses on agentic AI development
 3. **Documentation:** Study NIM and NeMo Guardrails documentation
 4. **Multi-Agent Practice:** Build systems with multiple collaborating agents
-5. **Safety Focus:** Understand guardrails deeply - high exam weight
+5. **Safety Focus:** Understand guardrails well, but keep it in proportion: Safety, Ethics, and Compliance is 5% of the exam
 6. **Production Thinking:** Always consider scalability and reliability
 7. **Tool Integration:** Practice building custom tools and function calling
 8. **Stay Current:** Agentic AI is rapidly evolving - follow NVIDIA blogs
@@ -126,8 +118,7 @@ The NVIDIA Certified Professional - Agentic AI certification validates your abil
 ## Exam Registration
 
 Register through:
-- **NVIDIA Certification Portal:** Online proctored exam via Pearson VUE
-- **Pearson VUE:** Testing center locations worldwide
+- **The exam page linked under [Exam Blueprint](#exam-blueprint).** The exam is taken online with a remote proctor, and you need a Certiverse account to access it
 
 ## Exam Day Preparation
 

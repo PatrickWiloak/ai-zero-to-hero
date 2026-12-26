@@ -1,8 +1,8 @@
 Question,Answer,Tags
 How long is the NVIDIA Certified Associate - AI Infrastructure Operations (NCA-AIIO) exam?,60 minutes,exam-logistics
-How many questions are on the NVIDIA Certified Associate - AI Infrastructure Operations (NCA-AIIO) exam?,50-60 questions,exam-logistics
+How many questions are on the NVIDIA Certified Associate - AI Infrastructure Operations (NCA-AIIO) exam?,50 questions,exam-logistics
 What is the passing score for NVIDIA Certified Associate - AI Infrastructure Operations (NCA-AIIO)?,Not officially published,exam-logistics
-What does the NVIDIA Certified Associate - AI Infrastructure Operations (NCA-AIIO) exam cost?,$135 USD,exam-logistics
+What does the NVIDIA Certified Associate - AI Infrastructure Operations (NCA-AIIO) exam cost?,$125 USD,exam-logistics
 How long is NVIDIA Certified Associate - AI Infrastructure Operations (NCA-AIIO) valid for?,2 years,exam-logistics
 Streaming Multiprocessors (SMs) (gpu fundamentals),Primary compute units,"notes,gpu-fundamentals"
 Tensor Cores (gpu fundamentals),Specialized for matrix math (AI training/inference),"notes,gpu-fundamentals"

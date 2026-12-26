@@ -1,0 +1,30 @@
+Question,Answer,Tags
+How long is the NVIDIA Certified Professional - Accelerated Data Science (NCP-ADS) exam?,120 minutes,exam-logistics
+How many questions are on the NVIDIA Certified Professional - Accelerated Data Science (NCP-ADS) exam?,60-70 questions,exam-logistics
+What is the passing score for NVIDIA Certified Professional - Accelerated Data Science (NCP-ADS)?,Not officially published,exam-logistics
+What does the NVIDIA Certified Professional - Accelerated Data Science (NCP-ADS) exam cost?,$200 USD,exam-logistics
+How long is NVIDIA Certified Professional - Accelerated Data Science (NCP-ADS) valid for?,2 years,exam-logistics
+Social network analysis (cugraph),"community detection, influence ranking","notes,cugraph"
+Fraud detection (cugraph),anomalous subgraph identification,"notes,cugraph"
+Recommendation systems (cugraph),collaborative filtering via graph,"notes,cugraph"
+Knowledge graphs (cugraph),entity relationship analysis,"notes,cugraph"
+Cybersecurity (cugraph),network traffic graph analysis,"notes,cugraph"
+Supply chain (cugraph),dependency and risk analysis,"notes,cugraph"
+CRISP-DM (data science workflow),"a six-phase process for data projects: business understanding, data understanding, data preparation, modeling, evaluation and deployment, with loops between them.","notes,data-science-workflow"
+Time-series anomaly (data science workflow),"a value that is unusual for its time, judged against the expected seasonal pattern and not the overall average.","notes,data-science-workflow"
+Seasonal residual (data science workflow),"what is left after subtracting the expected value for that hour, day or season; anomalies stand out in it.","notes,data-science-workflow"
+MAD (data science workflow),"median absolute deviation, a measure of spread that outliers barely affect, used in place of the standard deviation.","notes,data-science-workflow"
+Synthetic data (data science workflow),"generated rows used to test pipelines, benchmark algorithms or add to scarce training data; always evaluate on real data.","notes,data-science-workflow"
+SMOTE (data science workflow),a method that creates new minority-class rows by interpolating between a real one and its nearest neighbors.,"notes,data-science-workflow"
+memory_usage(deep=True) (data science workflow),"the DataFrame call that reports true memory use, including the contents of string columns.","notes,data-science-workflow"
+Working memory (data science workflow),"the extra memory that joins, sorts and group-bys need for temporary copies, on top of the table itself.","notes,data-science-workflow"
+Amdahl's law (data science workflow),the total speedup is limited by the part you did not accelerate; making 80% of a job 20 times faster gives only 4.2 times overall.,"notes,data-science-workflow"
+Warm-up run (data science workflow),"the first run of a benchmark, which includes compilation and setup and should be reported apart from the rest.","notes,data-science-workflow"
+Pareto frontier (data science workflow),the set of models where none is beaten on both accuracy and speed; choose among these by what the application needs.,"notes,data-science-workflow"
+Throughput and latency (data science workflow),rows predicted per second against the time for one request; larger batches raise throughput and also raise latency.,"notes,data-science-workflow"
+Shuffle (data science workflow),moving rows between partitions so equal keys end up together; usually the most expensive step in a distributed job.,"notes,data-science-workflow"
+persist() (data science workflow),"the Dask call that computes a collection and keeps it in worker memory for reuse, unlike compute(), which returns it to the client.","notes,data-science-workflow"
+Group split (data science workflow),"a split that keeps all rows of one person, device or store on the same side, so the test measures unseen groups.","notes,data-science-workflow"
+cuml.accel (data science workflow),NVIDIA's zero-code-change mode that runs scikit-learn code on a GPU and falls back to the CPU for unsupported operations.,"notes,data-science-workflow"
+Scaling efficiency (data science workflow),speedup divided by the number of GPUs; 3 times faster on 4 GPUs is 75%.,"notes,data-science-workflow"
+DLProf (data science workflow),"NVIDIA's Deep Learning Profiler, which ties GPU time to model operations and flags missed Tensor Core use; version 1.8.0 was its final release.","notes,data-science-workflow"

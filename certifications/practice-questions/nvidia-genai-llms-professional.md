@@ -1,11 +1,11 @@
 ---
-last-updated: 2026-10-22
+last-updated: 2026-12-26
 difficulty: advanced
 ---
 
 # NVIDIA Certified Professional - Generative AI and LLMs (NCP-GENL) - Practice Questions
 
-30 questions for NCP-GENL prep, evenly weighted across LLM architecture, training and fine-tuning at scale, inference optimization, prompt engineering and RAG, and production deployment (20% each).
+30 questions for NCP-GENL prep, spread evenly over LLM architecture, training and fine-tuning at scale, inference optimization, prompt engineering and RAG, and production deployment. The set is not weighted to NVIDIA's current ten-area blueprint: LLM Architecture 6%, Prompt Engineering 13%, Data Preparation 9%, Model Optimization 17%, Fine-Tuning 13%, Evaluation 7%, GPU Acceleration and Optimization 14%, Model Deployment 9%, Production Monitoring and Reliability 7% and Safety, Ethics, and Compliance 5%.
 
 > **Cert page:** [exams/nvidia/genai-llms-professional/](../nvidia/genai-llms-professional/README.md)
 

@@ -1,5 +1,7 @@
 # NCP-AII AI Infrastructure Professional Study Plan
 
+> **Exam blueprint:** NVIDIA weights the exam across five areas: System and Server Bring-Up (31%), Physical Layer Management (5%), Control Plane Installation and Configuration (19%), Cluster Test and Verification (33%) and Troubleshooting and Optimization (12%). The [README](README.md) maps each objective to study material. The weekly schedule below is organised by topic, not by these areas. System and Server Bring-Up and Cluster Test and Verification are 64% of the exam and this guide covers them thinly, so plan time in NVIDIA's own documentation for them.
+
 ## 8-Week Intensive Study Schedule
 
 ### Phase 1: Foundation Building (Weeks 1-2)
@@ -138,7 +140,7 @@
 ### Week 7: Review and Gap Filling
 
 #### Day 1-3: Domain Review
-- [ ] Review all five domains systematically
+- [ ] Review every area in the README blueprint map
 - [ ] Create flashcards for specifications and metrics
 - [ ] Re-read documentation for weak areas
 - [ ] Complete any unfinished labs

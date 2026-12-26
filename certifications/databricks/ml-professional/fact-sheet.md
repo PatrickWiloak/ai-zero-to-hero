@@ -1,5 +1,5 @@
 ---
-last-updated: 2026-05-03
+last-updated: 2026-12-26
 ---
 
 # Databricks Machine Learning Professional - Fact Sheet
@@ -8,10 +8,10 @@ last-updated: 2026-05-03
 
 **Exam Name:** Databricks Certified Machine Learning Professional
 **Duration:** 120 minutes
-**Questions:** 60 multiple-choice questions
-**Passing Score:** 70% (approximately 42 correct)
-**Cost:** $300 USD
-**Delivery:** Online proctored
+**Questions:** 59 scored multiple-choice questions, plus up to 10 unscored ones
+**Passing Score:** Not published by Databricks
+**Cost:** $200 USD, plus taxes where they apply
+**Delivery:** Online proctored or at a test center
 **Valid For:** 2 years
 
 **[📖 Official Exam Page](https://www.databricks.com/learn/certification/machine-learning-professional)** - Registration and exam details
@@ -24,10 +24,20 @@ This certification is designed for:
 - Senior ML engineers managing production ML systems
 - Data scientists transitioning to MLOps roles
 - ML platform engineers building ML infrastructure
-- Professionals with 2+ years of ML experience on Databricks
+- Professionals with a year or more of hands-on Databricks experience
 - Engineers responsible for model deployment and monitoring
 
-## Domain 1: Feature Engineering (20%)
+## Exam Blueprint
+
+Databricks's three weighted areas, from the [official exam page](https://www.databricks.com/learn/certification/machine-learning-professional) (read 2026-12-26). The topic sections below are organised by topic, not by these areas. The [README](README.md) maps each objective to study material.
+
+| Area | Weight |
+|------|-------:|
+| Model Development | 44% |
+| ML Ops | 44% |
+| Model Deployment | 12% |
+
+## Feature Engineering
 
 ### Feature Store Architecture
 
@@ -58,7 +68,7 @@ This certification is designed for:
 - Feature transformation pipelines for reproducibility
 - Feature versioning with Delta Lake
 
-## Domain 2: MLOps and ML Pipeline (30%)
+## MLOps and ML Pipeline
 
 ### Production ML Pipelines
 
@@ -104,7 +114,7 @@ This certification is designed for:
 - Metrics comparison framework for model versions
 - Rollback procedures for failed deployments
 
-## Domain 3: Advanced ML (25%)
+## Advanced ML
 
 ### Advanced Hyperparameter Tuning
 
@@ -150,7 +160,7 @@ This certification is designed for:
 - Model signature: defines input/output schema
 - Input example: sample data for documentation and testing
 
-## Domain 4: Deployment and Serving (15%)
+## Deployment and Serving
 
 ### Model Serving Endpoints
 
@@ -181,7 +191,7 @@ This certification is designed for:
 - Load testing before production deployment
 - Latency budgets and SLA management
 
-## Domain 5: Monitoring (10%)
+## Monitoring
 
 ### Drift Detection
 
@@ -212,7 +222,7 @@ This certification is designed for:
 
 ## Exam Tips
 
-1. **MLOps is the largest domain** at 30% - master pipeline orchestration and CI/CD
+1. **Model Development and ML Ops are 44% each** - Spark ML, tuning at scale, testing, retraining and monitoring
 2. **Feature Store** - understand online/offline stores and point-in-time correctness
 3. **Custom pyfunc models** - know how to implement and package custom models
 4. **A/B testing** - understand traffic splitting and statistical significance

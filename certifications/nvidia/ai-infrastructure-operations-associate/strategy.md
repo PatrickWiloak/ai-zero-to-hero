@@ -1,5 +1,7 @@
 # NCA-AIIO AI Infrastructure Operations Associate Study Strategy
 
+> **Exam blueprint:** NVIDIA weights the exam across three areas: Essential AI Knowledge (38%), AI Infrastructure (40%) and AI Operations (22%). The [README](README.md) maps each objective to study material. The phases and tips below are organised by topic, not by these areas. Give most of your time to Essential AI Knowledge and AI Infrastructure, which are 78% of the exam, using the links in that map.
+
 ## Study Approach
 
 ### Phase 1: Foundation (1-2 weeks)
@@ -46,7 +48,7 @@
 - CUDA runtime version in containers must be compatible with host driver
 
 ### Time Management
-- 60 minutes for 50-60 questions
-- ~1 minute per question
+- 60 minutes for 50 questions
+- A little over 1 minute per question
 - Flag uncertain questions and return at end
 - Do not overthink straightforward command questions

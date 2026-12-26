@@ -2,7 +2,7 @@
 
 ## Overview
 
-This section covers model deployment and serving patterns, representing 15% of the exam. You need to understand serving endpoints, deployment strategies, inference tables, and production deployment patterns.
+This section covers model deployment and serving patterns. In the current exam guide it falls mostly under Model Deployment. You need to understand serving endpoints, deployment strategies, inference tables, and production deployment patterns.
 
 **[📖 Model Serving](https://docs.databricks.com/en/machine-learning/model-serving/index.html)** - Serving overview
 **[📖 Inference Tables](https://docs.databricks.com/en/machine-learning/model-serving/inference-tables.html)** - Request logging

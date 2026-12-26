@@ -1,5 +1,7 @@
 # NCP-AII AI Infrastructure Professional Study Strategy
 
+> **Exam blueprint:** NVIDIA weights the exam across five areas: System and Server Bring-Up (31%), Physical Layer Management (5%), Control Plane Installation and Configuration (19%), Cluster Test and Verification (33%) and Troubleshooting and Optimization (12%). The [README](README.md) maps each objective to study material. The phases and tips below are organised by topic, not by these areas. System and Server Bring-Up and Cluster Test and Verification are 64% of the exam and this guide covers them thinly, so plan time in NVIDIA's own documentation for them.
+
 ## Study Approach
 
 ### Phase 1: Foundation (1-2 weeks)
@@ -83,8 +85,8 @@
 5. **When in doubt** - choose the solution that uses NVIDIA-specific technology
 
 ### Time Management
-- 120 minutes for 60-70 questions
-- Approximately 1.7-2 minutes per question
+- 120 minutes for 70-75 questions
+- Approximately 1.6-1.7 minutes per question
 - Flag specification-heavy questions for review
 - Reserve 15 minutes for reviewing flagged questions
 

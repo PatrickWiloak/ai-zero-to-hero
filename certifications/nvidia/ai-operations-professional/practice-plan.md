@@ -1,5 +1,7 @@
 # NCP-AIO AI Operations Professional Study Plan
 
+> **Exam blueprint:** NVIDIA weights the exam across four areas: Install and Deploy (31%), Administration (23%), Workload Management (23%) and Troubleshooting and Optimization (23%). The [README](README.md) maps each objective to study material. The weekly schedule below is organised by topic, not by these areas. Practise on a real or cloud cluster: Slurm, Kubernetes and BCM tasks make up the lab, which is half the score, and this guide does not teach BCM.
+
 ## 8-Week Intensive Study Schedule
 
 ### Phase 1: Foundation Building (Weeks 1-2)
@@ -117,7 +119,7 @@
 - [ ] Practice multi-domain questions
 
 #### Week 7: Review and Gap Analysis
-- [ ] Review all five domains systematically
+- [ ] Review every area in the README blueprint map
 - [ ] Create flashcards for key metrics and commands
 - [ ] Re-read documentation for weak areas
 - [ ] Timed practice question sessions

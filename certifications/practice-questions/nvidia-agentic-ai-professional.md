@@ -1,11 +1,11 @@
 ---
-last-updated: 2026-10-22
+last-updated: 2026-12-26
 difficulty: advanced
 ---
 
 # NVIDIA Certified Professional - Agentic AI (NCP-AAI) - Practice Questions
 
-30 questions for NCP-AAI prep, evenly weighted across agentic architectures, tool use and function calling, planning and reasoning, NIM and infrastructure, and safety and production (20% each).
+30 questions for NCP-AAI prep, spread evenly over agentic architectures, tool use and function calling, planning and reasoning, NIM and infrastructure, and safety and production. The set is not weighted to NVIDIA's current ten-area blueprint: Agent Architecture and Design 15%, Agent Development 15%, Evaluation and Tuning 13%, Deployment and Scaling 13%, Cognition, Planning, and Memory 10%, Knowledge Integration and Data Handling 10%, NVIDIA Platform Implementation 7%, Run, Monitor, and Maintain 7%, Safety, Ethics, and Compliance 5% and Human-AI Interaction and Oversight 5%.
 
 > **Cert page:** [exams/nvidia/agentic-ai-professional/](../nvidia/agentic-ai-professional/README.md)
 

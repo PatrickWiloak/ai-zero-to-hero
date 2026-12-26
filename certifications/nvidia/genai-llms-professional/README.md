@@ -4,59 +4,47 @@
 
 The NVIDIA Certified Professional - Generative AI & LLMs certification validates your ability to design, train, fine-tune, and deploy cutting-edge large language models using NVIDIA technologies. This certification targets AI engineers and ML practitioners who build production-grade generative AI systems leveraging the NVIDIA AI stack including NeMo Framework, TensorRT-LLM, and NVIDIA Inference Microservices.
 
-**Exam Code:** NCP-GENL
-**Exam Duration:** 120 minutes
-**Number of Questions:** 60-70 questions
-**Exam Format:** Multiple choice
-**Cost:** $200 USD
-**Validity:** 2 years
-**Prerequisites:** Recommended hands-on experience with LLM training and deployment using NVIDIA tools
+- **Exam Code:** NCP-GENL
+- **Exam Duration:** 120 minutes
+- **Number of Questions:** 60-70 questions
+- **Exam Format:** Multiple choice
+- **Cost:** $200 USD
+- **Validity:** 2 years
+- **Prerequisites:** 2-3 years of practical experience in AI or ML roles working with large language models
 
-## Exam Domains
+## Exam Blueprint
 
-### Domain 1: LLM Architecture and Foundations (20%)
-- Transformer architecture deep dive - attention mechanisms, positional encoding
-- Model families and their design choices (GPT, LLaMA, Mixtral, Gemma)
-- Tokenization strategies - BPE, SentencePiece, WordPiece
-- Scaling laws and their implications for model design
-- Mixture of Experts (MoE) architectures
-- Multi-modal model architectures (vision-language models)
+From NVIDIA's [official exam page](https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-professional/) (read 2026-12-26). Ten areas, in NVIDIA's order. The page does not show a passing score. Its registration button was marked "Coming soon" on that date, so check that you can book before you plan an exam day.
 
-### Domain 2: Training and Fine-Tuning at Scale (20%)
-- Distributed training strategies - data parallelism, tensor parallelism, pipeline parallelism
-- NVIDIA NeMo Framework for LLM training
-- Parameter-Efficient Fine-Tuning (PEFT) - LoRA, QLoRA, P-tuning, adapters
-- Supervised Fine-Tuning (SFT) and instruction tuning
-- Reinforcement Learning from Human Feedback (RLHF) and DPO
-- Data preparation and curation for training
-- Mixed precision training and gradient accumulation
+| # | Area | Weight |
+|---|------|-------:|
+| 1 | LLM Architecture | 6% |
+| 2 | Prompt Engineering | 13% |
+| 3 | Data Preparation | 9% |
+| 4 | Model Optimization | 17% |
+| 5 | Fine-Tuning | 13% |
+| 6 | Evaluation | 7% |
+| 7 | GPU Acceleration and Optimization | 14% |
+| 8 | Model Deployment | 9% |
+| 9 | Production Monitoring and Reliability | 7% |
+| 10 | Safety, Ethics, and Compliance | 5% |
 
-### Domain 3: Inference Optimization (20%)
-- TensorRT-LLM for inference acceleration
-- Quantization techniques - INT8, INT4, FP8, AWQ, GPTQ
-- KV cache management and optimization
-- Batching strategies - continuous batching, in-flight batching
-- Speculative decoding and other latency reduction techniques
-- Serving frameworks and deployment patterns
-- Performance benchmarking and profiling
+NVIDIA's page describes each area in a sentence or two and links a separate study guide with more detail, which is not mapped here. The page's text for Model Optimization is close to its Model Deployment text, and its Fine-Tuning text is about OpenUSD and looks like a mistake, so for those two the table goes by the area's name.
 
-### Domain 4: Prompt Engineering and RAG (20%)
-- Advanced prompt engineering - chain-of-thought, few-shot, zero-shot
-- Retrieval-Augmented Generation (RAG) pipeline architecture
-- Vector databases and embedding models
-- Chunking strategies and retrieval optimization
-- Re-ranking and hybrid search approaches
-- Context window management and long-context techniques
-- Evaluation of RAG system quality
+### Where to study each area
 
-### Domain 5: Production Deployment and Operations (20%)
-- NVIDIA NIM microservices for model deployment
-- Model serving at scale - load balancing, auto-scaling
-- Monitoring inference performance and quality
-- A/B testing and canary deployments for models
-- Safety, alignment, and guardrails for LLM outputs
-- Cost optimization for GPU inference workloads
-- Model versioning and lifecycle management
+| Area | What it covers | Where to study it |
+|------|----------------|-------------------|
+| LLM Architecture (6%) | Core LLM structures and mechanisms | [advanced-llm-architecture.md](notes/advanced-llm-architecture.md) |
+| Prompt Engineering (13%) | Adapting LLMs with prompting, chain-of-thought, domain adaptation, zero/one/few-shot learning and output control | [02-prompt-engineering.md](../genai-llms-associate/notes/02-prompt-engineering.md) in the NCA-GENL guide; [Prompt Engineering](../../../learn/concepts/prompt-engineering.md); [Structured Outputs](../../../learn/concepts/structured-outputs.md) for output control |
+| Data Preparation (9%) | Cleaning, curating and organizing datasets, tokenization and vocabulary management | "Data Preparation for Fine-Tuning" in [fine-tuning-at-scale.md](notes/fine-tuning-at-scale.md); "NeMo Data Curator" in [nemo-framework.md](notes/nemo-framework.md); "Tokenization Strategies" in [advanced-llm-architecture.md](notes/advanced-llm-architecture.md) |
+| Model Optimization (17%) | See the note above | "Quantization", "KV Cache Management" and "Batching Strategies" in [tensorrt-llm.md](notes/tensorrt-llm.md); [Quantization and Distillation](../../../learn/concepts/quantization-and-distillation.md) |
+| Fine-Tuning (13%) | See the note above | [fine-tuning-at-scale.md](notes/fine-tuning-at-scale.md); [nemo-framework.md](notes/nemo-framework.md) |
+| Evaluation (7%) | Metrics, framework design, benchmarking, error analysis and scalable evaluation | [evaluation-and-benchmarking.md](notes/evaluation-and-benchmarking.md) |
+| GPU Acceleration and Optimization (14%) | Multi-GPU and distributed setups, parallelism, memory and batch optimization, and profiling | "Distributed Training with Megatron" in [nemo-framework.md](notes/nemo-framework.md); "Multi-GPU Inference" in [tensorrt-llm.md](notes/tensorrt-llm.md); profiling in [NCP-AII performance tuning](../ai-infrastructure-professional/notes/05-performance-tuning.md) |
+| Model Deployment (9%) | Containerized pipelines, orchestration, efficient serving and real-time monitoring | "Integration with Triton Inference Server" in [tensorrt-llm.md](notes/tensorrt-llm.md); "Production RAG Deployment" in [production-rag.md](notes/production-rag.md); NIM in the [fact sheet](fact-sheet.md); [NCP-AIO model deployment](../ai-operations-professional/notes/02-model-deployment.md) |
+| Production Monitoring and Reliability (7%) | Dashboards, reliability metrics, logs, root cause analysis, retraining and versioning | "Continuous Evaluation in Production" in [evaluation-and-benchmarking.md](notes/evaluation-and-benchmarking.md); [LLMOps and Observability](../../../build/patterns/llmops-observability.md) |
+| Safety, Ethics, and Compliance (5%) | Auditing for bias and fairness, guardrails, and monitoring for ethical compliance | "Safety and Alignment Evaluation" in [evaluation-and-benchmarking.md](notes/evaluation-and-benchmarking.md); [Bias and Fairness Testing](../../../safety/governance/bias-and-fairness-testing.md); [Guardrails Architecture](../../../build/patterns/guardrails-architecture.md) |
 
 ## Key Study Areas
 
@@ -130,8 +118,7 @@ The NVIDIA Certified Professional - Generative AI & LLMs certification validates
 ## Exam Registration
 
 Register through:
-- **NVIDIA Certification Portal:** Online proctored exam via Pearson VUE
-- **Pearson VUE:** Testing center locations worldwide
+- **The exam page linked under [Exam Blueprint](#exam-blueprint).** The exam is taken online with a remote proctor, and you need a Certiverse account to access it
 
 ## Exam Day Preparation
 
