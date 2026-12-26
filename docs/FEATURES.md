@@ -39,8 +39,9 @@ Repo-only file: it is excluded from the published site (`exclude_docs` in [mkdoc
 
 - **Per-page titles and descriptions** ([scripts/site_hooks.py](../scripts/site_hooks.py)) - short "<Short name> Paper Summary (<year>)" titles, descriptions from the page's pitch or first prose paragraph, cert pages titled by exam code from `certs.json`.
 - **Link previews** - Open Graph and Twitter card tags with one shared social image (`assets/brand/social-preview-1280x640.png`), via [.github/site-overrides/main.html](../.github/site-overrides/main.html).
-- **Structured data** - schema.org BreadcrumbList on every page, WebSite on the home page, Article with `isBasedOn` the original paper on summaries; noindex on the authoring templates.
-- **robots.txt and sitemap** - robots.txt written at the domain root by `build_site_tree()`, pointing at the MkDocs sitemap.
+- **Structured data** - schema.org BreadcrumbList on every page, WebSite on the home page, Article with `dateModified` (and `isBasedOn` the original paper on summaries); noindex on the authoring templates.
+- **robots.txt and sitemap** - robots.txt written at the domain root by `build_site_tree()`, pointing at the MkDocs sitemap. Each sitemap `lastmod` is the day the page's source last changed in git, not the build day.
+- **Tagged product links** - links to gitGood.dev and noblerworks.com carry UTM tags naming the page they sit on (`utm_links()` in [scripts/site_hooks.py](../scripts/site_hooks.py)).
 - **IndexNow ping on deploy** ([scripts/notify_indexnow.py](../scripts/notify_indexnow.py)) - after Pages publishes, sends changed page URLs (or the whole sitemap when site-wide files change, or with `--all`) to IndexNow. A failed ping warns, never fails the deploy. Google Search Console sitemap submission is still Patrick's to do ([TODO.md](../TODO.md)).
 - **Analytics** - none. Planned, not built ([TODO.md](../TODO.md)).
 

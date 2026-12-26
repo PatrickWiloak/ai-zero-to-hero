@@ -4,6 +4,12 @@ Working task list for **ai-zero-to-hero**. Read this at the start of a work sess
 
 ---
 
+## Search metadata + link tags (2026-12-26)
+
+- [x] 2026-12-26 `safety/README.md` regenerated (CI red on main since 12-22). Sitemap `lastmod` + `dateModified` from git, 206 cert titles shortened (longest 156 -> 87), UTM tags on gitGood / Nobler Works links: all in `scripts/site_hooks.py`.
+- [ ] After merge + deploy: `curl -s https://ai.noblerworks.com/sitemap.xml | grep -o '<lastmod>[^<]*' | sort | uniq -c` shows many dates, not one.
+- [ ] Port the lastmod, `dateModified` and UTM parts to the cloud, data and security `site_hooks.py` (their Pages checkout also needs `fetch-depth: 0`).
+
 ## Old NVIDIA note URLs (2026-12-22)
 
 - [x] 2026-12-22 Google still showed 3 notes deleted in the 11-07 NCP-OUSD/NCP-AIN rewrites (404): `MOVED_PAGES` in `scripts/site_hooks.py` stubs them (meta refresh, noindex) to 05-data-modeling, 01-composition, 03-infiniband-networking#UFM.
