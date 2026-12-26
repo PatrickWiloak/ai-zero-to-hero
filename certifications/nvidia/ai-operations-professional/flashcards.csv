@@ -1,8 +1,8 @@
 Question,Answer,Tags
 How long is the NVIDIA Certified Professional - AI Operations (NCP-AIO) exam?,120 minutes,exam-logistics
-How many questions are on the NVIDIA Certified Professional - AI Operations (NCP-AIO) exam?,60-70 questions,exam-logistics
+How many questions are on the NVIDIA Certified Professional - AI Operations (NCP-AIO) exam?,30 multiple-choice plus 3 hands-on lab problems,exam-logistics
 What is the passing score for NVIDIA Certified Professional - AI Operations (NCP-AIO)?,Not officially published,exam-logistics
-What does the NVIDIA Certified Professional - AI Operations (NCP-AIO) exam cost?,$200 USD,exam-logistics
+What does the NVIDIA Certified Professional - AI Operations (NCP-AIO) exam cost?,$500 USD,exam-logistics
 How long is NVIDIA Certified Professional - AI Operations (NCP-AIO) valid for?,2 years,exam-logistics
 Model Repository (model deployment),Storage location for model artifacts and configs,"notes,model-deployment"
 Scheduler (model deployment),Manages request queuing and batching,"notes,model-deployment"

@@ -190,10 +190,11 @@ Add a line to Verification: "Two runs of the unchanged prompt show your flip rat
 
 ## Q-006: Re-map the NCA-AIIO guide to NVIDIA's three-area exam blueprint
 
-- status: approved
+- status: done
 - added: 2026-12-03
 - source: docs/content-gaps-2026-11-25.md, Wave 1 table row "NCA-AIIO" (guide teaches 5 domains; vendor page shows 3 areas)
 - allow: `certifications/nvidia/ai-infrastructure-operations-associate/README.md`, `certifications/nvidia/ai-infrastructure-operations-associate/fact-sheet.md`, `certifications/nvidia/ai-infrastructure-operations-associate/practice-plan.md`, `certifications/nvidia/ai-infrastructure-operations-associate/strategy.md`, `certifications/nvidia/ai-infrastructure-operations-associate/flashcards.csv`, `certifications/practice-questions/nvidia-ai-infrastructure-operations-associate.md`, `careers/certifications/ai-certifications-guide.md`
+- result: 2026-12-26 claude/confident-fermat-h9l6sc (PR #2) - built with the other six wrong-outline guides after re-reading the vendor page the same day, so the pages say "read 2026-12-26" and that done-when line was updated to match
 
 ### Spec
 
@@ -242,7 +243,7 @@ Say nothing about availability or retirement. Do not edit notes, scenarios or ge
 - `grep -qF 'Essential AI Knowledge' certifications/nvidia/ai-infrastructure-operations-associate/strategy.md`
 - `grep -qF '125 USD' certifications/nvidia/ai-infrastructure-operations-associate/fact-sheet.md`
 - `grep -qF '125 USD' certifications/nvidia/ai-infrastructure-operations-associate/flashcards.csv`
-- `grep -qF 'last-updated: 2026-12-03' certifications/nvidia/ai-infrastructure-operations-associate/fact-sheet.md`
+- `grep -qF 'last-updated: 2026-12-26' certifications/nvidia/ai-infrastructure-operations-associate/fact-sheet.md`
 - `python3 scripts/build_flashcards.py --check`
 - `python3 scripts/check_links.py`
 

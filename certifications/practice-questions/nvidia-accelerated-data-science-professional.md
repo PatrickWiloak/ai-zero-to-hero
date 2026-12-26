@@ -1,11 +1,11 @@
 ---
-last-updated: 2026-10-22
+last-updated: 2026-12-26
 difficulty: advanced
 ---
 
 # NVIDIA Certified Professional - Accelerated Data Science (NCP-ADS) - Practice Questions
 
-30 questions for NCP-ADS prep across the RAPIDS ecosystem: cuDF, cuML, cuGraph, GPU ETL with Spark and Dask, and performance work.
+30 questions for NCP-ADS prep across the RAPIDS ecosystem: cuDF, cuML, cuGraph, GPU ETL with Spark and Dask, and performance work. The set is not weighted to NVIDIA's current six-area blueprint: Data analysis 14%, Data manipulation and software literacy 19%, Data preparation 17%, GPU and cloud computing 16%, Machine learning 15% and MLOps 19%.
 
 > **Cert page:** [exams/nvidia/accelerated-data-science-professional/](../nvidia/accelerated-data-science-professional/README.md)
 

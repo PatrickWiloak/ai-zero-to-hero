@@ -1,5 +1,7 @@
 # NCP-AIO AI Operations Professional Study Strategy
 
+> **Exam blueprint:** NVIDIA weights the exam across four areas: Install and Deploy (31%), Administration (23%), Workload Management (23%) and Troubleshooting and Optimization (23%). The [README](README.md) maps each objective to study material. The phases and tips below are organised by topic, not by these areas. Practise on a real or cloud cluster: Slurm, Kubernetes and BCM tasks make up the lab, which is half the score, and this guide does not teach BCM.
+
 ## Study Approach
 
 ### Phase 1: Foundation (1-2 weeks)
@@ -65,10 +67,10 @@
 - Data drift causes gradual accuracy decline, not GPU issues
 
 ### Time Management
-- 120 minutes for 60-70 questions
-- ~1.7-2 minutes per question
+- 120 minutes for both sections: 30 multiple-choice questions and 3 hands-on lab problems
+- Each section is half the score, so protect time for the lab: for example 45 minutes for the questions and 75 for the lab
 - Flag specification-heavy questions for review
-- Reserve 15 minutes for flagged questions
+- Review flagged questions only after the lab problems are done
 
 ## Self-Assessment Questions
 - Can I configure Triton model repository and dynamic batching?

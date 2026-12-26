@@ -1,5 +1,5 @@
 ---
-last-updated: 2026-10-22
+last-updated: 2026-12-26
 ---
 
 # NVIDIA Accelerated Data Science Professional - Fact Sheet
@@ -14,17 +14,20 @@ last-updated: 2026-10-22
 **Validity:** 2 years
 **Difficulty:** Advanced
 
-## Exam Domains
+## Exam Blueprint
 
-| Domain | Weight | Key Focus |
-|--------|--------|-----------|
-| RAPIDS Framework Overview | 15% | Ecosystem, components, setup |
-| cuDF - GPU DataFrames | 25% | DataFrame ops, pandas compat, memory |
-| cuML - GPU Machine Learning | 25% | Algorithms, training, evaluation |
-| cuGraph - GPU Graph Analytics | 15% | Graph algorithms, construction |
-| GPU ETL and Spark Integration | 20% | ETL pipelines, Spark, Dask-cuDF |
+NVIDIA's six weighted areas, from the [official exam page](https://www.nvidia.com/en-us/learn/certification/accelerated-data-science-professional/) (read 2026-12-26). The topic sections below are organised by topic, not by these areas. The [README](README.md) maps each objective to study material.
 
-## Domain 1: RAPIDS Framework
+| Area | Weight |
+|------|-------:|
+| Data analysis | 14% |
+| Data manipulation and software literacy | 19% |
+| Data preparation | 17% |
+| GPU and cloud computing | 16% |
+| Machine learning | 15% |
+| MLOps | 19% |
+
+## RAPIDS Framework
 
 ### RAPIDS Ecosystem
 
@@ -54,7 +57,7 @@ conda install -c rapidsai -c conda-forge -c nvidia \
 docker run --gpus all nvcr.io/nvidia/rapidsai/base:24.02-cuda12.0-py3.10
 ```
 
-## Domain 2: cuDF - GPU DataFrames
+## cuDF - GPU DataFrames
 
 ### Core Operations
 
@@ -108,7 +111,7 @@ df['name_upper'] = df['name'].str.upper()
 
 **[📖 cuDF Documentation](https://docs.nvidia.com/cudf/latest/)** - API reference
 
-## Domain 3: cuML - GPU Machine Learning
+## cuML - GPU Machine Learning
 
 ### Supported Algorithms
 
@@ -170,7 +173,7 @@ accuracy = accuracy_score(y_test, predictions)
 
 **[📖 cuML Documentation](https://docs.nvidia.com/cuml/latest/)** - Algorithm reference
 
-## Domain 4: cuGraph - GPU Graph Analytics
+## cuGraph - GPU Graph Analytics
 
 ### Graph Construction
 ```python
@@ -201,7 +204,7 @@ G.from_cudf_edgelist(edges, source='src', destination='dst', edge_attr='weight')
 
 **[📖 cuGraph Documentation](https://docs.nvidia.com/cugraph/latest/)** - Graph algorithms
 
-## Domain 5: GPU ETL and Spark
+## GPU ETL and Spark
 
 ### Dask-cuDF
 

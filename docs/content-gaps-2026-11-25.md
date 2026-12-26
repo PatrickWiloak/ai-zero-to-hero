@@ -41,6 +41,9 @@ found no page for it; where pages cover part of it, the item names them and says
 
 ### Wave 1 - NVIDIA and Databricks guides teach the wrong blueprint (fix first)
 
+**Done 2026-12-26:** all eight are re-mapped to the vendor blueprint (NCA-GENL on 2026-12-07). The maps mark objectives
+with no page as "Not yet covered in this guide"; those are the next notes to write.
+
 Seven NVIDIA guides and the Databricks ML Professional guide list exam domains that do not exist on the
 vendor's exam page. The NVIDIA ones all use a templated "5 domains x 20%" (or similar) outline; the three
 NVIDIA guides rewritten on 2026-11-07 (NCP-AIN, NCP-OUSD, NCA-GENM) are the only ones that match. A

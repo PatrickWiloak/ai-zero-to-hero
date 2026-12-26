@@ -1,5 +1,5 @@
 ---
-last-updated: 2026-10-22
+last-updated: 2026-12-26
 ---
 
 # NVIDIA Agentic AI Professional - Fact Sheet
@@ -14,17 +14,24 @@ last-updated: 2026-10-22
 **Validity:** 2 years
 **Difficulty:** Advanced
 
-## Exam Domains
+## Exam Blueprint
 
-| Domain | Weight | Key Focus |
-|--------|--------|-----------|
-| Agentic AI Architectures | 20% | Agent patterns, memory, state management |
-| Tool Use and Function Calling | 20% | Function calling, APIs, tool orchestration |
-| Planning and Reasoning | 20% | CoT, task decomposition, self-reflection |
-| NVIDIA NIM and Infrastructure | 20% | NIM deployment, model selection, scaling |
-| Safety, Guardrails, and Production | 20% | NeMo Guardrails, monitoring, testing |
+NVIDIA's ten weighted areas, from the [official exam page](https://www.nvidia.com/en-us/learn/certification/agentic-ai-professional/) (read 2026-12-26). The topic sections below are organised by topic, not by these areas. The [README](README.md) maps each area to study material.
 
-## Domain 1: Agentic AI Architectures
+| Area | Weight |
+|------|-------:|
+| Agent Architecture and Design | 15% |
+| Agent Development | 15% |
+| Evaluation and Tuning | 13% |
+| Deployment and Scaling | 13% |
+| Cognition, Planning, and Memory | 10% |
+| Knowledge Integration and Data Handling | 10% |
+| NVIDIA Platform Implementation | 7% |
+| Run, Monitor, and Maintain | 7% |
+| Safety, Ethics, and Compliance | 5% |
+| Human-AI Interaction and Oversight | 5% |
+
+## Agentic AI Architectures
 
 ### Core Agent Patterns
 
@@ -99,7 +106,7 @@ last-updated: 2026-10-22
 - State persistence for long-running tasks
 - **[📖 LangChain Agent State](https://python.langchain.com/docs/concepts/agents/)** - Agent state management patterns
 
-## Domain 2: Tool Use and Function Calling
+## Tool Use and Function Calling
 
 ### Function Calling Fundamentals
 
@@ -166,7 +173,7 @@ last-updated: 2026-10-22
 - Test tools independently before agent integration
 - Version tools and maintain backward compatibility
 
-## Domain 3: Planning and Reasoning
+## Planning and Reasoning
 
 ### Reasoning Techniques
 
@@ -222,7 +229,7 @@ last-updated: 2026-10-22
 - Learn from mistakes across sessions (with memory)
 - Know when to stop iterating (convergence criteria)
 
-## Domain 4: NVIDIA NIM and Infrastructure
+## NVIDIA NIM and Infrastructure
 
 ### NVIDIA NIM for Agents
 
@@ -269,7 +276,7 @@ last-updated: 2026-10-22
 - Structured output with JSON mode
 - **[📖 NIM API Reference](https://docs.nvidia.com/nim/large-language-models/latest/reference/api-reference.html)** - Complete API documentation
 
-## Domain 5: Safety, Guardrails, and Production
+## Safety, Guardrails, and Production
 
 ### NeMo Guardrails
 

@@ -1,5 +1,5 @@
 ---
-last-updated: 2026-05-03
+last-updated: 2026-12-26
 ---
 
 # NVIDIA AI Infrastructure Professional - Fact Sheet
@@ -8,23 +8,25 @@ last-updated: 2026-05-03
 
 **Exam Code:** NCP-AII
 **Duration:** 120 minutes
-**Questions:** 60-70 questions
+**Questions:** 70-75 questions
 **Passing Score:** Not officially published
-**Cost:** $200 USD
+**Cost:** $400 USD
 **Validity:** 2 years
 **Difficulty:** Advanced
 
-## Exam Domains
+## Exam Blueprint
 
-| Domain | Weight | Key Focus |
-|--------|--------|-----------|
-| DGX Systems and GPU Hardware | 20% | DGX architecture, GPU specs, NVLink/NVSwitch |
-| GPU Cluster Design and Networking | 20% | Cluster topologies, InfiniBand, storage |
-| Kubernetes and GPU Orchestration | 20% | GPU Operator, MIG, container runtime |
-| Job Scheduling and Workload Management | 20% | Slurm, Base Command, multi-tenancy |
-| Performance Tuning and Optimization | 20% | Profiling, multi-GPU training, benchmarking |
+NVIDIA's five weighted areas, from the [official exam page](https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-professional/) (read 2026-12-26). The topic sections below are organised by topic, not by these areas. The [README](README.md) maps each objective to study material.
 
-## Domain 1: DGX Systems and GPU Hardware
+| Area | Weight |
+|------|-------:|
+| System and Server Bring-Up | 31% |
+| Physical Layer Management | 5% |
+| Control Plane Installation and Configuration | 19% |
+| Cluster Test and Verification | 33% |
+| Troubleshooting and Optimization | 12% |
+
+## DGX Systems and GPU Hardware
 
 ### DGX Platform Family
 
@@ -88,7 +90,7 @@ last-updated: 2026-05-03
 - Useful for inference workloads and multi-tenant environments
 - **[📖 MIG User Guide](https://docs.nvidia.com/datacenter/tesla/mig-user-guide/index.html)** - Configuration guide
 
-## Domain 2: GPU Cluster Design and Networking
+## GPU Cluster Design and Networking
 
 ### InfiniBand Networking
 
@@ -123,7 +125,7 @@ last-updated: 2026-05-03
 
 **[📖 NVIDIA Storage Solutions](https://docs.nvidia.com/dgx/)** - Storage architecture guides
 
-## Domain 3: Kubernetes and GPU Orchestration
+## Kubernetes and GPU Orchestration
 
 ### NVIDIA GPU Operator
 
@@ -152,7 +154,7 @@ last-updated: 2026-05-03
 
 **[📖 Container Toolkit Docs](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/index.html)**
 
-## Domain 4: Job Scheduling and Workload Management
+## Job Scheduling and Workload Management
 
 ### Slurm for GPU Clusters
 
@@ -178,7 +180,7 @@ last-updated: 2026-05-03
 - Dataset management and job profiling
 - **[📖 Base Command Documentation](https://docs.nvidia.com/base-command-manager/)** - Management platform
 
-## Domain 5: Performance Tuning and Optimization
+## Performance Tuning and Optimization
 
 ### GPU Monitoring with DCGM
 

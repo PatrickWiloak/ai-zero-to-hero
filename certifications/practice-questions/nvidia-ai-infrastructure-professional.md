@@ -1,11 +1,11 @@
 ---
-last-updated: 2026-10-22
+last-updated: 2026-12-26
 difficulty: advanced
 ---
 
 # NVIDIA Certified Professional - AI Infrastructure (NCP-AII) - Practice Questions
 
-30 questions for NCP-AII prep, evenly weighted across DGX and GPU hardware, cluster design and networking, Kubernetes and GPU orchestration, job scheduling, and performance tuning (20% each).
+30 questions for NCP-AII prep, spread evenly over DGX and GPU hardware, cluster design and networking, Kubernetes and GPU orchestration, job scheduling, and performance tuning. The set is not weighted to NVIDIA's current five-area blueprint: System and Server Bring-Up 31%, Physical Layer Management 5%, Control Plane Installation and Configuration 19%, Cluster Test and Verification 33% and Troubleshooting and Optimization 12%.
 
 > **Cert page:** [exams/nvidia/ai-infrastructure-professional/](../nvidia/ai-infrastructure-professional/README.md)
 

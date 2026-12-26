@@ -2,57 +2,93 @@
 
 ## Exam Overview
 
-The NVIDIA Certified Professional - AI Infrastructure certification validates expertise in designing, deploying, and managing GPU-accelerated infrastructure for AI workloads. This certification covers NVIDIA DGX systems, GPU clusters, Kubernetes GPU management, job scheduling, and performance tuning for enterprise AI environments.
+The NVIDIA Certified Professional - AI Infrastructure certification validates the ability to deploy, configure and validate NVIDIA AI infrastructure: bringing up servers, managing the physical layer, installing the control plane, testing the cluster, and troubleshooting it.
 
-**Exam Code:** NCP-AII
-**Exam Duration:** 120 minutes
-**Number of Questions:** 60-70 questions
-**Exam Format:** Multiple choice
-**Cost:** $200 USD
-**Validity:** 2 years
-**Prerequisites:** Recommended experience with data center infrastructure and GPU computing
+- **Exam Code:** NCP-AII
+- **Exam Duration:** 120 minutes
+- **Number of Questions:** 70-75 questions
+- **Exam Format:** Multiple choice
+- **Cost:** $400 USD
+- **Validity:** 2 years
+- **Prerequisites:** 2-3 years of hands-on experience deploying, configuring, and validating GPU-based servers and AI clusters (recommended)
 
-## Exam Domains
+## Exam Blueprint
 
-### Domain 1: DGX Systems and GPU Hardware (20%)
-- NVIDIA DGX platform architecture and configurations
-- GPU hardware specifications (A100, H100, H200, B200)
-- NVLink and NVSwitch interconnects
-- DGX OS and Base Command
-- Hardware monitoring and diagnostics
-- Storage architecture for AI workloads
+From NVIDIA's [official exam page](https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-professional/) (read 2026-12-26). Five areas, in NVIDIA's order. The page does not show a passing score.
 
-### Domain 2: GPU Cluster Design and Networking (20%)
-- Multi-node GPU cluster architectures
-- InfiniBand and high-speed networking for AI
-- Network topologies for GPU clusters
-- Storage solutions (parallel file systems, NFS, object storage)
-- Cluster sizing and capacity planning
-- Data center considerations (power, cooling)
+| # | Area | Weight |
+|---|------|-------:|
+| 1 | System and Server Bring-Up | 31% |
+| 2 | Physical Layer Management | 5% |
+| 3 | Control Plane Installation and Configuration | 19% |
+| 4 | Cluster Test and Verification | 33% |
+| 5 | Troubleshooting and Optimization | 12% |
 
-### Domain 3: Kubernetes and GPU Orchestration (20%)
-- NVIDIA GPU Operator for Kubernetes
-- GPU scheduling and resource management
-- Multi-Instance GPU (MIG) configuration
-- Container runtime for GPUs (NVIDIA Container Toolkit)
-- GPU monitoring in Kubernetes environments
-- Node feature discovery and labeling
+The exam is about bringing up, installing, testing and fixing physical NVIDIA systems. This guide's five notes cover DGX hardware, cluster design, Kubernetes, Slurm and tuning, which is useful background but not the bulk of the blueprint. Many hands-on objectives have no page here yet and are marked so; for those, work from NVIDIA's DGX, Base Command Manager (BCM) and HGX documentation.
 
-### Domain 4: Job Scheduling and Workload Management (20%)
-- Slurm and job scheduling for GPU clusters
-- NVIDIA Base Command Manager
-- Multi-tenant GPU sharing
-- Priority and preemption policies
-- Resource quotas and fair-share scheduling
-- Job profiling and optimization
+### 1. System and Server Bring-Up (31%)
 
-### Domain 5: Performance Tuning and Optimization (20%)
-- GPU utilization monitoring and profiling
-- Memory optimization for training workloads
-- Multi-GPU training strategies (data parallel, model parallel)
-- Network bandwidth optimization
-- Storage I/O tuning for data pipelines
-- Benchmarking and baseline establishment
+| Objective | Where to study it |
+|-----------|-------------------|
+| Describe the sequence of events for deployment and validation. | Not yet covered in this guide |
+| Describe network topologies for AI factories. | "Network Topologies" in [02-gpu-clusters.md](notes/02-gpu-clusters.md); "Rail-optimized topologies" in [NCP-AIN data center design](../ai-networking-professional/notes/01-ai-data-center-design.md) |
+| Perform initial configuration of BMC, OOB, and TPM. | What the out-of-band network is for, in [NCP-AIN data center design](../ai-networking-professional/notes/01-ai-data-center-design.md). The configuration steps are not yet covered in this guide |
+| Perform firmware upgrades (including on NVIDIA HGX systems) and fault detection. | "Firmware Updates" in [NCP-AIO fleet management](../ai-operations-professional/notes/04-fleet-management.md) (planning, not HGX steps); fault detection with DCGM in [05-performance-tuning.md](notes/05-performance-tuning.md) |
+| Validate power and cooling parameters. | "Power" and "Cooling" in [02-gpu-clusters.md](notes/02-gpu-clusters.md) (concepts only) |
+| Install GPU-based servers (SMI). | `nvidia-smi` in [05-performance-tuning.md](notes/05-performance-tuning.md). Server installation is not yet covered in this guide |
+| Validate installed hardware. | DCGM and `nvidia-smi` in [05-performance-tuning.md](notes/05-performance-tuning.md); "Diagnostic Levels" in [NCA-AIIO GPU fundamentals](../ai-infrastructure-operations-associate/notes/01-gpu-fundamentals.md) |
+| Describe and validate cable types and transceivers. | Not yet covered in this guide |
+| Install physical GPUs. | Not yet covered in this guide |
+| Validate hardware operation for workloads. | "Benchmarking" in [05-performance-tuning.md](notes/05-performance-tuning.md) |
+| Configure initial parameters for third-party storage. | "Storage Architecture" in [02-gpu-clusters.md](notes/02-gpu-clusters.md) (choosing storage, not configuring it) |
+
+### 2. Physical Layer Management (5%)
+
+| Objective | Where to study it |
+|-----------|-------------------|
+| Configure and manage a BlueField network platform. | What the BlueField-3 DPU does, in [NCP-AIN data center design](../ai-networking-professional/notes/01-ai-data-center-design.md); installing DOCA in [NCP-AIN Spectrum networking](../ai-networking-professional/notes/02-spectrum-networking.md). Managing BlueField is not yet covered in this guide |
+| Configure MIG (AI and HPC). | "Multi-Instance GPU (MIG)" in [01-dgx-systems.md](notes/01-dgx-systems.md); "MIG-Backed Scheduling" in [03-kubernetes-gpu-operator.md](notes/03-kubernetes-gpu-operator.md) |
+
+### 3. Control Plane Installation and Configuration (19%)
+
+| Objective | Where to study it |
+|-----------|-------------------|
+| Install BCM, configure, and verify HA. | "Base Command Manager" in [01-dgx-systems.md](notes/01-dgx-systems.md) lists features only. Installation and high availability are not yet covered in this guide |
+| Install the OS. | "DGX OS" in [01-dgx-systems.md](notes/01-dgx-systems.md) says what it contains. Installation is not yet covered in this guide |
+| Install the cluster (configure category, configure interfaces, install Slurm/Enroot/Pyxis). | Using and configuring Slurm in [04-job-scheduling.md](notes/04-job-scheduling.md). BCM categories, Enroot and Pyxis are not yet covered in this guide |
+| Install/update/remove NVIDIA GPU and DOCA drivers. | "Driver Management" in [03-kubernetes-gpu-operator.md](notes/03-kubernetes-gpu-operator.md); "NVIDIA Driver Management" in [NCP-AIO fleet management](../ai-operations-professional/notes/04-fleet-management.md); "Install NVIDIA DOCA" in [NCP-AIN Spectrum networking](../ai-networking-professional/notes/02-spectrum-networking.md) |
+| Install the NVIDIA Container Toolkit. | "NVIDIA Container Toolkit" in [NCA-AIIO container management](../ai-infrastructure-operations-associate/notes/02-container-management.md) |
+| Demonstrate how to use NVIDIA GPUs with Docker. | "Docker with GPU" in [NCA-AIIO container management](../ai-infrastructure-operations-associate/notes/02-container-management.md) |
+| Install the NGC CLI on hosts. | What NGC is, in [NCA-AIIO container management](../ai-infrastructure-operations-associate/notes/02-container-management.md). Installing the CLI is not yet covered in this guide |
+
+### 4. Cluster Test and Verification (33%)
+
+| Objective | Where to study it |
+|-----------|-------------------|
+| Perform a single-node stress test. | DCGM diagnostic levels in [NCA-AIIO GPU fundamentals](../ai-infrastructure-operations-associate/notes/01-gpu-fundamentals.md) |
+| Execute HPL (High-Performance Linpack). | Not yet covered in this guide |
+| Perform single-node NCCL (including verifying NVLink Switch). | "NCCL Tuning" and `nccl-tests` in [05-performance-tuning.md](notes/05-performance-tuning.md); NVLink and NVSwitch in [01-dgx-systems.md](notes/01-dgx-systems.md). Verifying NVLink Switch is not yet covered in this guide |
+| Validate cables by verifying signal quality. | Per-port link information with `iblinkinfo` in [NCP-AIN troubleshooting tools](../ai-networking-professional/notes/05-troubleshooting-tools.md). Signal quality itself is not yet covered in this guide |
+| Confirm cabling is correct. | Fabric discovery with `ibnodes` and `iblinkinfo` in [NCP-AIN troubleshooting tools](../ai-networking-professional/notes/05-troubleshooting-tools.md) |
+| Confirm FW/SW on switches. | Not yet covered in this guide |
+| Confirm FW/SW on BlueField-3. | Not yet covered in this guide |
+| Confirm FW on transceivers. | Not yet covered in this guide |
+| Run ClusterKit to perform a multifaceted node assessment. | Not yet covered in this guide |
+| Run NCCL to verify E/W fabric bandwidth. | `nccl-tests` and "Network Diagnostics" in [05-performance-tuning.md](notes/05-performance-tuning.md) |
+| Perform NCCL burn-in. | Not yet covered in this guide |
+| Perform HPL burn-in. | Not yet covered in this guide |
+| Perform NeMo burn-in. | Not yet covered in this guide |
+| Test storage. | FIO and IOR are named under "Benchmarking" in [05-performance-tuning.md](notes/05-performance-tuning.md). Running them is not yet covered in this guide |
+
+### 5. Troubleshooting and Optimization (12%)
+
+| Objective | Where to study it |
+|-----------|-------------------|
+| Identify and troubleshoot hardware faults (e.g., GPU/fan/network card). | "GPU Failure Modes" in [NCP-AIO incident response](../ai-operations-professional/notes/05-incident-response.md); [NCA-AIIO troubleshooting](../ai-infrastructure-operations-associate/notes/04-troubleshooting.md) |
+| Identify faulty cards/GPUs/power supplies. | "Key Xid Error Codes" in [NCP-AIO incident response](../ai-operations-professional/notes/05-incident-response.md). Cards and power supplies are not yet covered in this guide |
+| Replace faulty cards/GPUs/power supplies. | Not yet covered in this guide |
+| Execute performance optimization for AMD and Intel servers. | Not yet covered in this guide |
+| Storage optimization. | "Storage I/O Tuning" in [05-performance-tuning.md](notes/05-performance-tuning.md) |
 
 ## Key Study Areas
 
@@ -101,8 +137,8 @@ The NVIDIA Certified Professional - AI Infrastructure certification validates ex
 
 1. **Hands-On Practice:** Work with GPU Operator, DCGM, and MIG if possible
 2. **DGX Architecture:** Understand the full DGX hardware stack deeply
-3. **Networking:** InfiniBand and NVLink are heavily tested
-4. **Kubernetes Focus:** GPU Operator and scheduling are key exam areas
+3. **Testing:** Practise NCCL, HPL and burn-in tests; Cluster Test and Verification is the largest area (33%)
+4. **Bring-Up:** Learn the server install and validation sequence; System and Server Bring-Up is 31% of the exam
 5. **Performance Profiling:** Know DCGM metrics and Nsight tools
 6. **Scale Thinking:** Always consider multi-node, multi-GPU scenarios
 7. **Documentation:** Study NVIDIA docs thoroughly
@@ -119,8 +155,7 @@ The NVIDIA Certified Professional - AI Infrastructure certification validates ex
 ## Exam Registration
 
 Register through:
-- **NVIDIA Certification Portal:** Online proctored exam via Pearson VUE
-- **Pearson VUE:** Testing center locations worldwide
+- **The exam page linked under [Exam Blueprint](#exam-blueprint).** The exam is taken online with a remote proctor, and you need a Certiverse account to access it
 
 ## Career Benefits
 

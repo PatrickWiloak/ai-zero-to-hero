@@ -1,5 +1,7 @@
 # NCP-AAI Agentic AI Professional Study Strategy
 
+> **Exam blueprint:** NVIDIA weights the exam across ten areas: Agent Architecture and Design (15%), Agent Development (15%), Evaluation and Tuning (13%), Deployment and Scaling (13%), Cognition, Planning, and Memory (10%), Knowledge Integration and Data Handling (10%), NVIDIA Platform Implementation (7%), Run, Monitor, and Maintain (7%), Safety, Ethics, and Compliance (5%) and Human-AI Interaction and Oversight (5%). The [README](README.md) maps each area to study material. The phases and tips below are organised by topic, not by these areas. No single area dominates, so cover all ten; evaluation, deployment and data handling need the linked pages because the five notes say little about them.
+
 ## Study Approach
 
 ### Phase 1: Foundation (1-2 weeks)

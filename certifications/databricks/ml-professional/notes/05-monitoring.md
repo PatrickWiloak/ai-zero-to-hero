@@ -2,7 +2,7 @@
 
 ## Overview
 
-This section covers model and data monitoring, representing 10% of the exam. You need to understand drift detection, performance monitoring, Lakehouse Monitoring, and retraining triggers.
+This section covers model and data monitoring. In the current exam guide it falls mostly under ML Ops. You need to understand drift detection, performance monitoring, Lakehouse Monitoring, and retraining triggers.
 
 **[📖 Lakehouse Monitoring](https://docs.databricks.com/en/lakehouse-monitoring/index.html)** - Data and model monitoring
 **[📖 Inference Tables](https://docs.databricks.com/en/machine-learning/model-serving/inference-tables.html)** - Prediction logging

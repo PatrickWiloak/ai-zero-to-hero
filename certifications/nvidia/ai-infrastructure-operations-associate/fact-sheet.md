@@ -1,5 +1,5 @@
 ---
-last-updated: 2026-05-03
+last-updated: 2026-12-26
 ---
 
 # NVIDIA AI Infrastructure Operations Associate - Fact Sheet
@@ -8,23 +8,23 @@ last-updated: 2026-05-03
 
 **Exam Code:** NCA-AIIO
 **Duration:** 60 minutes
-**Questions:** 50-60 questions
+**Questions:** 50 questions
 **Passing Score:** Not officially published
-**Cost:** $135 USD
+**Cost:** $125 USD
 **Validity:** 2 years
 **Difficulty:** Associate (foundational)
 
-## Exam Domains
+## Exam Blueprint
 
-| Domain | Weight | Key Focus |
-|--------|--------|-----------|
-| GPU Fundamentals and Monitoring | 25% | nvidia-smi, DCGM, GPU metrics |
-| Container and Runtime Management | 25% | Container Toolkit, Docker, NGC |
-| Kubernetes GPU Operations | 20% | GPU Operator, scheduling, MIG |
-| Infrastructure Management | 15% | Drivers, CUDA, storage, networking |
-| Troubleshooting and Maintenance | 15% | Error diagnosis, logs, escalation |
+NVIDIA's three weighted areas, from the [official exam page](https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/) (read 2026-12-26). The topic sections below are organised by topic, not by these areas. The [README](README.md) maps each objective to study material.
 
-## Domain 1: GPU Fundamentals and Monitoring
+| Area | Weight |
+|------|-------:|
+| Essential AI Knowledge | 38% |
+| AI Infrastructure | 40% |
+| AI Operations | 22% |
+
+## GPU Fundamentals and Monitoring
 
 ### nvidia-smi Commands
 
@@ -85,7 +85,7 @@ dcgmi group -a mygroup 0,1
 - Aggregate counts: lifetime total
 - Page retirement: bad memory pages taken offline
 
-## Domain 2: Container and Runtime Management
+## Container and Runtime Management
 
 ### NVIDIA Container Toolkit
 
@@ -142,7 +142,7 @@ docker login nvcr.io
 docker pull nvcr.io/nvidia/pytorch:24.01-py3
 ```
 
-## Domain 3: Kubernetes GPU Operations
+## Kubernetes GPU Operations
 
 ### GPU Operator
 
@@ -185,7 +185,7 @@ spec:
 - Managed by GPU Operator's MIG Manager
 - Request MIG slices: `nvidia.com/mig-1g.10gb: 1`
 
-## Domain 4: Infrastructure Management
+## Infrastructure Management
 
 ### GPU Driver Management
 
@@ -216,7 +216,7 @@ nvcc --version
 - Adequate power and cooling
 - GPU driver matching CUDA requirements
 
-## Domain 5: Troubleshooting
+## Troubleshooting
 
 ### Common Issues
 

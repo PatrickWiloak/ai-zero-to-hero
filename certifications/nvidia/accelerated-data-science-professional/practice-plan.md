@@ -1,5 +1,7 @@
 # NCP-ADS Accelerated Data Science Professional Study Plan
 
+> **Exam blueprint:** NVIDIA weights the exam across six areas: Data analysis (14%), Data manipulation and software literacy (19%), Data preparation (17%), GPU and cloud computing (16%), Machine learning (15%) and MLOps (19%). The [README](README.md) maps each objective to study material. The weekly schedule below is organised by topic, not by these areas. MLOps and Data manipulation and software literacy are the two largest areas (19% each). The library notes cover little of MLOps, so use the links in that map.
+
 ## 8-Week Intensive Study Schedule
 
 ### Phase 1: Foundation (Weeks 1-2)

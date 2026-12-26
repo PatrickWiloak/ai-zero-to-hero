@@ -112,6 +112,9 @@ Read-only fleet audit (9 agents, nothing changed). Each line: effort S (<half da
 
 - [x] 2026-11-10 Freshness workflow on main; dispatched run 42795046085 green: 137 pages, 7 over 120 days (all `last-updated: 2026-05-03`, 191 d), 21 undated READMEs, none near the 365-day fail.
 - [ ] 2026-12-15 Re-verify the 7 fact-sheets (AIF-C01, MLS-C01, AIP-C01, Azure GenAI, Databricks ML Pro, NVIDIA x2) (2026-05-03) on vendor pages, bump `last-updated` (365-d fail: 2027-05-03); date or exempt the 21 undated READMEs. `python3 scripts/check_freshness.py --days 120`.
+- [x] 2026-12-26 Seven guides re-mapped to the vendor blueprint (weights, logistics, objective-to-page map): NCA-AIIO, NCP-AII, NCP-AIO, NCP-AAI, NCP-GENL, NCP-ADS, Databricks ML Professional. Three of the 7 fact-sheets above (Databricks ML Pro, NCA-AIIO, NCP-AII) are re-verified with it; AIF-C01, MLS-C01, AIP-C01 and Azure GenAI remain.
+- [ ] Write the notes those maps mark "Not yet covered in this guide", largest first: NCP-AII cluster tests (HPL, ClusterKit, burn-in, firmware checks), NCP-AIO (BCM, Run:ai, Fleet Command, DOCA on DPU), Databricks ML Pro (Ray, pandas Function APIs, unit and integration tests, on-demand and streaming features), NCP-ADS (time-series anomalies, CRISP-DM, benchmarking, synthetic data).
+- [ ] Map NCP-AAI, NCP-GENL and NCP-ADS to the objectives in NVIDIA's study guide PDFs (linked on each exam page; not read 2026-12-26, the host was blocked).
 
 ### 🟠 Discoverability (added 2026-08-31)
 

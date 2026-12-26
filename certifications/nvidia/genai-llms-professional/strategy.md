@@ -1,5 +1,7 @@
 # NCP-GENL Study Strategy
 
+> **Exam blueprint:** NVIDIA weights the exam across ten areas: LLM Architecture (6%), Prompt Engineering (13%), Data Preparation (9%), Model Optimization (17%), Fine-Tuning (13%), Evaluation (7%), GPU Acceleration and Optimization (14%), Model Deployment (9%), Production Monitoring and Reliability (7%) and Safety, Ethics, and Compliance (5%). The [README](README.md) maps each area to study material. The phases and tips below are organised by topic, not by these areas. Model Optimization (17%) and GPU Acceleration and Optimization (14%) are the largest areas; Prompt Engineering (13%) has no note of its own here, so use the linked pages.
+
 ## Study Approach
 
 ### Phase 1: Foundation (2-3 weeks)

@@ -1,5 +1,7 @@
 # NCA-AIIO AI Infrastructure Operations Associate Study Plan
 
+> **Exam blueprint:** NVIDIA weights the exam across three areas: Essential AI Knowledge (38%), AI Infrastructure (40%) and AI Operations (22%). The [README](README.md) maps each objective to study material. The weekly schedule below is organised by topic, not by these areas. Give most of your time to Essential AI Knowledge and AI Infrastructure, which are 78% of the exam, using the links in that map.
+
 ## 6-Week Study Schedule
 
 ### Week 1: GPU Fundamentals and Monitoring
