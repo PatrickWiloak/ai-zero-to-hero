@@ -42,7 +42,7 @@ NVIDIA's four weighted areas, from the [official exam page](https://www.nvidia.c
 - Kubeflow Pipelines for Kubernetes-native ML workflows
 - Apache Airflow for general-purpose DAG orchestration
 - MLflow for experiment tracking and model registry
-- NVIDIA Base Command for GPU-optimized job management
+- NVIDIA Base Command Manager for provisioning clusters and installing Slurm or Kubernetes
 
 ### Model Versioning and Registry
 
@@ -150,9 +150,10 @@ model_repository/
 - **NVLink** - Link errors and degradation
 
 **Diagnostic Levels:**
-- Level 1: Quick health check (~15 seconds)
-- Level 2: Medium diagnostic (~2 minutes)
-- Level 3: Comprehensive stress test (~15 minutes)
+- Level 1: Software checks only (seconds)
+- Level 2: Adds PCIe and memory tests (under 10.5 minutes on 8 Hopper GPUs)
+- Level 3: Adds stress, power and NCCL tests (under 35 minutes)
+- Level 4: Adds long memory and power pulse tests (under 2.25 hours)
 
 ### Key Metrics
 
@@ -248,8 +249,8 @@ model_repository/
 ## Exam Tips
 
 ### Key Concepts to Master
-1. MLOps pipeline components and automation
-2. Triton Inference Server configuration and deployment
+1. Base Command Manager: provisioning, images, categories and high availability
+2. Run:ai, Slurm and Kubernetes administration
 3. DCGM health monitoring, diagnostics, and metrics
 4. Fleet management and driver lifecycle
 5. GPU failure modes and Xid error codes

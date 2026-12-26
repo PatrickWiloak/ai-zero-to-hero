@@ -50,7 +50,7 @@
 - InfiniBand switches (leaf and spine)
 - Storage system (parallel file system)
 - Management network
-- Base Command Manager for orchestration
+- Base Command Manager for provisioning and cluster management
 
 **[📖 DGX SuperPOD Reference](https://docs.nvidia.com/dgx-superpod/)** - Architecture guide
 
@@ -60,7 +60,7 @@
 - Available on major cloud providers (AWS, Azure, GCP, Oracle)
 - NVIDIA-managed software stack
 - Multi-node training with dedicated interconnect
-- Base Command Manager for job management
+- NVIDIA software for job management
 - Pay-per-use consumption model
 - Same software stack as on-premises DGX
 
@@ -178,12 +178,12 @@
 - System monitoring tools
 
 ### Base Command Manager
-- Job scheduling and management
-- Multi-cluster orchestration
-- Dataset management
-- Job profiling and monitoring
-- User and team management
-- Container registry integration
+- Installs the operating system on every node over the network
+- Keeps nodes the same through software images and categories
+- Sets up Slurm or Kubernetes, and high availability for the head node
+- Monitors health, and controls power through each server's BMC
+
+Dataset management and a job submission portal were features of a different product, Base Command Platform. See [Base Command Manager](../../ai-operations-professional/notes/06-base-command-manager.md) for installation and administration.
 
 **[📖 Base Command Documentation](https://docs.nvidia.com/base-command-manager/)** - Management platform
 

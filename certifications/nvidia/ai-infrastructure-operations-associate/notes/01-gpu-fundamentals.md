@@ -122,9 +122,9 @@ dcgmi group -a training-gpus 0,1,2,3
 - **NVLink** (n) - Link errors
 
 ### Diagnostic Levels
-- **Level 1 (Quick)**: ~15 seconds, basic checks
-- **Level 2 (Medium)**: ~2 minutes, hardware short test
-- **Level 3 (Long)**: ~15 minutes, comprehensive stress test
+- **Level 1 (Quick)**: seconds, software checks only
+- **Level 2 (Medium)**: up to about 10 minutes on 8 GPUs, adds PCIe and memory tests
+- **Level 3 (Long)**: up to about 35 minutes on 8 GPUs, adds stress, power and NCCL tests
 
 ## GPU Health Indicators
 

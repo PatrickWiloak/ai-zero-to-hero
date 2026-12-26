@@ -52,7 +52,7 @@ NVIDIA's five weighted areas, from the [official exam page](https://www.nvidia.c
 **DGX Cloud:**
 - Cloud-hosted DGX infrastructure
 - Available on AWS, Azure, GCP, Oracle Cloud
-- NVIDIA Base Command Manager for job management
+- NVIDIA Base Command Manager for provisioning and managing the cluster
 - Multi-node training with high-speed interconnect
 - Pay-per-use consumption model
 
@@ -173,12 +173,13 @@ NVIDIA's five weighted areas, from the [official exam page](https://www.nvidia.c
 
 ### NVIDIA Base Command Manager
 
-- Enterprise job management for DGX clusters
-- Web-based UI for job submission and monitoring
-- Multi-cluster management
-- Integration with container registries
-- Dataset management and job profiling
-- **[📖 Base Command Documentation](https://docs.nvidia.com/base-command-manager/)** - Management platform
+- Provisions nodes over the network from software images
+- Groups nodes into categories that share an image, disk layout and roles
+- Installs Slurm (`cm-wlm-setup`) or Kubernetes (`cm-kubernetes-setup`)
+- Managed with `cmsh` or the Base View web interface
+- Supports a second head node for high availability (`cmha`)
+- Not a job scheduler itself
+- **[📖 Base Command Manager documentation](https://docs.nvidia.com/base-command-manager/)** - Management platform
 
 ## Performance Tuning and Optimization
 

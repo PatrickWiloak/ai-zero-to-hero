@@ -1,6 +1,6 @@
 # Job Scheduling and Workload Management
 
-**[📖 Base Command Documentation](https://docs.nvidia.com/base-command-manager/)** - NVIDIA enterprise job management
+**[📖 Base Command Manager documentation](https://docs.nvidia.com/base-command-manager/)** - NVIDIA's cluster provisioning and management software
 
 ## Slurm for GPU Clusters
 
@@ -126,30 +126,9 @@ sacctmgr add qos low priority=100 maxwall=24:00:00 maxtres=gpu=8
 
 ## NVIDIA Base Command Manager
 
-### Features
-- Web-based job management interface
-- Multi-cluster management from single pane
-- Container-native job submission
-- Dataset management and versioning
-- Job profiling with GPU metrics
-- Role-based access control (RBAC)
-- Integration with NGC container registry
+Base Command Manager (BCM) is not a job scheduler. It provisions and manages the cluster, and installs the scheduler for you. `cm-wlm-setup` sets up Slurm, with Enroot and Pyxis for containers, and `cm-kubernetes-setup` sets up Kubernetes. Users then submit jobs to Slurm or Kubernetes as usual.
 
-### Job Lifecycle
-1. **Submit** - User submits job with resource requirements
-2. **Queue** - Job waits for resources
-3. **Schedule** - Scheduler allocates resources
-4. **Run** - Job executes on allocated GPUs
-5. **Monitor** - Track progress and resource utilization
-6. **Complete** - Job finishes, resources released
-7. **Report** - Usage accounting and profiling data
-
-### Dataset Management
-- Register datasets with metadata
-- Mount datasets into job containers
-- Version tracking for reproducibility
-- Access control per team/user
-- Caching on local NVMe for performance
+See [Base Command Manager](../../ai-operations-professional/notes/06-base-command-manager.md) for categories, images, high availability and running containers with Pyxis.
 
 ## Job Profiling and Optimization
 
@@ -181,5 +160,5 @@ sacctmgr add qos low priority=100 maxwall=24:00:00 maxtres=gpu=8
 - Partition design for multi-tenant environments
 - Fair-share scheduling and QOS configuration
 - Preemption policies and their trade-offs
-- Base Command Manager features and job lifecycle
+- What Base Command Manager does, and how it installs Slurm
 - Job profiling and optimization patterns

@@ -43,14 +43,7 @@
 - Integration with cloud services
 - Custom operators for GPU workloads
 
-**NVIDIA Base Command:**
-- Purpose-built for GPU workload management
-- Integrated job scheduling and monitoring
-- Container-native job submission
-- Dataset management
-- GPU performance profiling
-
-**[📖 Base Command Documentation](https://docs.nvidia.com/base-command-manager/)** - Job management
+**NVIDIA Base Command Manager** is not a pipeline tool. It builds and manages the cluster that pipelines run on. See [Base Command Manager](06-base-command-manager.md).
 
 ## Model Versioning and Registry
 

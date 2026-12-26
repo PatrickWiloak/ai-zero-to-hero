@@ -1,6 +1,6 @@
 # NCP-AII AI Infrastructure Professional Study Plan
 
-> **Exam blueprint:** NVIDIA weights the exam across five areas: System and Server Bring-Up (31%), Physical Layer Management (5%), Control Plane Installation and Configuration (19%), Cluster Test and Verification (33%) and Troubleshooting and Optimization (12%). The [README](README.md) maps each objective to study material. The weekly schedule below is organised by topic, not by these areas. System and Server Bring-Up and Cluster Test and Verification are 64% of the exam and this guide covers them thinly, so plan time in NVIDIA's own documentation for them.
+> **Exam blueprint:** NVIDIA weights the exam across five areas: System and Server Bring-Up (31%), Physical Layer Management (5%), Control Plane Installation and Configuration (19%), Cluster Test and Verification (33%) and Troubleshooting and Optimization (12%). The [README](README.md) maps each objective to study material. The weekly schedule below is organised by topic, not by these areas. System and Server Bring-Up and Cluster Test and Verification are 64% of the exam so start with [server bring-up](notes/06-server-bring-up.md) and [cluster testing](notes/07-cluster-testing.md).
 
 ## 8-Week Intensive Study Schedule
 
@@ -93,10 +93,10 @@
 - [ ] Implement preemption policies
 
 #### Day 5-7: Base Command Manager
-- [ ] Study Base Command Manager features
-- [ ] Learn job lifecycle and monitoring
-- [ ] Understand dataset management
-- [ ] Practice job profiling and optimization
+- [ ] Read [Base Command Manager](../ai-operations-professional/notes/06-base-command-manager.md)
+- [ ] Write out how a bare node becomes a working one
+- [ ] Explain categories, software images and install modes
+- [ ] Explain quorum and STONITH, and the manual failover command
 - [ ] **Reference:** [Base Command Docs](https://docs.nvidia.com/base-command-manager/)
 
 ### Week 5: Performance Tuning
@@ -123,7 +123,11 @@
 
 ### Phase 3: Review and Exam Prep (Weeks 6-8)
 
-#### Week 6: Integration and Practice
+#### Week 6: Bring-Up, Testing and Practice
+- [ ] Study [06-server-bring-up.md](notes/06-server-bring-up.md) and [07-cluster-testing.md](notes/07-cluster-testing.md)
+- [ ] Put the deployment sequence in order from memory
+- [ ] Size N and choose P x Q for HPL on two different systems
+- [ ] **Lab:** Run `nccl-tests` and `fio` on any GPU machine you can reach
 
 #### Day 1-3: End-to-End Scenarios
 - [ ] Design a GPU cluster for a given workload

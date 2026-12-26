@@ -1,6 +1,6 @@
 # NCP-AII AI Infrastructure Professional Study Strategy
 
-> **Exam blueprint:** NVIDIA weights the exam across five areas: System and Server Bring-Up (31%), Physical Layer Management (5%), Control Plane Installation and Configuration (19%), Cluster Test and Verification (33%) and Troubleshooting and Optimization (12%). The [README](README.md) maps each objective to study material. The phases and tips below are organised by topic, not by these areas. System and Server Bring-Up and Cluster Test and Verification are 64% of the exam and this guide covers them thinly, so plan time in NVIDIA's own documentation for them.
+> **Exam blueprint:** NVIDIA weights the exam across five areas: System and Server Bring-Up (31%), Physical Layer Management (5%), Control Plane Installation and Configuration (19%), Cluster Test and Verification (33%) and Troubleshooting and Optimization (12%). The [README](README.md) maps each objective to study material. The phases and tips below are organised by topic, not by these areas. System and Server Bring-Up and Cluster Test and Verification are 64% of the exam so start with [server bring-up](notes/06-server-bring-up.md) and [cluster testing](notes/07-cluster-testing.md).
 
 ## Study Approach
 
@@ -102,7 +102,7 @@
 - GPU Operator manages the Kubernetes GPU stack, not training frameworks
 - DCGM is for monitoring, Nsight is for profiling
 - Slurm GRES is for GPUs, partitions are for node groups
-- Base Command Manager is NVIDIA's enterprise tool, not open-source Slurm
+- Base Command Manager provisions the cluster and installs Slurm; Slurm schedules the jobs
 
 **Performance Mistakes:**
 - Data parallelism is preferred when model fits on one GPU
