@@ -19,7 +19,7 @@
 **DCGM Commands:**
 ```bash
 # Check GPU health
-dcgmi diag -r 3  # Level 3 diagnostic (comprehensive)
+dcgmi diag -r 3  # Level 3 diagnostic (up to 35 minutes on 8 GPUs)
 
 # Monitor GPU metrics
 dcgmi dmon -e 155,156,203,204  # Utilization, memory, power, temp

@@ -1,5 +1,7 @@
 # NCP-GENL Generative AI & LLMs Professional Study Plan
 
+> **Exam blueprint:** NVIDIA weights the exam across ten areas: LLM Architecture (6%), Prompt Engineering (13%), Data Preparation (9%), Model Optimization (17%), Fine-Tuning (13%), Evaluation (7%), GPU Acceleration and Optimization (14%), Model Deployment (9%), Production Monitoring and Reliability (7%) and Safety, Ethics, and Compliance (5%). The [README](README.md) maps each objective to study material. The weekly schedule below is organised by topic, not by these areas. Model Optimization (17%) and GPU Acceleration and Optimization (14%) are the largest areas; Prompt Engineering (13%) has no note of its own here, so use the linked pages.
+
 ## 8-Week Intensive Study Schedule
 
 ### Phase 1: Foundation Building (Weeks 1-2)
@@ -78,6 +80,7 @@
 - [ ] **Practice:** Prepare a custom dataset for fine-tuning
 
 ### Week 4: Inference Optimization with TensorRT-LLM
+- [ ] Study [model-compression-and-training-techniques.md](notes/model-compression-and-training-techniques.md) and run two of its examples
 
 #### Day 1-2: TensorRT-LLM Fundamentals
 - [ ] Install and configure TensorRT-LLM
@@ -151,7 +154,7 @@
 ### Week 7: Review and Practice Exams
 
 #### Day 1-3: Domain Review
-- [ ] Review all five domains systematically
+- [ ] Review every area in the README blueprint map
 - [ ] Create flashcards for key concepts and numbers
 - [ ] Re-read NVIDIA documentation for weak areas
 - [ ] Complete any unfinished labs

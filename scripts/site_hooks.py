@@ -20,6 +20,12 @@ repeated description as boilerplate and writes its own snippet. So:
 - `jsonld`: schema.org BreadcrumbList for every page; WebSite on the home
   page; for papers, an Article that names the original work in `isBasedOn`.
 - `robots`: noindex on the two authoring templates.
+- Real dates: the sitemap's <lastmod> and the Article's `dateModified` are the
+  day of the last commit that touched the page's source, not the build day
+  (MkDocs' default, which told Google every page changed on every deploy). A
+  shallow clone has no such history, so there both are left out.
+- Outbound links to gitGood.dev and noblerworks.com get utm tags naming the
+  page they sit on (`utm_links`).
 - Certification guides (certifications/) have no three-line header, so their
   description is a lead naming the cert and the page ("AWS Certified AI
   Practitioner study notes: Amazon Bedrock") plus the page's first prose
@@ -31,6 +37,7 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -96,6 +103,77 @@ def gitgood_box(code: str, url: str) -> str:
         f"    Ready to test yourself? Try the [{code} practice questions on gitGood.dev]({url}),"
         " our practice app, alongside this guide.\n"
     )
+
+
+# One closing line about Nobler Works (who makes this site) on the few guides whose
+# reader may want software built: .github/site/nobler-works.json, page -> question.
+# Site only, so the markdown stays clean. Keep the list short.
+def nobler_line(src: str) -> str:
+    lines = json.loads((_SITE_DIR / "nobler-works.json").read_text(encoding="utf-8"))
+    if missing := [p for p in lines if not (_SITE_DIR.parents[1] / p).is_file()]:
+        raise RuntimeError(f"nobler-works.json names pages that do not exist: {missing}")
+    if src not in lines:
+        return ""
+    return (
+        f"\n\n---\n\n**{lines[src]}** Nobler Works makes this site and builds custom software."
+        " [Tell us what you need](https://noblerworks.com/).\n"
+    )
+
+
+# Practice-question banks. In the markdown the options are plain "A. ..." lines and
+# the answer sits in a bare <details>: GitHub copes, Python-Markdown runs the four
+# options together and prints the answer's markdown raw. quiz_markdown() rewrites
+# both at build time; assets/javascripts/study.js then makes them clickable.
+BANK_PREFIX = "certifications/practice-questions/"
+_OPTIONS_RE = re.compile(
+    r"^A\. (?P<a>.+)\nB\. (?P<b>.+)\nC\. (?P<c>.+)\nD\. (?P<d>.+)\n\s*"
+    r"<details>\s*<summary>Answer</summary>\s*\*\*Correct: (?P<ok>[A-D])\*\*",
+    re.MULTILINE,
+)
+_BANK_CERT_RE = re.compile(r"\*\*Cert page:\*\*\s*\[[^\]]*\]\(\.\./([^)]+)/README\.md\)")
+CERT_ROOT = Path(__file__).resolve().parents[1] / "certifications"
+_BANKS: dict[str, tuple[str, int]] | None = None
+
+
+def quiz_markdown(markdown: str, src: str) -> str:
+    """Options as a lettered list and answers as rendered markdown."""
+
+    def block(m: re.Match) -> str:
+        items = "\n".join(f'<li markdown="span">{m.group(k).strip()}</li>' for k in "abcd")
+        return (
+            f'<ol class="quiz-options" type="A" data-answer="{m.group("ok")}" markdown="1">\n{items}\n</ol>\n\n'
+            f'<details class="quiz-answer" markdown="1">\n<summary>Answer</summary>\n\n**Correct: {m.group("ok")}**'
+        )
+
+    out, done = _OPTIONS_RE.subn(block, markdown)
+    asked = len(re.findall(r"^### Question ", markdown, re.MULTILINE))
+    if done != asked:
+        raise RuntimeError(f"{src}: {asked} questions but {done} in the quiz format (A-D lines, <details>, **Correct: X**)")
+    return out
+
+
+def _bank_for(cert_path: str) -> tuple[str, int]:
+    """(bank file name, number of questions) for a cert, ("", 0) without one."""
+    global _BANKS
+    if _BANKS is None:
+        _BANKS = {}
+        for f in sorted((CERT_ROOT / "practice-questions").glob("*.md")):
+            text = f.read_text(encoding="utf-8")
+            if m := _BANK_CERT_RE.search(text):
+                _BANKS[m.group(1)] = (f.name, len(re.findall(r"^### Question ", text, re.MULTILINE)))
+    return _BANKS.get(cert_path, ("", 0))
+
+
+def practice_box(cert_path: str, name: str) -> str:
+    """Links from an exam landing page to this site's own quiz and flashcards."""
+    up = "../" * (cert_path.count("/") + 1)
+    bank, count = _bank_for(cert_path)
+    links = [f"[Take the {count}-question {name} quiz]({up}practice-questions/{bank})"] if bank else []
+    if (CERT_ROOT / cert_path / "flashcards.csv").is_file():
+        links.append("[study the flashcards](flashcards.md)" if links else "[Study the flashcards](flashcards.md)")
+    return f"**Test yourself here:** {' or '.join(links)}. Free, no signup.\n" if links else ""
+
+
 # Guide pillars (see PILLARS in build_manifest.py) carry the explainer header,
 # so their meta description comes from the same "In one line" pitch.
 PILLAR_PREFIXES = ("learn/", "work/", "build/", "tools/", "safety/", "careers/")
@@ -110,6 +188,85 @@ CERT_PAGES = {
     "flashcards.md": ("flashcards", "Flashcards"),
 }
 _CERTS: dict | None = None
+
+# Labels for <title> on exams with no short code (certs.json `code`). The full
+# names ran the notes titles to 110-156 characters; results show about 60.
+CERT_SHORT = {
+    "anthropic/claude-prompt-engineering-specialist": "Claude Prompt Engineering",
+    "azure/genai": "Azure Generative AI",
+    "databricks/genai-engineer-associate": "Databricks GenAI Associate",
+    "databricks/ml-associate": "Databricks ML Associate",
+    "databricks/ml-professional": "Databricks ML Professional",
+    "gcp/genai": "Google Cloud GenAI",
+    "gcp/generative-ai-leader": "Google GenAI Leader",
+    "gcp/machine-learning-engineer": "Google PMLE",
+    "github/copilot": "GitHub Copilot",
+}
+TITLE_MAX = 65
+# Exam names some note headings repeat after a dash; the title adds its own label.
+_H1_CERT_TAIL_RE = re.compile(
+    r"\s+-\s+(?:GCP Professional Machine Learning Engineer|Databricks (?:GenAI Engineer Associate|ML Professional)"
+    r"|[A-Z]{2,4}-[A-Z0-9]{3,5})$"
+)
+
+
+def notes_title(h1: str, label: str) -> str:
+    """Search title of a cert notes page: topic first, then the exam label."""
+    topic = re.sub(r"^\d{2}\s+(?:-\s+)?", "", h1)       # "03 - Tool Use" -> "Tool Use"
+    topic = re.sub(r"\s*\(\d+(?:-\d+)?%\)$", "", topic)  # exam weight
+    topic = _H1_CERT_TAIL_RE.sub("", topic)
+    seo = f"{topic} - {label} Study Notes"
+    if len(seo) > TITLE_MAX:
+        seo = f"{topic} - {label} Notes"
+    if len(seo) > TITLE_MAX:
+        seo = re.sub(r"^(?:Domain|Section) \d+(?::| -) ", "", seo)
+    return seo
+
+
+def exam_title(name: str, suffix: str) -> str:
+    """"<exam name> <suffix>", tightened only when it would be cut off."""
+    seo = f"{name} {suffix}"
+    if len(seo) > TITLE_MAX:
+        seo = re.sub(r"^NVIDIA[- ]Certified (?:Associate|Professional) - ", "NVIDIA ", seo)
+        seo = seo.replace(" - Self-Directed Study Track", "").replace(" (Self-Directed Track)", "").replace(" - ", " ")
+    if len(seo) > TITLE_MAX + 5:
+        seo = seo.replace(" Certified ", " ", 1)
+    return seo
+
+
+# Page source path -> date of the last commit that touched it.
+_ROOT = Path(__file__).resolve().parents[1]
+_DATES: dict[str, str] | None = None
+
+
+def _git(*args: str) -> str:
+    return subprocess.run(
+        ["git", "-c", "core.quotepath=off", *args], cwd=_ROOT, capture_output=True, text=True, check=True
+    ).stdout
+
+
+def last_changed(src_uri: str) -> str:
+    """YYYY-MM-DD of the last commit to a page's source, or "" when unknown."""
+    global _DATES
+    if _DATES is None:
+        _DATES = {}
+        try:
+            if _git("rev-parse", "--is-shallow-repository").strip() == "false":
+                day = ""
+                for line in _git("log", "--format=@%cs", "--name-only", "--no-renames").splitlines():
+                    if line.startswith("@"):
+                        day = line[1:]
+                    elif line:
+                        _DATES.setdefault(line, day)
+        except (OSError, subprocess.CalledProcessError):
+            _DATES = {}
+        if not _DATES:
+            print("site_hooks: no full git history - page dates left out")
+    if src_uri == "README.md":  # the site's home page is staged over the repo README
+        src_uri = ".github/site/home.md"
+    elif src_uri.endswith("/flashcards.md"):  # rendered from the deck, not committed
+        src_uri = src_uri[:-3] + ".csv"
+    return _DATES.get(src_uri, "")
 
 
 def _cert_for(src: str) -> dict | None:
@@ -262,6 +419,9 @@ def on_page_markdown(markdown, page, config, files, **kwargs):
     meta = page.meta
     src = page.file.src_uri
     kind = _kind(src)
+    # sitemap.xml <lastmod>. The home page falls back to MkDocs' build date: the
+    # sitemap step needs at least one dated page and fails when every one is blank.
+    page.update_date = last_changed(src) or (page.update_date if page.is_homepage else "")
     h1m = re.search(r"^#\s+(.+?)\s*#*\s*$", markdown, re.MULTILINE)
     h1 = _title_text(h1m.group(1) if h1m else page.title)
     if not re.search(r"[A-Za-z]{3}", h1):
@@ -319,15 +479,29 @@ def on_page_markdown(markdown, page, config, files, **kwargs):
     if cert and src == f"{CERT_PREFIX}{cert['path']}/README.md" and h1m and (gg := _gitgood_url(cert["path"])):
         end = h1m.end()
         markdown = markdown[:end] + "\n\n" + gitgood_box(cert["code"] or cert["name"], gg) + markdown[end:]
+    if cert and src == f"{CERT_PREFIX}{cert['path']}/README.md" and h1m:
+        if box := practice_box(cert["path"], cert["code"] or cert["name"]):
+            end = h1m.end()
+            markdown = markdown[:end] + "\n\n" + box + markdown[end:]
+
+    markdown += nobler_line(src)
+
+    if src.startswith(BANK_PREFIX):
+        markdown = quiz_markdown(markdown, src)
+        m = _BANK_CERT_RE.search(markdown)
+        if m and (gg := _gitgood_url(m.group(1))):
+            markdown = markdown.rstrip() + (
+                f"\n\n## More practice\n\nFinished this set? [Practise this exam on gitGood.dev]({gg}), our practice app.\n"
+            )
 
     if page.is_homepage:
         meta["seo_title"] = f"{config.site_name}: Learn, Use and Build with AI - Free"
     elif cert and h1:
-        short = cert["code"] if cert["code"] and len(cert["code"]) <= 14 else cert["name"]
+        short = cert["code"] if cert["code"] and len(cert["code"]) <= 14 else CERT_SHORT.get(cert["path"], cert["name"])
         if in_notes:
-            seo = f"{h1} - {short} Study Notes"
+            seo = notes_title(h1, short)
         elif fname == "README.md":
-            seo = f"{cert['name']} Study Guide"
+            seo = exam_title(cert["name"], "Study Guide")
         else:
             seo = f"{short} {CERT_PAGES.get(fname, ('', h1))[1]}"
         meta["seo_title"] = f"{seo} | {SITE_SHORT}" if len(seo) <= 46 else seo
@@ -337,6 +511,8 @@ def on_page_markdown(markdown, page, config, files, **kwargs):
             seo = f"{short} {label}" + (f" ({year})" if year else "")
         elif kind in ("paper", "essay"):
             seo = f"{h1} - Summary"
+        elif src.startswith(f"{CERT_PREFIX}practice-questions/") and len(h1) > TITLE_MAX:
+            seo = exam_title(re.sub(r"(?: -)? Practice Questions$", "", h1), "Practice Questions")
         else:
             seo = h1
         meta["seo_title"] = f"{seo} | {SITE_SHORT}" if len(seo) <= 46 else seo
@@ -395,6 +571,8 @@ def on_page_context(context, page, config, nav, **kwargs):
             "isAccessibleForFree": True,
             "license": "https://creativecommons.org/licenses/by/4.0/",
         }
+        if page.update_date:
+            article["dateModified"] = page.update_date
         if meta.get("tags"):
             article["keywords"] = ", ".join(meta["tags"])
         if kind in ("paper", "essay") and meta.get("url"):
@@ -415,6 +593,36 @@ def on_page_context(context, page, config, nav, **kwargs):
         # "</" inside a <script> would end it early.
         page.meta["jsonld"] = json.dumps(doc, ensure_ascii=False).replace("</", "<\\/")
     return context
+
+
+# Outbound links to our own products (2026-12-26). Browsers send only the host as
+# the referrer, so without these gitGood and Nobler Works cannot see which page
+# sent a visitor. Applied to the rendered page, so the shared footer, family bar
+# and alerts box are covered without editing files kept identical in four repos.
+# Only links a reader clicks: JSON-LD URLs stay clean, and so do the sibling
+# subdomains and the policy pages.
+_OWN_LINK_RE = re.compile(
+    r"""(<a\b[^>]*?\bhref=)(["']?)(https://(?:gitgood\.dev|noblerworks\.com)(?:/[^"'\s>?#]*)?)(?=["'\s>])"""
+)
+
+
+def utm_links(html: str, page_url: str) -> str:
+    content = page_url.strip("/") or "home"
+
+    def tag(m: re.Match) -> str:
+        url = m.group(3)
+        if url.rstrip("/").endswith("-policy"):
+            return m.group(0)
+        if url.count("/") == 2:
+            url += "/"
+        query = f"utm_source=ai-zero-to-hero&amp;utm_medium=site&amp;utm_campaign=zero-to-hero&amp;utm_content={content}"
+        return f'{m.group(1)}"{url}?{query}"' if not m.group(2) else f"{m.group(1)}{m.group(2)}{url}?{query}"
+
+    return _OWN_LINK_RE.sub(tag, html)
+
+
+def on_post_page(output, page, config, **kwargs):
+    return utm_links(output, page.url)
 
 
 # Moved pages (2026-12-22). GitHub Pages has no server redirects, so each old URL gets a

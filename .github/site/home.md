@@ -121,7 +121,7 @@ Free study guides for {{certs}} AI and machine learning certifications from {{ce
 
     ---
 
-    Provider, level and status for each exam, with links to its notes, flashcards and practice questions.
+    Provider, level and status for each exam, with links to its notes, flashcards and clickable practice quizzes.
 
     [:octicons-arrow-right-24: Certifications hub](certifications/README.md)
 

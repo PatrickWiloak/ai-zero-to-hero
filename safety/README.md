@@ -14,7 +14,7 @@ Securing AI systems and governing their use: threats, defences, frameworks, law.
 | [Model Supply Chain Security](security/model-supply-chain.md) | Know where every model weight, adapter, dataset and tool server came from, pin it, scan it and record it, the way you already do for code dependencies. | 2026-10-21 |
 | [OWASP Top 10 for LLM Applications](security/owasp-llm-top-10.md) | Walk the OWASP 2025 LLM risk list entry by entry and apply each control on AWS, Azure or GCP during a design review. | 2026-10-21 |
 | [Prompt Injection Defense](security/prompt-injection-defense.md) | Reduce prompt injection risk with the mitigations that work, and design so a successful injection cannot do real damage. | 2026-10-21 |
-| [Prompt Injection Explained](security/prompt-injection-explained.md) | Understand why text in a model's context can act as an instruction, and why the fix is limiting what a persuaded model can do rather than hoping to block every attack. | 2026-10-21 |
+| [Prompt Injection Explained](security/prompt-injection-explained.md) | Understand why text in a model's context can act as an instruction, and why the fix is limiting what a persuaded model can do rather than hoping to block every attack. | 2026-12-22 |
 
 ## Governance & Compliance
 

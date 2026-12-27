@@ -1,5 +1,5 @@
 ---
-last-updated: 2026-10-22
+last-updated: 2026-12-26
 ---
 
 # NVIDIA AI Operations Professional - Fact Sheet
@@ -8,23 +8,24 @@ last-updated: 2026-10-22
 
 **Exam Code:** NCP-AIO
 **Duration:** 120 minutes
-**Questions:** 60-70 questions
+**Questions:** 30 multiple-choice plus 3 hands-on lab problems
 **Passing Score:** Not officially published
-**Cost:** $200 USD
+**Cost:** $500 USD
 **Validity:** 2 years
 **Difficulty:** Advanced
 
-## Exam Domains
+## Exam Blueprint
 
-| Domain | Weight | Key Focus |
-|--------|--------|-----------|
-| MLOps and Model Lifecycle | 20% | Pipelines, versioning, CI/CD for ML |
-| Model Deployment and Serving | 20% | Triton, NIM, containerization, scaling |
-| GPU Monitoring with DCGM | 20% | Health checks, metrics, alerting |
-| Fleet Management | 20% | Multi-cluster ops, drivers, compliance |
-| Incident Response and Reliability | 20% | Troubleshooting, DR, SLA management |
+NVIDIA's four weighted areas, from the [official exam page](https://www.nvidia.com/en-us/learn/certification/ai-operations-professional/) (read 2026-12-26). The topic sections below are organised by topic, not by these areas. The [README](README.md) maps each objective to study material.
 
-## Domain 1: MLOps and Model Lifecycle
+| Area | Weight |
+|------|-------:|
+| Install and Deploy | 31% |
+| Administration | 23% |
+| Workload Management | 23% |
+| Troubleshooting and Optimization | 23% |
+
+## MLOps and Model Lifecycle
 
 ### ML Pipeline Automation
 
@@ -41,7 +42,7 @@ last-updated: 2026-10-22
 - Kubeflow Pipelines for Kubernetes-native ML workflows
 - Apache Airflow for general-purpose DAG orchestration
 - MLflow for experiment tracking and model registry
-- NVIDIA Base Command for GPU-optimized job management
+- NVIDIA Base Command Manager for provisioning clusters and installing Slurm or Kubernetes
 
 ### Model Versioning and Registry
 
@@ -68,7 +69,7 @@ last-updated: 2026-10-22
 - Canary and A/B testing before production promotion
 - Rollback procedures for degraded model performance
 
-## Domain 2: Model Deployment and Serving
+## Model Deployment and Serving
 
 ### NVIDIA Triton Inference Server
 
@@ -127,7 +128,7 @@ model_repository/
 - Statistical significance testing
 - Data-driven model promotion decisions
 
-## Domain 3: GPU Monitoring with DCGM
+## GPU Monitoring with DCGM
 
 ### DCGM Architecture
 
@@ -149,9 +150,10 @@ model_repository/
 - **NVLink** - Link errors and degradation
 
 **Diagnostic Levels:**
-- Level 1: Quick health check (~15 seconds)
-- Level 2: Medium diagnostic (~2 minutes)
-- Level 3: Comprehensive stress test (~15 minutes)
+- Level 1: Software checks only (seconds)
+- Level 2: Adds PCIe and memory tests (under 10.5 minutes on 8 Hopper GPUs)
+- Level 3: Adds stress, power and NCCL tests (under 35 minutes)
+- Level 4: Adds long memory and power pulse tests (under 2.25 hours)
 
 ### Key Metrics
 
@@ -173,7 +175,7 @@ model_repository/
 - Grafana dashboards for visualization
 - AlertManager for automated alerting
 
-## Domain 4: Fleet Management
+## Fleet Management
 
 ### Multi-Cluster Operations
 
@@ -207,7 +209,7 @@ model_repository/
 - Audit logging for GPU resource access
 - Compliance reporting for regulated industries
 
-## Domain 5: Incident Response and Reliability
+## Incident Response and Reliability
 
 ### GPU Failure Modes
 
@@ -247,8 +249,8 @@ model_repository/
 ## Exam Tips
 
 ### Key Concepts to Master
-1. MLOps pipeline components and automation
-2. Triton Inference Server configuration and deployment
+1. Base Command Manager: provisioning, images, categories and high availability
+2. Run:ai, Slurm and Kubernetes administration
 3. DCGM health monitoring, diagnostics, and metrics
 4. Fleet management and driver lifecycle
 5. GPU failure modes and Xid error codes

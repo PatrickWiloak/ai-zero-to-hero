@@ -1,11 +1,11 @@
 ---
-last-updated: 2026-10-22
+last-updated: 2026-12-26
 difficulty: advanced
 ---
 
 # NVIDIA Certified Professional - AI Infrastructure (NCP-AII) - Practice Questions
 
-30 questions for NCP-AII prep, evenly weighted across DGX and GPU hardware, cluster design and networking, Kubernetes and GPU orchestration, job scheduling, and performance tuning (20% each).
+30 questions for NCP-AII prep, spread evenly over DGX and GPU hardware, cluster design and networking, Kubernetes and GPU orchestration, job scheduling, and performance tuning. The set is not weighted to NVIDIA's current five-area blueprint: System and Server Bring-Up 31%, Physical Layer Management 5%, Control Plane Installation and Configuration 19%, Cluster Test and Verification 33% and Troubleshooting and Optimization 12%.
 
 > **Cert page:** [exams/nvidia/ai-infrastructure-professional/](../nvidia/ai-infrastructure-professional/README.md)
 
@@ -324,7 +324,7 @@ D. GPUDirect RDMA, which moves data between two GPUs in the same server over PCI
 ### Question 18
 **Scenario:** On a new HGX H100 8-GPU system with NVSwitch, CUDA applications fail to initialize, while `nvidia-smi` lists all eight GPUs.
 
-A. Check that the NVIDIA Fabric Manager service is installed, matches the driver, and is running
+A. Check that the NVIDIA Fabric Manager service is installed, is compatible with the driver, and is running
 B. Enable MIG on all eight GPUs, which is required before NVSwitch systems can start CUDA work
 C. Reinstall the CUDA toolkit inside the container, because the host driver cannot see NVSwitch
 D. Disable NVLink in the BIOS so that the GPUs fall back to PCIe and initialize normally
@@ -334,7 +334,7 @@ D. Disable NVLink in the BIOS so that the GPUs fall back to PCIe and initialize 
 
 **Correct: A**
 
-**Why:** On NVSwitch-based HGX and DGX systems, Fabric Manager configures the NVSwitch memory fabric, and CUDA initialization fails until it is running at a version that matches the driver. GPUs still enumerate without it, which is the symptom described. MIG is optional, the container toolkit does not manage switches, and disabling NVLink gives up the system's main interconnect.
+**Why:** On NVSwitch-based HGX and DGX systems, Fabric Manager configures the NVSwitch memory fabric, and CUDA initialization fails until it is running at a compatible version (the same version as the driver, for drivers before 620). GPUs still enumerate without it, which is the symptom described. MIG is optional, the container toolkit does not manage switches, and disabling NVLink gives up the system's main interconnect.
 
 **Key Concept:** [NVIDIA Fabric Manager](https://docs.nvidia.com/datacenter/tesla/fabric-manager-user-guide/index.html)
 </details>

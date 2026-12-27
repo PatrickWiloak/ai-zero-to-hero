@@ -1,0 +1,31 @@
+Question,Answer,Tags
+How long is the Databricks Certified Machine Learning Professional exam?,120 minutes,exam-logistics
+How many questions are on the Databricks Certified Machine Learning Professional exam?,"59 scored multiple-choice questions, plus up to 10 unscored ones",exam-logistics
+What is the passing score for Databricks Certified Machine Learning Professional?,Not published by Databricks,exam-logistics
+What does the Databricks Certified Machine Learning Professional exam cost?,"$200 USD, plus taxes where they apply",exam-logistics
+How is the Databricks Certified Machine Learning Professional exam delivered?,Online proctored or at a test center,exam-logistics
+How long is Databricks Certified Machine Learning Professional valid for?,2 years,exam-logistics
+Spark ML (distributed training),"Spark's machine learning library, which trains one model across a cluster by splitting the rows; best when the training data does not fit on one machine.","notes,distributed-training"
+applyInPandas (distributed training),a pandas Function API that runs your Python function once per group and loads the whole group into memory; used to train one model per group.,"notes,distributed-training"
+mapInPandas (distributed training),"a pandas Function API that passes your function an iterator of batches, so a model can be loaded once and reused; used for batch inference.","notes,distributed-training"
+Cogrouped map (distributed training),"applying one function to matching groups from two DataFrames, for example each store's rows and that store's model.","notes,distributed-training"
+Ray Tune (distributed training),Ray's hyperparameter tuning library; it runs trials in parallel and can stop weak ones early.,"notes,distributed-training"
+ASHA scheduler (distributed training),an early-stopping method that ends poorly performing trials after a few steps and gives the remaining ones more resources.,"notes,distributed-training"
+setup_ray_cluster (distributed training),"the function in ray.util.spark that starts a Ray cluster on a Spark cluster, with the head on the driver and workers on the Spark workers.","notes,distributed-training"
+Vertical scaling (distributed training),"moving to a larger node with more memory, cores or GPUs; the right first step when the library only uses one machine.","notes,distributed-training"
+Horizontal scaling (distributed training),adding nodes; the right step when the work divides into independent parts or the data exceeds one node.,"notes,distributed-training"
+Unit test (testing and realtime features),a fast test of one function with a small known input and an expected output.,"notes,testing-and-realtime-features"
+assertDataFrameEqual (testing and realtime features),the PySpark testing function that compares two DataFrames' schemas and rows and shows the differences.,"notes,testing-and-realtime-features"
+pytest fixture (testing and realtime features),"a reusable setup function, such as one shared Spark session for all tests.","notes,testing-and-realtime-features"
+Integration test (testing and realtime features),"a test that runs the pipeline's stages together, from features to inference, on a small dataset in a staging environment.","notes,testing-and-realtime-features"
+Quality gate (testing and realtime features),"a rule a new model must pass before promotion, such as beating both a minimum score and the current champion.","notes,testing-and-realtime-features"
+Asset bundle (testing and realtime features),YAML that declares Databricks jobs and ML assets as code so each environment is deployed from the same definition; now named Declarative Automation Bundles.,"notes,testing-and-realtime-features"
+Bundle target (testing and realtime features),"a named environment in a bundle, such as dev or prod, with its own workspace, mode and variable values.","notes,testing-and-realtime-features"
+On-demand feature (testing and realtime features),"a feature computed when the request arrives, defined once as a Unity Catalog function so training and serving share it.","notes,testing-and-realtime-features"
+FeatureFunction (testing and realtime features),"the class that adds a Unity Catalog Python function to a training set or feature spec, mapping its inputs to columns.","notes,testing-and-realtime-features"
+Feature spec (testing and realtime features),a named set of feature lookups and functions in Unity Catalog that can be served from an endpoint.,"notes,testing-and-realtime-features"
+Publish mode (testing and realtime features),"how an online table follows its source: snapshot (full copy), triggered (changes on demand) or continuous (changes as they arrive).","notes,testing-and-realtime-features"
+Watermark (testing and realtime features),the limit on how late an event may arrive and still be counted; it also lets Spark discard old state.,"notes,testing-and-realtime-features"
+Checkpoint location (testing and realtime features),the storage path where a streaming query records its progress and state so it can restart where it stopped.,"notes,testing-and-realtime-features"
+Slicing expression (testing and realtime features),a column or condition that splits monitoring metrics into groups; each expression is evaluated independently.,"notes,testing-and-realtime-features"
+Granularity (testing and realtime features),"the length of the time window over which monitoring metrics are aggregated, such as 1 hour or 1 day.","notes,testing-and-realtime-features"

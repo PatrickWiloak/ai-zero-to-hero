@@ -1,8 +1,10 @@
 # Databricks ML Professional - Study Plan
 
+> **Exam blueprint:** Databricks weights the exam across three areas: Model Development (44%), ML Ops (44%) and Model Deployment (12%). The [README](README.md) maps each objective to study material. The weekly schedule below is organised by topic, not by these areas. Spark ML, Optuna, Ray and testing are the largest gaps in these notes, so use the ML Associate links in that map and the Databricks docs.
+
 ## 6-Week Study Schedule
 
-### Week 1: Feature Engineering (Domain 1)
+### Week 1: Feature Engineering
 
 #### Day 1-2: Feature Store Architecture
 - [ ] Understand offline vs online Feature Store
@@ -23,7 +25,7 @@
 - [ ] Learn feature freshness monitoring
 - [ ] Review feature versioning with Delta Lake
 
-### Week 2: MLOps Pipeline (Domain 2 - Part 1)
+### Week 2: MLOps Pipeline
 
 #### Day 8-9: Production ML Pipeline Design
 - [ ] Design multi-step training pipelines with Databricks Workflows
@@ -45,7 +47,7 @@
 - [ ] Learn model packaging: signatures, environments, requirements
 - [ ] Read: [Model Registry](https://docs.databricks.com/en/mlflow/model-registry.html)
 
-### Week 3: MLOps and Advanced ML (Domains 2-3)
+### Week 3: MLOps and Advanced ML
 
 #### Day 15-16: A/B Testing and Custom Models
 - [ ] Understand traffic splitting for model comparison
@@ -55,11 +57,12 @@
 - [ ] Read: [Custom PyFunc](https://mlflow.org/docs/latest/python_api/mlflow.pyfunc.html)
 
 #### Day 17-18: Advanced Hyperparameter Tuning
-- [ ] Practice conditional search spaces with Hyperopt
+- [ ] Tune the same model with Optuna and with Ray, and log both to MLflow
 - [ ] Learn early stopping and warm-starting
-- [ ] Understand parallelism tradeoffs in SparkTrials
+- [ ] Understand why more trials at once can weaken a guided search
 - [ ] Review Notes: `notes/03-advanced-ml.md`
-- [ ] Read: [Hyperopt](https://docs.databricks.com/en/machine-learning/automl-hyperparam-tuning/index.html)
+- [ ] Review Notes: `notes/06-distributed-training.md`
+- [ ] Read: [When to use Spark or Ray](https://docs.databricks.com/aws/en/machine-learning/ray/spark-ray-overview)
 
 #### Day 19-21: Distributed Training
 - [ ] Understand data parallelism vs model parallelism
@@ -68,13 +71,14 @@
 - [ ] Practice mixed precision training concepts
 - [ ] Read: [Distributed Training](https://docs.databricks.com/aws/en/machine-learning/train-model/distributed-training/)
 
-### Week 4: Deployment and Monitoring (Domains 4-5)
+### Week 4: Deployment and Monitoring
 
 #### Day 22-23: Model Serving Endpoints
 - [ ] Configure serverless and provisioned throughput endpoints
 - [ ] Practice REST API queries to serving endpoints
 - [ ] Understand auto-scaling and scale-to-zero
 - [ ] Review Notes: `notes/04-deployment-serving.md`
+- [ ] Review Notes: `notes/07-testing-and-realtime-features.md`
 - [ ] Read: [Model Serving](https://docs.databricks.com/en/machine-learning/model-serving/index.html)
 
 #### Day 24-25: Deployment Strategies
@@ -109,7 +113,7 @@
 
 #### Day 36-38: Comprehensive Review
 - [ ] Re-read all notes and fact sheet
-- [ ] Focus on MLOps (30%) and Advanced ML (25%) - the largest domains
+- [ ] Focus on Model Development and ML Ops (44% each), including the Spark ML, Optuna, Ray and testing objectives
 - [ ] Create summary of key API patterns and code snippets
 - [ ] Review deployment and monitoring concepts
 
@@ -120,14 +124,12 @@
 
 ## Study Tips
 
-### Time Allocation by Domain Weight
-| Domain | Weight | Suggested Hours |
-|--------|--------|----------------|
-| MLOps and ML Pipeline | 30% | 18-22 hours |
-| Advanced ML | 25% | 15-18 hours |
-| Feature Engineering | 20% | 12-15 hours |
-| Deployment and Serving | 15% | 8-10 hours |
-| Monitoring | 10% | 5-7 hours |
+### Time Allocation by Section Weight
+| Section | Weight | Suggested Hours |
+|---------|-------:|----------------|
+| Model Development | 44% | 25-30 hours |
+| ML Ops | 44% | 25-30 hours |
+| Model Deployment | 12% | 7-8 hours |
 
 ### Recommended Daily Schedule
 - **45 min** reading documentation and notes

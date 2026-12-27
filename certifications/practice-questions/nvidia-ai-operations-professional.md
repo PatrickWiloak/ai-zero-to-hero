@@ -1,11 +1,11 @@
 ---
-last-updated: 2026-10-22
+last-updated: 2026-12-26
 difficulty: advanced
 ---
 
 # NVIDIA Certified Professional - AI Operations (NCP-AIO) - Practice Questions
 
-30 questions for NCP-AIO prep, evenly weighted across MLOps and model lifecycle, deployment and serving, GPU monitoring with DCGM, fleet management, and incident response (20% each).
+30 questions for NCP-AIO prep, spread evenly over MLOps and model lifecycle, deployment and serving, GPU monitoring with DCGM, fleet management, and incident response. They are multiple choice only and do not practise the hands-on lab. The set is not weighted to NVIDIA's current four-area blueprint: Install and Deploy 31%, Administration 23%, Workload Management 23% and Troubleshooting and Optimization 23%.
 
 > **Cert page:** [exams/nvidia/ai-operations-professional/](../nvidia/ai-operations-professional/README.md)
 

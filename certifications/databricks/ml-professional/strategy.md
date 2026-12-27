@@ -1,18 +1,20 @@
 # Databricks ML Professional - Study Strategy
 
+> **Exam blueprint:** Databricks weights the exam across three areas: Model Development (44%), ML Ops (44%) and Model Deployment (12%). The [README](README.md) maps each objective to study material. The phases and tips below are organised by topic, not by these areas. Spark ML, Optuna, Ray and testing are the largest gaps in these notes, so use the ML Associate links in that map and the Databricks docs.
+
 ## Study Approach
 
 ### Phase 1: Feature Engineering and MLOps (Weeks 1-3)
 
 **Goal:** Master Feature Store, production ML pipelines, and CI/CD patterns.
 
-1. **Feature Engineering (20%)**
+1. **Feature Engineering**
    - Learn offline and online Feature Store architecture
    - Master point-in-time lookups to prevent target leakage
    - Understand feature selection methods (SHAP, mutual information, L1)
    - Practice feature freshness monitoring and scheduled computation
 
-2. **MLOps Pipeline (30%)**
+2. **MLOps Pipeline**
    - Design multi-step ML pipelines with Databricks Workflows
    - Understand CI/CD patterns: dev, staging, production promotion
    - Master model aliases (champion, challenger) and webhooks
@@ -30,20 +32,20 @@
 
 **Goal:** Master distributed training, serving patterns, and monitoring.
 
-1. **Advanced ML (25%)**
+1. **Advanced ML**
    - Understand data parallelism vs model parallelism
    - Learn DeepSpeed ZeRO stages for large model training
-   - Master advanced Hyperopt: conditional spaces, early stopping
+   - Learn distributed tuning with Optuna and Ray (the exam guide names these, not Hyperopt)
    - Implement ensemble methods with custom pyfunc models
    - Practice TorchDistributor for distributed PyTorch
 
-2. **Deployment and Serving (15%)**
+2. **Deployment and Serving**
    - Configure serverless and provisioned throughput endpoints
    - Learn deployment strategies: canary, blue/green, shadow
    - Understand inference tables for request logging
    - Master batch, streaming, and real-time inference patterns
 
-3. **Monitoring (10%)**
+3. **Monitoring**
    - Distinguish data drift, concept drift, and prediction drift
    - Learn statistical tests: KS test, PSI, chi-squared
    - Configure Lakehouse Monitoring for automated drift detection
@@ -62,7 +64,7 @@
    - Design complete ML systems from data ingestion to monitoring
    - Practice scenario questions that span multiple domains
    - Review all notes and fact sheet comprehensively
-   - Focus on MLOps (30%) and Advanced ML (25%) as the largest domains
+   - Focus on Model Development and ML Ops (44% each), including the Spark ML, Optuna, Ray and testing objectives linked from the README
 
 2. **Practice and Review**
    - Work through scenarios.md and practice exams
@@ -90,7 +92,7 @@
 4. **Look for safety patterns** - Canary over immediate deployment, validation gates before promotion
 
 ### Time Management
-- **60 questions in 120 minutes** = 2 minutes per question
+- **59 scored questions, plus up to 10 unscored, in 120 minutes** = about 1.7 minutes each if you see all 69
 - **First pass (80 minutes):** Answer confident questions, flag complex scenarios
 - **Second pass (30 minutes):** Return to flagged questions
 - **Final review (10 minutes):** Check for unanswered questions

@@ -1,11 +1,11 @@
 ---
-last-updated: 2026-10-22
+last-updated: 2026-12-26
 difficulty: advanced
 ---
 
 # NVIDIA Certified Professional - Agentic AI (NCP-AAI) - Practice Questions
 
-30 questions for NCP-AAI prep, evenly weighted across agentic architectures, tool use and function calling, planning and reasoning, NIM and infrastructure, and safety and production (20% each).
+30 questions for NCP-AAI prep, spread evenly over agentic architectures, tool use and function calling, planning and reasoning, NIM and infrastructure, and safety and production. The set is not weighted to NVIDIA's current ten-area blueprint: Agent Architecture and Design 15%, Agent Development 15%, Evaluation and Tuning 13%, Deployment and Scaling 13%, Cognition, Planning, and Memory 10%, Knowledge Integration and Data Handling 10%, NVIDIA Platform Implementation 7%, Run, Monitor, and Maintain 7%, Safety, Ethics, and Compliance 5% and Human-AI Interaction and Oversight 5%.
 
 > **Cert page:** [exams/nvidia/agentic-ai-professional/](../nvidia/agentic-ai-professional/README.md)
 
@@ -296,7 +296,7 @@ D. Use a single prompt that asks the model to do all four steps at once and retu
 
 **Why:** When the path is known in advance, a deterministic workflow with LLM calls inside fixed steps is cheaper, faster and easier to test than an agent choosing its own route. Agentic autonomy earns its cost when the steps cannot be predicted. A negotiating swarm adds failure modes to a solved ordering problem, and one giant prompt removes the validation step between stages.
 
-**Key Concept:** [NeMo Agent Toolkit overview](https://docs.nvidia.com/nemo/agent-toolkit/latest/index.html)
+**Key Concept:** [Workflow or agent?](../../build/patterns/agent-architectures.md#workflow-or-agent)
 </details>
 
 ---
@@ -316,7 +316,7 @@ D. Keep the full conversation in the browser's local storage and resend it whene
 
 **Why:** Long-term agent memory is usually a store of extracted facts and summaries that is searched at the start of a session, so only relevant history enters the context. Replaying every transcript grows cost and dilutes attention. Per-customer fine-tuning is slow, costly and hard to delete for privacy requests, and client-side storage is neither durable nor shared across channels.
 
-**Key Concept:** [NeMo Agent Toolkit overview](https://docs.nvidia.com/nemo/agent-toolkit/latest/index.html)
+**Key Concept:** [Memory for Agents](../../learn/concepts/memory-for-agents.md)
 </details>
 
 ---
@@ -336,7 +336,7 @@ D. Add a reflection loop: run the tests, feed failures back for a revision, and 
 
 **Why:** Reflection pairs generation with an external check, here real test results, and feeds the critique back for another attempt, with a cap so the loop always ends. Higher temperature adds variety, not correctness. A self-assessment comment has no ground truth behind it, and training a reward model is a large project that does not use the test signal already available.
 
-**Key Concept:** [NeMo Agent Toolkit overview](https://docs.nvidia.com/nemo/agent-toolkit/latest/index.html)
+**Key Concept:** [Evaluator-optimizer](../../build/patterns/agent-architectures.md#pattern-3-evaluator-optimizer-reflection)
 </details>
 
 ---
@@ -416,7 +416,7 @@ D. Run five copies of the ReAct agent and return the answer from whichever copy 
 
 **Why:** Plan-and-execute separates deciding what to do from doing it, which keeps long tasks on track and lets cheaper calls execute the steps, while replanning handles surprises. More iterations give a wandering agent more room to wander. Dropping tools loses fresh information, and racing copies multiplies cost without fixing the planning problem.
 
-**Key Concept:** [NeMo Agent Toolkit overview](https://docs.nvidia.com/nemo/agent-toolkit/latest/index.html)
+**Key Concept:** [Planner-executor](../../build/patterns/agent-architectures.md#pattern-2-planner-executor)
 </details>
 
 ---
@@ -456,7 +456,7 @@ D. Remove the step list and let the agent decide when the whole migration is com
 
 **Why:** Verifiable success criteria give the planner ground truth, so progress is checked by the environment rather than by the model's own claim. Self-reported confidence is poorly calibrated, and larger models still hallucinate completion. Removing intermediate checks makes the failure harder to detect, not less likely.
 
-**Key Concept:** [NeMo Agent Toolkit overview](https://docs.nvidia.com/nemo/agent-toolkit/latest/index.html)
+**Key Concept:** [Failure modes and controls](../../build/patterns/agent-architectures.md#failure-modes-and-controls)
 </details>
 
 ---
@@ -516,7 +516,7 @@ D. Add print statements to each function and estimate token counts by counting w
 
 **Why:** NeMo Agent Toolkit is framework-agnostic: it wraps components from LangChain, LlamaIndex and others in one workflow and provides profiling and observability across them. Porting is a rewrite. DCGM reports GPU health and utilization, not per-step agent latency or tokens, and word counts are a poor proxy for tokens.
 
-**Key Concept:** [NeMo Agent Toolkit overview](https://docs.nvidia.com/nemo/agent-toolkit/latest/index.html)
+**Key Concept:** [NeMo Agent Toolkit](../nvidia/agentic-ai-professional/notes/06-operating-agents.md#nemo-agent-toolkit). NVIDIA has ended this project, but the exam's study guide still names it
 </details>
 
 ---

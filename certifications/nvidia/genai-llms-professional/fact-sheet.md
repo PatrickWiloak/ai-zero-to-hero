@@ -1,5 +1,5 @@
 ---
-last-updated: 2026-10-22
+last-updated: 2026-12-26
 ---
 
 # NVIDIA Generative AI & LLMs Professional - Fact Sheet
@@ -14,17 +14,24 @@ last-updated: 2026-10-22
 **Validity:** 2 years
 **Difficulty:** Advanced
 
-## Exam Domains
+## Exam Blueprint
 
-| Domain | Weight | Key Focus |
-|--------|--------|-----------|
-| LLM Architecture and Foundations | 20% | Transformer internals, model families, tokenization, scaling |
-| Training and Fine-Tuning at Scale | 20% | NeMo Framework, PEFT, RLHF, distributed training |
-| Inference Optimization | 20% | TensorRT-LLM, quantization, batching, KV cache |
-| Prompt Engineering and RAG | 20% | RAG pipelines, vector DBs, prompt strategies, evaluation |
-| Production Deployment and Operations | 20% | NIM, serving at scale, monitoring, guardrails |
+NVIDIA's ten weighted areas, from the [official exam page](https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-professional/) (read 2026-12-26). The topic sections below are organised by topic, not by these areas. The [README](README.md) maps each area to study material.
 
-## Domain 1: LLM Architecture and Foundations
+| Area | Weight |
+|------|-------:|
+| LLM Architecture | 6% |
+| Prompt Engineering | 13% |
+| Data Preparation | 9% |
+| Model Optimization | 17% |
+| Fine-Tuning | 13% |
+| Evaluation | 7% |
+| GPU Acceleration and Optimization | 14% |
+| Model Deployment | 9% |
+| Production Monitoring and Reliability | 7% |
+| Safety, Ethics, and Compliance | 5% |
+
+## LLM Architecture and Foundations
 
 ### Transformer Architecture
 - Self-attention mechanism computes query, key, value projections
@@ -59,7 +66,7 @@ last-updated: 2026-10-22
 - Diminishing returns at extreme scales
 - Implications for model architecture selection
 
-## Domain 2: Training and Fine-Tuning at Scale
+## Training and Fine-Tuning at Scale
 
 ### Distributed Training Strategies
 - **Data Parallelism:** Replicate model across GPUs, split data batches
@@ -106,7 +113,7 @@ last-updated: 2026-10-22
 - Checkpoint management and resumption strategies
 - Data loading optimization for multi-node training
 
-## Domain 3: Inference Optimization
+## Inference Optimization
 
 ### TensorRT-LLM
 - High-performance inference library for LLMs on NVIDIA GPUs
@@ -152,7 +159,7 @@ last-updated: 2026-10-22
 - Throughput vs latency tradeoffs in serving configuration
 - **[📖 NVIDIA Triton Inference Server](https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/index.html)** - Multi-model serving platform
 
-## Domain 4: Prompt Engineering and RAG
+## Prompt Engineering and RAG
 
 ### Advanced Prompt Engineering
 - **Zero-shot:** Direct task instruction without examples
@@ -197,7 +204,7 @@ last-updated: 2026-10-22
 - Human evaluation protocols
 - Automated evaluation with LLM judges
 
-## Domain 5: Production Deployment and Operations
+## Production Deployment and Operations
 
 ### NVIDIA NIM Microservices
 - Pre-packaged, optimized containers for model inference

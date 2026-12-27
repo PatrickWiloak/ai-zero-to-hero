@@ -1,0 +1,11 @@
+{
+ "build/patterns/advanced-rag-patterns.md": "Would you rather have a search or question-answering system built for you?",
+ "build/patterns/ai-ml-pipeline.md": "Would you rather have a pipeline like this built for you?",
+ "build/patterns/llm-app-architecture.md": "Would you rather have an app like this built for you?",
+ "build/patterns/multi-agent-orchestration.md": "Would you rather have an agent system built for you?",
+ "tools/comparisons/no-code-ai-automation.md": "Has your automation outgrown the no-code tools?",
+ "tools/decisions/build-vs-buy.md": "Decided to build, but short of people to do it?",
+ "work/enablement/ai-adoption-playbook.md": "Did your pilot show that you need a tool of your own?",
+ "work/use-cases/customer-support-automation.md": "Do you need support automation that fits your own systems?",
+ "work/use-cases/document-processing.md": "Do your documents need more than an off-the-shelf tool?"
+}

@@ -2,7 +2,7 @@
 
 ## Overview
 
-This section covers advanced feature engineering, representing 20% of the exam. You need to master the Feature Store architecture, point-in-time lookups, online feature serving, and advanced feature engineering techniques.
+This section covers advanced feature engineering. In the current exam guide it falls mostly under Model Development. You need to master the Feature Store architecture, point-in-time lookups, online feature serving, and advanced feature engineering techniques.
 
 **[📖 Feature Store](https://docs.databricks.com/en/machine-learning/feature-store/index.html)** - Feature Store overview
 **[📖 Online Feature Store](https://docs.databricks.com/en/machine-learning/feature-store/online-tables.html)** - Real-time serving

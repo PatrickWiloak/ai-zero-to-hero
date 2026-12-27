@@ -1,11 +1,11 @@
 ---
-last-updated: 2026-10-22
+last-updated: 2026-12-26
 difficulty: intermediate
 ---
 
 # NVIDIA Certified Associate - AI Infrastructure Operations (NCA-AIIO) - Practice Questions
 
-30 questions for NCA-AIIO prep, weighted toward GPU fundamentals and monitoring (25%) and container and runtime management (25%), then Kubernetes GPU operations (20%).
+30 questions for NCA-AIIO prep, mainly on GPU monitoring, containers, Kubernetes and troubleshooting. The set is not weighted to NVIDIA's current three-area blueprint: Essential AI Knowledge 38%, AI Infrastructure 40% and AI Operations 22%.
 
 > **Cert page:** [exams/nvidia/ai-infrastructure-operations-associate/](../nvidia/ai-infrastructure-operations-associate/README.md)
 

@@ -2,7 +2,7 @@
 
 ## Overview
 
-This section covers advanced ML techniques, representing 25% of the exam. You need to master advanced hyperparameter tuning, distributed training, custom MLflow models, and ensemble methods.
+This section covers advanced ML techniques. In the current exam guide it falls mostly under Model Development. You need to master advanced hyperparameter tuning, distributed training, custom MLflow models, and ensemble methods.
 
 **[📖 Hyperopt](https://docs.databricks.com/en/machine-learning/automl-hyperparam-tuning/index.html)** - Distributed tuning
 **[📖 Distributed Training](https://docs.databricks.com/aws/en/machine-learning/train-model/distributed-training/)** - Distributed DL

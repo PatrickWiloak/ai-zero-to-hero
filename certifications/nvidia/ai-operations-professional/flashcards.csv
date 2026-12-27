@@ -1,8 +1,8 @@
 Question,Answer,Tags
 How long is the NVIDIA Certified Professional - AI Operations (NCP-AIO) exam?,120 minutes,exam-logistics
-How many questions are on the NVIDIA Certified Professional - AI Operations (NCP-AIO) exam?,60-70 questions,exam-logistics
+How many questions are on the NVIDIA Certified Professional - AI Operations (NCP-AIO) exam?,30 multiple-choice plus 3 hands-on lab problems,exam-logistics
 What is the passing score for NVIDIA Certified Professional - AI Operations (NCP-AIO)?,Not officially published,exam-logistics
-What does the NVIDIA Certified Professional - AI Operations (NCP-AIO) exam cost?,$200 USD,exam-logistics
+What does the NVIDIA Certified Professional - AI Operations (NCP-AIO) exam cost?,$500 USD,exam-logistics
 How long is NVIDIA Certified Professional - AI Operations (NCP-AIO) valid for?,2 years,exam-logistics
 Model Repository (model deployment),Storage location for model artifacts and configs,"notes,model-deployment"
 Scheduler (model deployment),Manages request queuing and batching,"notes,model-deployment"
@@ -20,3 +20,30 @@ ECC errors (incident response),"Retire pages, schedule replacement if persistent
 Hardware failure (incident response),Replace GPU or node,"notes,incident-response"
 Thermal (incident response),"Fix cooling, reduce workload until repaired","notes,incident-response"
 Software (incident response),"Fix workload configuration, update libraries","notes,incident-response"
+Head node (base command manager),the BCM server that stores images and settings and installs all other nodes.,"notes,base-command-manager"
+CMDaemon (base command manager),"the BCM service that runs on every node, applies configuration and reports health.","notes,base-command-manager"
+Software image (base command manager),a full Linux filesystem kept on the head node and copied to compute nodes.,"notes,base-command-manager"
+cmsh (base command manager),"the BCM command shell, which can run interactively or take one command with -c.","notes,base-command-manager"
+Node-installer (base command manager),"the small system a BCM node boots over the network, which identifies the node and copies its image.","notes,base-command-manager"
+Install mode (base command manager),"the BCM setting that decides whether a booting node is repartitioned, synchronised or left as it is.","notes,base-command-manager"
+Category (base command manager),"a BCM group that gives nodes the same image, disk setup and roles; each node belongs to exactly one.","notes,base-command-manager"
+imageupdate (base command manager),the cmsh command that copies image changes to running nodes; it is a dry run unless you add -w.,"notes,base-command-manager"
+grabimage (base command manager),the cmsh command that copies a node's filesystem back into a software image.,"notes,base-command-manager"
+Split brain (base command manager),"both head nodes believing they are active at once, which can corrupt shared data.","notes,base-command-manager"
+Fencing mode (base command manager),the BCM state in which the passive head node holds back its changes while it checks whether the active one is really gone.,"notes,base-command-manager"
+STONITH (base command manager),"powering off the unresponsive head node, and confirming it is off, before the other takes over.","notes,base-command-manager"
+cmha makeactive (base command manager),"the command that starts a manual failover, run on the passive head node.","notes,base-command-manager"
+Enroot (base command manager),"NVIDIA's tool that runs container images as unprivileged sandboxes, without a daemon.","notes,base-command-manager"
+Pyxis (base command manager),a Slurm plugin that lets srun start a job inside a container through Enroot.,"notes,base-command-manager"
+Project (Run:ai) (cluster services),"a team's workspace with its own GPU quota and access rules, tied to a Kubernetes namespace.","notes,cluster-services"
+Over-quota (cluster services),using idle GPUs beyond the guaranteed quota; allowed only for preemptible workloads.,"notes,cluster-services"
+GPU fraction (cluster services),part of one GPU given to a workload; memory is limited and compute is time-sliced by default.,"notes,cluster-services"
+Gang scheduling (cluster services),"starting all pods of a distributed job together, or none of them.","notes,cluster-services"
+Fleet Command (cluster services),"NVIDIA's cloud service, named in the exam, for deploying and managing AI applications on systems at many edge sites.","notes,cluster-services"
+NVSM (cluster services),"NVIDIA System Management, the DGX tool that reports health for the whole server, not only its GPUs.","notes,cluster-services"
+nvsm dump health (cluster services),the command that collects DGX logs and state into one archive for support.,"notes,cluster-services"
+Fabric manager (cluster services),the service that configures NVSwitch and joins GPUs into one NVLink fabric; before driver 620 its version had to equal the driver version.,"notes,cluster-services"
+NVLSM (cluster services),"the NVLink subnet manager, an extra service that B200 and later systems need beside the fabric manager.","notes,cluster-services"
+DOCA service (cluster services),"an NVIDIA container that runs on a BlueField DPU's Arm cores, such as HBN, Firefly or telemetry.","notes,cluster-services"
+Standalone kubelet (cluster services),a kubelet that runs containers from files in a local folder without a Kubernetes cluster.,"notes,cluster-services"
+VMI (cluster services),"virtual machine image; NVIDIA's cloud images come with the GPU driver, Docker and container toolkit installed.","notes,cluster-services"

@@ -1026,3 +1026,161 @@
   }
 }
 /* end gitGood look */
+
+/* Quizzes and flashcards (assets/javascripts/study.js). The plain lettered
+   list is what a reader without JavaScript gets. */
+.md-typeset ol.quiz-live {
+  list-style: none;
+  margin-left: 0;
+  padding: 0;
+}
+
+.md-typeset ol.quiz-live > li {
+  margin: 0 0 0.4rem;
+}
+
+.md-typeset .quiz-option {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--nw-border);
+  border-radius: var(--nw-radius);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.md-typeset .quiz-option:not(:disabled):hover {
+  border-color: var(--nw-accent-border);
+}
+
+.md-typeset .quiz-option:focus-visible,
+.md-typeset .study-button:focus-visible {
+  outline: 2px solid var(--nw-accent);
+  outline-offset: 2px;
+}
+
+.md-typeset .quiz-option:disabled {
+  cursor: default;
+}
+
+.md-typeset .quiz-letter {
+  font-weight: 700;
+}
+
+.md-typeset .quiz-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.md-typeset .quiz-mark {
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.md-typeset .quiz-option {
+  --quiz-right: #15803d;
+  --quiz-wrong: #b91c1c;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .quiz-option {
+  --quiz-right: #4ade80;
+  --quiz-wrong: #f87171;
+}
+
+.md-typeset .quiz-option.is-right { border-color: var(--quiz-right); }
+.md-typeset .quiz-option.is-wrong { border-color: var(--quiz-wrong); }
+.md-typeset .is-right .quiz-mark { color: var(--quiz-right); }
+.md-typeset .is-wrong .quiz-mark { color: var(--quiz-wrong); }
+
+.md-typeset .quiz-result {
+  margin: 0.4rem 0;
+  font-weight: 700;
+}
+
+.md-typeset .quiz-result:empty {
+  display: none;
+}
+
+.md-typeset .study-bar {
+  position: sticky;
+  top: var(--study-top, 2.4rem);
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.6rem;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--nw-border);
+  background-color: var(--md-default-bg-color);
+}
+
+.md-typeset .study-score {
+  margin: 0;
+  font-weight: 700;
+}
+
+.md-typeset .study-bar .study-score {
+  flex: 1 1 12rem;
+}
+
+.md-typeset .study-button {
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--nw-border);
+  border-radius: var(--nw-radius);
+  color: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.md-typeset .study-button:hover {
+  border-color: var(--nw-accent-border);
+}
+
+.md-typeset .study-button--main {
+  border-color: var(--nw-btn-primary-bg);
+  background-color: var(--nw-btn-primary-bg);
+  color: #fff;
+}
+
+.md-typeset .study-button--main:hover {
+  background-color: var(--nw-btn-primary-bg-hover);
+}
+
+.md-typeset .study-card {
+  margin: 1.2rem 0;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--nw-border);
+  border-radius: var(--nw-radius-lg);
+}
+
+.md-typeset .study-front {
+  margin: 0.8rem 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.md-typeset .study-back:empty,
+.md-typeset .study-front:empty {
+  display: none;
+}
+
+.md-typeset .study-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.8rem;
+}
+
+.md-typeset [hidden] {
+  display: none !important;
+}
+
+/* On a phone the score bar wraps to three rows: let it scroll away. */
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .study-bar {
+    position: static;
+  }
+}

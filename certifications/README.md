@@ -22,14 +22,14 @@ Not sure which one to take? Start with the [AI certifications guide](../careers/
 
 | Cert | Code | Level | Status | Notes | Flashcards | Practice questions |
 |------|------|-------|--------|------:|-----------:|--------------------|
-| [NVIDIA Certified Associate - AI Infrastructure Operations (NCA-AIIO)](nvidia/ai-infrastructure-operations-associate/README.md) | NCA-AIIO | Associate | Ready | 4 | [25](nvidia/ai-infrastructure-operations-associate/flashcards.csv) | [Questions](practice-questions/nvidia-ai-infrastructure-operations-associate.md) |
-| [NVIDIA Certified Associate - Generative AI and LLMs (NCA-GENL)](nvidia/genai-llms-associate/README.md) | NCA-GENL | Associate | Ready | 6 | [129](nvidia/genai-llms-associate/flashcards.csv) | [Questions](practice-questions/nvidia-genai-llms-associate.md) |
+| [NVIDIA Certified Associate - AI Infrastructure Operations (NCA-AIIO)](nvidia/ai-infrastructure-operations-associate/README.md) | NCA-AIIO | Associate | Ready | 5 | [35](nvidia/ai-infrastructure-operations-associate/flashcards.csv) | [Questions](practice-questions/nvidia-ai-infrastructure-operations-associate.md) |
+| [NVIDIA Certified Associate - Generative AI and LLMs (NCA-GENL)](nvidia/genai-llms-associate/README.md) | NCA-GENL | Associate | Ready | 7 | [141](nvidia/genai-llms-associate/flashcards.csv) | [Questions](practice-questions/nvidia-genai-llms-associate.md) |
 | [NVIDIA-Certified Associate - Generative AI Multimodal (NCA-GENM)](nvidia/generative-ai-multimodal-associate/README.md) | NCA-GENM | Associate | Ready | 7 | [36](nvidia/generative-ai-multimodal-associate/flashcards.csv) | [Questions](practice-questions/nvidia-generative-ai-multimodal-associate.md) |
-| [NVIDIA Certified Professional - Accelerated Data Science (NCP-ADS)](nvidia/accelerated-data-science-professional/README.md) | NCP-ADS | Professional | Ready | 4 | - | [Questions](practice-questions/nvidia-accelerated-data-science-professional.md) |
-| [NVIDIA Certified Professional - Agentic AI (NCP-AAI)](nvidia/agentic-ai-professional/README.md) | NCP-AAI | Professional | Ready | 5 | [65](nvidia/agentic-ai-professional/flashcards.csv) | [Questions](practice-questions/nvidia-agentic-ai-professional.md) |
-| [NVIDIA Certified Professional - AI Infrastructure (NCP-AII)](nvidia/ai-infrastructure-professional/README.md) | NCP-AII | Professional | Ready | 5 | [43](nvidia/ai-infrastructure-professional/flashcards.csv) | [Questions](practice-questions/nvidia-ai-infrastructure-professional.md) |
-| [NVIDIA Certified Professional - AI Operations (NCP-AIO)](nvidia/ai-operations-professional/README.md) | NCP-AIO | Professional | Ready | 5 | [21](nvidia/ai-operations-professional/flashcards.csv) | [Questions](practice-questions/nvidia-ai-operations-professional.md) |
-| [NVIDIA Certified Professional - Generative AI & LLMs (NCP-GENL)](nvidia/genai-llms-professional/README.md) | NCP-GENL | Professional | Ready | 6 | - | [Questions](practice-questions/nvidia-genai-llms-professional.md) |
+| [NVIDIA Certified Professional - Accelerated Data Science (NCP-ADS)](nvidia/accelerated-data-science-professional/README.md) | NCP-ADS | Professional | Ready | 5 | [29](nvidia/accelerated-data-science-professional/flashcards.csv) | [Questions](practice-questions/nvidia-accelerated-data-science-professional.md) |
+| [NVIDIA Certified Professional - Agentic AI (NCP-AAI)](nvidia/agentic-ai-professional/README.md) | NCP-AAI | Professional | Ready | 6 | [79](nvidia/agentic-ai-professional/flashcards.csv) | [Questions](practice-questions/nvidia-agentic-ai-professional.md) |
+| [NVIDIA Certified Professional - AI Infrastructure (NCP-AII)](nvidia/ai-infrastructure-professional/README.md) | NCP-AII | Professional | Ready | 7 | [80](nvidia/ai-infrastructure-professional/flashcards.csv) | [Questions](practice-questions/nvidia-ai-infrastructure-professional.md) |
+| [NVIDIA Certified Professional - AI Operations (NCP-AIO)](nvidia/ai-operations-professional/README.md) | NCP-AIO | Professional | Ready | 7 | [48](nvidia/ai-operations-professional/flashcards.csv) | [Questions](practice-questions/nvidia-ai-operations-professional.md) |
+| [NVIDIA Certified Professional - Generative AI & LLMs (NCP-GENL)](nvidia/genai-llms-professional/README.md) | NCP-GENL | Professional | Ready | 7 | [30](nvidia/genai-llms-professional/flashcards.csv) | [Questions](practice-questions/nvidia-genai-llms-professional.md) |
 | [NVIDIA-Certified Professional - AI Networking (NCP-AIN)](nvidia/ai-networking-professional/README.md) | NCP-AIN | Professional | Ready | 6 | [59](nvidia/ai-networking-professional/flashcards.csv) | [Questions](practice-questions/nvidia-ai-networking-professional.md) |
 | [NVIDIA-Certified Professional - OpenUSD Development (NCP-OUSD)](nvidia/openusd-development-professional/README.md) | NCP-OUSD | Professional | Ready | 8 | [56](nvidia/openusd-development-professional/flashcards.csv) | [Questions](practice-questions/nvidia-openusd-development-professional.md) |
 
@@ -75,7 +75,7 @@ Not sure which one to take? Start with the [AI certifications guide](../careers/
 |------|------|-------|--------|------:|-----------:|--------------------|
 | [Databricks Certified Generative AI Engineer Associate](databricks/genai-engineer-associate/README.md) | - | Associate | Ready | 6 | [20](databricks/genai-engineer-associate/flashcards.csv) | [Questions](practice-questions/databricks-genai-engineer-associate.md) |
 | [Databricks Certified Machine Learning Associate](databricks/ml-associate/README.md) | - | Associate | Ready | 4 | [98](databricks/ml-associate/flashcards.csv) | [Questions](practice-questions/databricks-ml-associate.md) |
-| [Databricks Certified Machine Learning Professional](databricks/ml-professional/README.md) | - | Professional | Ready | 5 | - | [Questions](practice-questions/databricks-ml-professional.md) |
+| [Databricks Certified Machine Learning Professional](databricks/ml-professional/README.md) | - | Professional | Ready | 7 | [30](databricks/ml-professional/flashcards.csv) | [Questions](practice-questions/databricks-ml-professional.md) |
 
 ## GitHub
 

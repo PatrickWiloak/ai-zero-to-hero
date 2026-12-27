@@ -2,7 +2,7 @@
 
 ## Overview
 
-This section covers MLOps and ML pipeline orchestration, representing the largest domain at 30% of the exam. You need to master production ML pipelines, CI/CD patterns, model lifecycle management, and A/B testing.
+This section covers MLOps and ML pipeline orchestration. In the current exam guide it falls mostly under ML Ops. You need to master production ML pipelines, CI/CD patterns, model lifecycle management, and A/B testing.
 
 **[📖 Databricks Workflows](https://docs.databricks.com/en/workflows/index.html)** - Job orchestration
 **[📖 Asset Bundles](https://docs.databricks.com/en/dev-tools/bundles/index.html)** - Deployment bundles
@@ -163,7 +163,7 @@ mlflow.pyfunc.log_model(
 
 ## Exam Tips for This Domain
 
-1. **MLOps is 30% of the exam** - invest the most study time here
+1. **ML Ops is 44% of the exam** - invest study time here to match
 2. **CI/CD patterns** - Know the dev/staging/production promotion workflow
 3. **Custom pyfunc models** - Understand load_context and predict methods
 4. **A/B testing** - Traffic splitting and statistical significance

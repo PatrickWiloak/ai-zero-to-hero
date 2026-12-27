@@ -67,11 +67,11 @@ Also here: a [Google Cloud generative AI study track](../../certifications/gcp/g
 |---|---|---|---|---|
 | Generative AI and LLMs Associate (NCA-GENL) | Associate | $125 | 2 years | [Guide](../../certifications/nvidia/genai-llms-associate/README.md) |
 | Generative AI Multimodal Associate (NCA-GENM) | Associate | $125 | 2 years | [Guide](../../certifications/nvidia/generative-ai-multimodal-associate/README.md) |
-| AI Infrastructure and Operations Associate (NCA-AIIO) | Associate | $135 | 2 years | [Guide](../../certifications/nvidia/ai-infrastructure-operations-associate/README.md) |
+| AI Infrastructure and Operations Associate (NCA-AIIO) | Associate | $125 | 2 years | [Guide](../../certifications/nvidia/ai-infrastructure-operations-associate/README.md) |
 | Generative AI and LLMs Professional (NCP-GENL) | Professional | $200 | 2 years | [Guide](../../certifications/nvidia/genai-llms-professional/README.md) |
 | Agentic AI Professional (NCP-AAI) | Professional | $200 | 2 years | [Guide](../../certifications/nvidia/agentic-ai-professional/README.md) |
-| AI Infrastructure Professional (NCP-AII) | Professional | $200 | 2 years | [Guide](../../certifications/nvidia/ai-infrastructure-professional/README.md) |
-| AI Operations Professional (NCP-AIO) | Professional | $200 | 2 years | [Guide](../../certifications/nvidia/ai-operations-professional/README.md) |
+| AI Infrastructure Professional (NCP-AII) | Professional | $400 | 2 years | [Guide](../../certifications/nvidia/ai-infrastructure-professional/README.md) |
+| AI Operations Professional (NCP-AIO) | Professional | $500 (includes a lab) | 2 years | [Guide](../../certifications/nvidia/ai-operations-professional/README.md) |
 | Accelerated Data Science Professional (NCP-ADS) | Professional | $200 | 2 years | [Guide](../../certifications/nvidia/accelerated-data-science-professional/README.md) |
 | AI Networking Professional (NCP-AIN) | Professional | $500 (exam page, 2026-11-07; includes a lab) | 2 years | [Guide](../../certifications/nvidia/ai-networking-professional/README.md) |
 | OpenUSD Development Professional (NCP-OUSD) | Professional | $200 | 2 years | [Guide](../../certifications/nvidia/openusd-development-professional/README.md) |
@@ -82,7 +82,7 @@ Also here: a [Google Cloud generative AI study track](../../certifications/gcp/g
 |---|---|---|---|---|
 | Generative AI Engineer Associate | Associate | $200 | 2 years | [Guide](../../certifications/databricks/genai-engineer-associate/README.md) |
 | Machine Learning Associate | Associate | $200 | 2 years | [Guide](../../certifications/databricks/ml-associate/README.md) |
-| Machine Learning Professional | Professional | $300 | 2 years | [Guide](../../certifications/databricks/ml-professional/README.md) |
+| Machine Learning Professional | Professional | $200 | 2 years | [Guide](../../certifications/databricks/ml-professional/README.md) |
 
 ### Oracle Cloud (OCI)
 

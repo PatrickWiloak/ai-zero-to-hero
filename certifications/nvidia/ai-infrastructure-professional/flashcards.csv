@@ -1,8 +1,8 @@
 Question,Answer,Tags
 How long is the NVIDIA Certified Professional - AI Infrastructure (NCP-AII) exam?,120 minutes,exam-logistics
-How many questions are on the NVIDIA Certified Professional - AI Infrastructure (NCP-AII) exam?,60-70 questions,exam-logistics
+How many questions are on the NVIDIA Certified Professional - AI Infrastructure (NCP-AII) exam?,70-75 questions,exam-logistics
 What is the passing score for NVIDIA Certified Professional - AI Infrastructure (NCP-AII)?,Not officially published,exam-logistics
-What does the NVIDIA Certified Professional - AI Infrastructure (NCP-AII) exam cost?,$200 USD,exam-logistics
+What does the NVIDIA Certified Professional - AI Infrastructure (NCP-AII) exam cost?,$400 USD,exam-logistics
 How long is NVIDIA Certified Professional - AI Infrastructure (NCP-AII) valid for?,2 years,exam-logistics
 Inference serving (dgx systems),Multiple small models on one GPU,"notes,dgx-systems"
 Multi-tenancy (dgx systems),Isolated GPU resources per tenant,"notes,dgx-systems"
@@ -42,3 +42,40 @@ MLPerf Inference (performance tuning),Industry standard for inference throughput
 nccl-tests (performance tuning),Network collective operation benchmarks,"notes,performance-tuning"
 FIO (performance tuning),Storage I/O benchmarks,"notes,performance-tuning"
 IOR (performance tuning),Parallel file system benchmarks,"notes,performance-tuning"
+Bring-up (server bring up),the ordered work that takes a server from delivery to a tested member of a cluster.,"notes,server-bring-up"
+Baseline (server bring up),"test results saved at handover, so later runs can show whether a node or link has become slower.","notes,server-bring-up"
+BMC (server bring up),"baseboard management controller, a separate processor that manages the server even when the main system is off.","notes,server-bring-up"
+Out-of-band network (server bring up),"a separate network for management traffic, which still works when the main network does not.","notes,server-bring-up"
+Redfish (server bring up),"an HTTPS and JSON standard for managing servers, the modern replacement for much of IPMI.","notes,server-bring-up"
+TPM (server bring up),"Trusted Platform Module, a chip that protects keys and records what was loaded at boot.","notes,server-bring-up"
+Self-encrypting drive (server bring up),a drive that encrypts its own contents in hardware and unlocks with an authentication key.,"notes,server-bring-up"
+nvfwupd (server bring up),NVIDIA's command-line tool that compares and updates server firmware through the BMC.,"notes,server-bring-up"
+HGX (server bring up),"NVIDIA's GPU baseboard with NVLink and NVSwitch, which server makers build into their own systems.","notes,server-bring-up"
+Cold reset (server bring up),"a full restart of a controller or power cycle of a server, needed before some new firmware takes effect.","notes,server-bring-up"
+DAC (server bring up),"direct attach copper, a passive cable for very short links that needs no power.","notes,server-bring-up"
+AOC (server bring up),"active optical cable, fibre with the optics permanently fixed at both ends.","notes,server-bring-up"
+Transceiver (server bring up),a pluggable module that turns electrical signals into light and back.,"notes,server-bring-up"
+DPU mode (server bring up),the BlueField mode in which the card's Arm system owns the network path and the host goes through it.,"notes,server-bring-up"
+NIC mode (server bring up),the BlueField mode in which the card acts as an ordinary network adapter and its Arm cores are not used.,"notes,server-bring-up"
+BFB (server bring up),"BlueField bootstream, the image file that installs an operating system and firmware on a BlueField card.","notes,server-bring-up"
+RShim (server bring up),"the management channel a host uses to reach a BlueField card, shown as /dev/rshim0 and so on.","notes,server-bring-up"
+NGC CLI (server bring up),"the ngc command, which manages and downloads content from NVIDIA's catalog using an API key.","notes,server-bring-up"
+dcgmi diag -r 1 (cluster testing),the quick DCGM check of software and configuration; it takes seconds and does not stress the hardware.,"notes,cluster-testing"
+dcgmi diag -r 4 (cluster testing),"the longest DCGM level, which adds an extended memory test and power pulses; it can take over two hours on eight GPUs.","notes,cluster-testing"
+HPL (cluster testing),"High-Performance Linpack, a 64-bit linear algebra benchmark that loads GPUs heavily and checks its own answer.","notes,cluster-testing"
+Residual check (cluster testing),the HPL step that tests whether the computed answer is correct; a failure points to faulty hardware or settings.,"notes,cluster-testing"
+busbw (cluster testing),"bus bandwidth, the NCCL test result adjusted for the operation so it can be compared with hardware link speed.","notes,cluster-testing"
+IMEX (cluster testing),NVIDIA's service that lets GPUs on different servers in one NVLink domain share memory safely.,"notes,cluster-testing"
+East-west traffic (cluster testing),"traffic between compute nodes, such as gradient exchange, as opposed to north-south traffic to storage and users.","notes,cluster-testing"
+Burn-in (cluster testing),repeating a heavy test for hours to find faults that a single short run would miss.,"notes,cluster-testing"
+Bisection (cluster testing),splitting a failing group of nodes in half and retesting until the bad node is found.,"notes,cluster-testing"
+Bit error rate (cluster testing),"the share of bits received incorrectly; lower is better, and a rising rate points to a dirty, bent or failing link.","notes,cluster-testing"
+Forward error correction (cluster testing),extra data sent with the signal so the receiver can repair some errors without a resend.,"notes,cluster-testing"
+PSID (cluster testing),the identifier of an exact adapter board and configuration; firmware must match it.,"notes,cluster-testing"
+UFM (cluster testing),"Unified Fabric Manager, NVIDIA's tool for monitoring, managing and updating an InfiniBand fabric.","notes,cluster-testing"
+fio (cluster testing),"a flexible storage load generator, used for testing one node with a chosen pattern, block size and queue depth.","notes,cluster-testing"
+IOR (cluster testing),a parallel benchmark that measures shared storage bandwidth from many nodes at once.,"notes,cluster-testing"
+RMA (cluster testing),"return merchandise authorization, the vendor process for getting a replacement and sending back a failed part.","notes,cluster-testing"
+NUMA (cluster testing),"non-uniform memory access, where each CPU socket reaches its own memory faster than the other socket's.","notes,cluster-testing"
+ACS (cluster testing),"Access Control Services, a PCIe feature that routes device-to-device traffic through the CPU; useful in virtual machines and slow on bare metal.","notes,cluster-testing"
+NPS (cluster testing),"nodes per socket, the AMD EPYC BIOS setting for how many NUMA nodes one socket presents.","notes,cluster-testing"

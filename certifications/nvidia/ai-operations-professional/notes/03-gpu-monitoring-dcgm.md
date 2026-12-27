@@ -67,37 +67,22 @@
 
 ### Diagnostic Levels
 
-**Level 1 - Quick (Software):**
-- ~15 seconds runtime
-- Basic GPU responsiveness check
-- Driver communication verification
-- Quick memory test
+Each level includes the one before it. The times are NVIDIA's limits for Hopper systems.
 
-**Level 2 - Medium (Hardware Short):**
-- ~2 minutes runtime
-- PCIe bandwidth test
-- Memory stress test (targeted)
-- NVLink bandwidth verification
-- Basic compute test
-
-**Level 3 - Comprehensive (Hardware Long):**
-- ~15 minutes runtime
-- Full memory stress test
-- Extended compute stress test
-- Sustained PCIe bandwidth test
-- NVLink error injection test
-- Thermal stress under load
+| Level | 4 GPUs | 8 GPUs | What it adds | When to use it |
+|---|---|---|---|---|
+| `-r 1` (quick) | Under 2.5 s | Under 2.5 s | Software and configuration checks. No load on the hardware | Readiness check |
+| `-r 2` (medium) | Under 2.5 min | Under 10.5 min | PCIe, GPU memory, memory bandwidth | After a job fails |
+| `-r 3` (long) | Under 10 min | Under 35 min | Diagnostic, targeted stress, targeted power, nvbandwidth, NCCL tests | By an administrator, to find a fault |
+| `-r 4` (extended) | Under 45 min | Under 2.25 h | Long memory test and power pulses | Acceptance, or a fault that is hard to find |
 
 ```bash
-# Run comprehensive diagnostic
-dcgmi diag -r 3
-
-# Run diagnostic on specific GPU
-dcgmi diag -r 2 -i 0
-
-# Run diagnostic on GPU group
-dcgmi diag -r 3 -g mygroup
+dcgmi diag -r 3          # all GPUs
+dcgmi diag -r 2 -i 0     # one GPU
+dcgmi diag -r 3 -g 2     # a DCGM group, by its numeric ID (see dcgmi group -l)
 ```
+
+Use `-i` or `-g`, not both. Levels 2 to 4 need the GPUs to themselves, so drain the node first.
 
 **[📖 DCGM Diagnostics](https://docs.nvidia.com/datacenter/dcgm/latest/user-guide/dcgm-diagnostics.html)** - Diagnostic details
 

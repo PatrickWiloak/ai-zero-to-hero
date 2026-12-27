@@ -1,11 +1,11 @@
 ---
-last-updated: 2026-10-22
+last-updated: 2026-12-26
 difficulty: advanced
 ---
 
 # Databricks Certified Machine Learning Professional - Practice Questions
 
-30 questions for the ML Professional exam, weighted toward MLOps and ML pipelines (30%), advanced ML (25%), feature engineering (20%), then deployment and serving (15%) and monitoring (10%).
+30 questions for ML Professional prep, mainly on MLOps and ML pipelines, advanced ML, feature engineering, deployment and serving, and monitoring. The set is not weighted to Databricks's current three-area blueprint: Model Development 44%, ML Ops 44% and Model Deployment 12%.
 
 > **Cert page:** [exams/databricks/ml-professional/](../databricks/ml-professional/README.md)
 

@@ -1,51 +1,29 @@
 # NCP-AIO AI Operations Professional Study Plan
 
+> **Exam blueprint:** NVIDIA weights the exam across four areas: Install and Deploy (31%), Administration (23%), Workload Management (23%) and Troubleshooting and Optimization (23%). The [README](README.md) maps each objective to study material. The weekly schedule below is organised by topic, not by these areas. Practise on a real or cloud cluster: Slurm, Kubernetes and BCM tasks make up the lab, which is half the score. Weeks 1 and 2 cover BCM and the other cluster tools.
+
 ## 8-Week Intensive Study Schedule
 
 ### Phase 1: Foundation Building (Weeks 1-2)
 
-#### Week 1: MLOps Fundamentals
-**Focus:** ML lifecycle and pipeline automation
+#### Week 1: Base Command Manager
+- [ ] Read [06-base-command-manager.md](notes/06-base-command-manager.md)
+- [ ] Write out how a bare node becomes a working one
+- [ ] Clone a category and an image, change the image, and roll it out to one node
+- [ ] Explain quorum and STONITH, and practise a manual failover
+- [ ] Install Slurm with Pyxis and run a container with `srun`
+- [ ] Install Kubernetes with `cm-kubernetes-setup`
+- [ ] **Lab:** Break a node on purpose (wrong boot order, full disk) and find the cause from the logs
 
-#### Day 1-2: ML Pipeline Architecture
-- [ ] Study end-to-end ML pipeline stages
-- [ ] Learn pipeline orchestration tools (Kubeflow, Airflow)
-- [ ] Understand experiment tracking and reproducibility
-- [ ] **Reference:** [NVIDIA AI Enterprise](https://docs.nvidia.com/ai-enterprise/)
+If you cannot reach a BCM cluster, work through each command with the administrator manual open, and say what output you expect.
 
-#### Day 3-4: Model Versioning and Registry
-- [ ] Study model artifact management
-- [ ] Learn model registry concepts and stage transitions
-- [ ] Understand lineage tracking for reproducibility
-- [ ] Practice with MLflow model registry
-
-#### Day 5-7: CI/CD for ML
-- [ ] Study ML-specific CI/CD practices
-- [ ] Learn validation gates and promotion criteria
-- [ ] Understand continuous training triggers
-- [ ] **Lab:** Set up a basic ML pipeline with versioning
-
-### Week 2: Model Deployment
-**Focus:** Triton and NIM deployment
-
-#### Day 1-3: Triton Inference Server
-- [ ] Study Triton architecture and model repository
-- [ ] Learn config.pbtxt configuration
-- [ ] Understand dynamic batching and model ensembles
-- [ ] Practice deploying models on Triton
-- [ ] **Reference:** [Triton Documentation](https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/index.html)
-
-#### Day 4-5: NVIDIA NIM
-- [ ] Deploy NIM containers for LLM inference
-- [ ] Compare NIM vs Triton capabilities
-- [ ] Study auto-scaling configuration
-- [ ] **Reference:** [NIM Documentation](https://docs.nvidia.com/nim/large-language-models/latest/getting-started.html)
-
-#### Day 6-7: Deployment Patterns
-- [ ] Study blue-green, canary, and A/B testing patterns
-- [ ] Learn rollback procedures
-- [ ] Understand auto-scaling metrics and configuration
-- [ ] **Lab:** Deploy a model with canary traffic splitting
+#### Week 2: Cluster Services
+- [ ] Read [07-cluster-services.md](notes/07-cluster-services.md)
+- [ ] Work through the Run:ai quota example, then change the numbers and try again
+- [ ] Learn which of `nvidia-smi`, DCGM and NVSM answers which question
+- [ ] Learn the fabric manager checks in order
+- [ ] List the steps to deploy and remove a DOCA service
+- [ ] **Lab:** Start a GPU container on a cloud VM from an NVIDIA image
 
 ### Phase 2: Advanced Topics (Weeks 3-5)
 
@@ -54,7 +32,7 @@
 #### Day 1-2: DCGM Architecture
 - [ ] Study DCGM components (engine, CLI, exporter)
 - [ ] Learn health watch categories
-- [ ] Understand diagnostic levels (1, 2, 3)
+- [ ] Understand diagnostic levels (1 to 4)
 - [ ] **Reference:** [DCGM Documentation](https://docs.nvidia.com/datacenter/dcgm/latest/index.html)
 
 #### Day 3-4: Key Metrics
@@ -117,7 +95,7 @@
 - [ ] Practice multi-domain questions
 
 #### Week 7: Review and Gap Analysis
-- [ ] Review all five domains systematically
+- [ ] Review every area in the README blueprint map
 - [ ] Create flashcards for key metrics and commands
 - [ ] Re-read documentation for weak areas
 - [ ] Timed practice question sessions
@@ -129,7 +107,8 @@
 - [ ] Exam logistics preparation
 
 ## Self-Assessment Questions
-- Can I configure Triton model repository and dynamic batching?
+- Can I describe how BCM installs a node, and find out why one did not boot?
+- Can I explain why a Run:ai workload is pending while GPUs are free?
 - Do I know key DCGM metrics and diagnostic commands?
 - Can I design a driver update strategy for a GPU fleet?
 - Do I know Xid error codes and appropriate responses?

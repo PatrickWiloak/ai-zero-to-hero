@@ -1,19 +1,21 @@
 # NCP-AIO AI Operations Professional Study Strategy
 
+> **Exam blueprint:** NVIDIA weights the exam across four areas: Install and Deploy (31%), Administration (23%), Workload Management (23%) and Troubleshooting and Optimization (23%). The [README](README.md) maps each objective to study material. The phases and tips below are organised by topic, not by these areas. Practise on a real or cloud cluster: Slurm, Kubernetes and BCM tasks make up the lab, which is half the score.
+
 ## Study Approach
 
-### Phase 1: Foundation (1-2 weeks)
-1. **MLOps Fundamentals**
-   - ML pipeline stages and orchestration
-   - Model versioning and registry management
-   - CI/CD practices for ML
-   - **[📖 NVIDIA AI Enterprise](https://docs.nvidia.com/ai-enterprise/)**
+### Phase 1: Cluster Software (1-2 weeks)
+1. **Base Command Manager**
+   - Installing the head node and provisioning compute nodes
+   - Categories, software images and install modes
+   - High availability and troubleshooting
+   - Notes: [06-base-command-manager.md](notes/06-base-command-manager.md)
 
-2. **Model Serving**
-   - Triton Inference Server architecture and configuration
-   - NIM deployment and management
-   - Deployment patterns (blue-green, canary, A/B)
-   - **[📖 Triton Docs](https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/index.html)**
+2. **Cluster Services**
+   - Run:ai quotas, projects and GPU fractions
+   - NVSM and the fabric manager service
+   - DOCA services on a DPU, and containers on a cloud VMI
+   - Notes: [07-cluster-services.md](notes/07-cluster-services.md)
 
 ### Phase 2: Operations (2-3 weeks)
 1. **GPU Monitoring**
@@ -43,35 +45,37 @@
 ### Official NVIDIA Resources
 - **[NVIDIA DLI Courses](https://www.nvidia.com/en-us/training/)** - Official training
 - **[DCGM Documentation](https://docs.nvidia.com/datacenter/dcgm/latest/index.html)** - GPU monitoring
-- **[Triton Documentation](https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/index.html)** - Model serving
-- **[NIM Documentation](https://docs.nvidia.com/nim/large-language-models/latest/getting-started.html)** - Inference microservices
+- **[Base Command Manager manuals](https://docs.nvidia.com/base-command-manager/)** - Installation, administration and containers
+- **[Run:ai Documentation](https://run-ai-docs.nvidia.com/)** - Scheduling, quotas and administration
 - **[NVIDIA Developer Blog](https://developer.nvidia.com/blog/)** - Technical articles
 
 ## Exam Tactics
 
 ### Keywords to Watch For
 - "Monitoring" or "health" - think DCGM
-- "Deploy" or "serve" - think Triton or NIM
-- "Pipeline" or "lifecycle" - think MLOps
+- "Provision", "image" or "category" - think Base Command Manager
+- "Quota" or "over-quota" - think Run:ai
+- "System not ready" on an NVSwitch machine - think fabric manager
+- Fans, power supplies or drives on a DGX - think NVSM
 - "Failure" or "error" - think Xid codes and incident response
 - "Update" or "patch" - think fleet management
-- "Scale" - think auto-scaling and capacity planning
 
 ### Common Pitfalls
 - DCGM is for monitoring/diagnostics, Nsight is for profiling
-- Triton is for general model serving, NIM is for optimized LLM inference
+- A package installed on a BCM node disappears at the next sync; change the software image instead
+- `imageupdate` is a dry run until you add `-w`
 - Single-bit ECC errors are normal at low rates but concerning when rising
 - Double-bit ECC errors are always critical events
-- Data drift causes gradual accuracy decline, not GPU issues
+- A Run:ai notebook can wait while GPUs are free, because non-preemptible work must fit the quota
 
 ### Time Management
-- 120 minutes for 60-70 questions
-- ~1.7-2 minutes per question
+- 120 minutes for both sections: 30 multiple-choice questions and 3 hands-on lab problems
+- Each section is half the score, so protect time for the lab: for example 45 minutes for the questions and 75 for the lab
 - Flag specification-heavy questions for review
-- Reserve 15 minutes for flagged questions
+- Review flagged questions only after the lab problems are done
 
 ## Self-Assessment Questions
-- Can I configure Triton model repository and dynamic batching?
+- Can I describe how BCM installs a node, and find out why one did not boot?
 - Do I know DCGM diagnostic levels and key metric field IDs?
 - Can I design an alerting strategy for a GPU cluster?
 - Do I know key Xid error codes and appropriate responses?
