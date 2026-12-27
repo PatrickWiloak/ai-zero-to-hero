@@ -436,3 +436,41 @@ Run the link checker.
 - `grep -qF 'Samsung' safety/security/ai-incident-response.md`
 - `grep -qF 'work/enablement/acceptable-use-policy.md' safety/security/ai-incident-response.md`
 - `python3 scripts/check_links.py`
+
+## Q-012: Images and audio as tokens, with a worked image-token count, in "Tokenization"
+
+- status: approved
+- added: 2026-12-27
+- source: docs/GAPS.md "Queued: explainers", Concepts line "multimodal tokenization (how images and audio become tokens)" (line 134; also TODO.md line 186-187)
+- allow: `explainers/concepts/tokenization.md`
+
+### Spec
+
+`explainers/concepts/tokenization.md` is about text only: its single mention of patches is the Byte Latent Transformer's byte patches, and the page never says how an image or audio clip becomes tokens or what that does to cost. Grepped `explainers/concepts/` for `28`, `visual token`, `patch`, `image` (case-insensitive): the only hits are open-vs-closed-weights.md:107 (unrelated, "patched") and the byte-patch lines in tokenization.md (92, 97, 104, 122). Grepped the whole repo for `visual token` and `⌈`: one hit, papers/techniques/104-genie/summary.md:53. This item adds one section to the explainer and nothing else.
+
+Covered elsewhere: certifications/anthropic/claude-certified-developer-foundations/notes/05-files-api-citations-and-pdfs.md (line 96: one bullet, "Image tokens are billed; a 1080p image costs roughly thousands of tokens depending on detail level", no formula), papers/multimodal/46-llava/summary.md (line 52: visual tokens fed to the LLM, architecture of one model), papers/architectures/11-vision-transformer/summary.md (image patches in a ViT), papers/image-generation/89-vq-vae/summary.md (line 170: images as token sequences via a discrete codebook), papers/multimodal/121-audiolm/summary.md (audio tokens, semantic plus acoustic), learn/concepts/speech-ai-asr-and-tts.md (line 15: TTS over audio tokens, one sentence), build/projects/voice-agent.md (line 34: audio tokens priced above text, one table cell), certifications/nvidia/genai-llms-professional/notes/advanced-llm-architecture.md (lines 163, 169: image tokens projected into the LLM embedding space), papers/language-models/30-claude-3.5-sonnet/summary.md (line 269: screenshots are image tokens). None gives a reader-level explanation of the patch-to-token idea with a worked count; that is what this item adds.
+
+Vendor source: https://platform.claude.com/docs/en/build-with-claude/vision, section "Resolution and token cost" (fetched 2026-12-27). It shows: "Each patch is a 28×28-pixel block of the image, referred to as a visual token. An image, therefore, costs ⌈width / 28⌉ × ⌈height / 28⌉ visual tokens"; images above a model's limits are downscaled; a table with 200x200 px = 64 tokens and 1000x1000 px = 1,296 tokens on both tiers; 1920x1080 px = 1,560 tokens on the standard tier (downsized to 1456x819) and 2,691 on the high-resolution tier (not resized); the high-resolution tier (Claude 4.7 and later) has a 2,576 px long edge and 4,784 max visual tokens, the standard tier 1,568 px and 1,568. The builder re-fetches the page and uses only figures it shows; if a number differs, use the page's.
+
+Lines the change builds on:
+> explainers/concepts/tokenization.md:87: ## Byte-level and tokenizer-free approaches
+> explainers/concepts/tokenization.md:100: As of September 2026 these remain research directions rather than the production default; the frontier models listed in this repo's [model family explainers](../model-families/gpt.md) all still ship with subword tokenizers.
+> explainers/concepts/tokenization.md:102: ## What to watch
+> explainers/concepts/tokenization.md:117: ## Sources
+
+Insert after line 100 and before line 102 a new heading `## Images and audio become tokens too` (about 200-300 words, one small table):
+
+- The idea in two sentences: for images the model cuts the picture into fixed-size patches and each patch becomes one token (the "visual token"), so cost is set by pixel area, not by what the picture shows; link `../../papers/architectures/11-vision-transformer/summary.md` for the patch idea and `../../papers/multimodal/46-llava/summary.md` for visual tokens fed to a language model.
+- Worked count from the vendor page: Claude's formula `ceil(width / 28) x ceil(height / 28)`; a table of 200x200 (64), 1000x1000 (1,296) and 1920x1080 on the standard tier (1,560, downsized to 1456x819) versus the high-resolution tier (2,691), each cell as the page shows it. One sentence: a downscale cap bounds the cost, and the same picture can cost very different token counts on different models, which ties back to "token counts are not comparable across models" above. Label it as one vendor's rule, not a universal one.
+- Audio, in one short paragraph without vendor numbers: speech can be turned into discrete audio tokens by a learned codec so a language-style model can generate them, link `../../papers/multimodal/121-audiolm/summary.md` and `../../learn/concepts/speech-ai-asr-and-tts.md`; say audio is priced differently from text and point to `../../build/projects/voice-agent.md` (line 34) rather than quoting a price.
+
+Add the vision docs URL to `## Sources` with "accessed 2026-12-27". Do not change other text, not the `Last reviewed` line. Run the link checker.
+
+### Done when
+
+- `grep -qF '## Images and audio become tokens too' explainers/concepts/tokenization.md`
+- `grep -qF 'platform.claude.com/docs/en/build-with-claude/vision' explainers/concepts/tokenization.md`
+- `grep -qF '1,296' explainers/concepts/tokenization.md`
+- `grep -qF '11-vision-transformer/summary.md' explainers/concepts/tokenization.md`
+- `grep -qF '121-audiolm/summary.md' explainers/concepts/tokenization.md`
+- `python3 scripts/check_links.py`
