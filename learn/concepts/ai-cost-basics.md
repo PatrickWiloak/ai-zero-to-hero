@@ -51,7 +51,7 @@ Notes that matter as much as the numbers:
 - **Batch:** Anthropic, OpenAI and Google all list batch processing at 50% off input and output, with results returned asynchronously.
 - **Cache writes cost extra.** On Anthropic, writing a prefix to the 5-minute cache costs 1.25x the normal input price and to the 1-hour cache 2x; reads then cost a small fraction. Caching pays off from the second hit. See [Prompt caching](prompt-caching.md).
 - **Long-context and tier surcharges exist.** Claude Haiku 5.5 costs more on prompts over 100K tokens; OpenAI lists a long-context tier at 2x and a priority tier; Anthropic charges 1.1x for US-only inference. Read the footnotes.
-- **Promotional prices expire.** Some current Google prices are introductory and double at a stated date.
+- **Promotional prices expire.** Google doubled two introductory Gemini prices on the dates it had announced (Gemini 4 Argon on 2026-12-01, 3.8 Flash on 2027-01-01).
 - **Clouds resell the same models** (Amazon Bedrock, Google's Gemini Enterprise Agent Platform, Microsoft Foundry), sometimes at the same list price and sometimes with regional premiums. See [Cloud AI/ML services compared](../../tools/comparisons/cloud-ai-ml-services.md).
 
 The spread is the headline. From the smallest to the largest model on that table, output prices differ by 100x. Model choice is the biggest cost decision you will make.

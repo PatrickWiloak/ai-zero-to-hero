@@ -469,7 +469,7 @@ Standard on-demand prices, US regions, short prompts. AWS figures are from the A
 | **Azure (Foundry)** | GPT-5.6 Luna | $0.20 | $1.20 |
 | **Azure (Foundry)** | gpt-oss-120b | $0.15 | $0.60 |
 
-Promotional prices are excluded (Gemini 3.8 Flash is at an introductory price until 2026-12-31; Gemini 4 Argon's ended 2026-11-30, now $4 / $20 per 1M tokens, checked 2026-12-01). Batch processing is typically half price on all three. Turning these into a monthly bill: [AI cost basics](../../learn/concepts/ai-cost-basics.md).
+Two introductory prices have ended: Gemini 3.8 Flash is now $1.50 / $7.50 per 1M tokens (since 2027-01-01) and Gemini 4 Argon $4 / $20 (since 2026-12-01), checked 2027-01-01. Batch processing is typically half price on all three. Turning these into a monthly bill: [AI cost basics](../../learn/concepts/ai-cost-basics.md).
 
 *Note: Prices vary by region and are subject to change. Always use official pricing calculators.*
 

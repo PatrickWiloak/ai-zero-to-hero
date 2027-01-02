@@ -65,10 +65,10 @@ OpenAI also sells Batch and Flex tiers (discounted, slower) and Fast and Ultrafa
 | Model | Input | Output (including thinking tokens) | Context caching |
 |---|---|---|---|
 | Gemini 3.1 Pro Preview | $2.00 (up to 200K-token prompts), $4.00 above | $12.00, $18.00 above 200K | listed separately |
-| Gemini 3.8 Flash | $0.75 until 2026-12-31, then $1.50 | $3.75 until 2026-12-31, then $7.50 | $0.075, then $0.15 |
+| Gemini 3.8 Flash | $1.50 | $7.50 | $0.15 |
 | Gemini 3.5 Flash | $1.50 | $9.00 | $0.15 |
 
-Google also charges an hourly storage fee for explicitly cached content. Source: Gemini API pricing page, read 2026-09-30.
+Google also charges an hourly storage fee for explicitly cached content. Source: Gemini API pricing page, read 2026-09-30 (3.8 Flash row re-read 2027-01-01, when its introductory price, half of this, had ended).
 
 ### Reading these tables
 
@@ -146,7 +146,7 @@ Caching more than halves the bill, and output becomes three-quarters of what is 
 ## What to watch
 
 - **Rubin-generation hardware (from H2 2026).** NVIDIA claims up to 10x lower inference token cost versus Blackwell; independent measurements will show how much reaches API prices.
-- **Promotional pricing ending.** Google's Gemini 3.8 Flash list price doubles on 2027-01-01 per its pricing page.
+- **Promotional pricing ending.** Google's Gemini 3.8 Flash list price doubled on 2027-01-01, when its introductory price ended.
 - **Reasoning token growth.** Whether effort controls and better training reduce thinking length faster than agents increase task length.
 - **Cache pricing competition.** Cache-hit discounts have deepened (Anthropic's top tiers price hits below the standard 10% of input: 2.5% for Fable 5.1, 5% for Opus 5.5); watch whether this becomes the main axis of price competition.
 - **Epoch AI's price-trend updates.** The best public check on whether the 10x-per-year pattern still holds.
