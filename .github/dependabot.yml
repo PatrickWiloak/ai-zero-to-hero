@@ -1,0 +1,42 @@
+# Dependency updates for the two things here that go stale: the GitHub Actions in
+# .github/workflows/ (pinned to a commit, so nothing moves them but this) and the
+# pinned MkDocs toolchain in requirements.txt. Monthly and grouped.
+version: 2
+
+updates:
+  - package-ecosystem: github-actions
+    rebase-strategy: disabled  # every auto-rebase re-runs the full PR checks
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7  # let a release age a week first; security updates skip this
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: ci
+    groups:
+      actions:
+        applies-to: version-updates
+        update-types: [minor, patch]
+
+  - package-ecosystem: pip
+    rebase-strategy: disabled
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: docs
+    groups:
+      docs-toolchain:
+        applies-to: version-updates
+        update-types: [minor, patch]
+    # Majors are looked at by hand: MkDocs 2.0 removes the plugin system (see
+    # requirements.txt), and .github/site-overrides/ extends this theme version.
+    ignore:
+      - dependency-name: mkdocs-material
+        update-types: [version-update:semver-major]
+      - dependency-name: mkdocs
+        update-types: [version-update:semver-major]
